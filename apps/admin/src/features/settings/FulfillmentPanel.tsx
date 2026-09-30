@@ -1,0 +1,12 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { __ } from '@/lib/i18n';
+import type { PanelProps } from './panel';
+import type { PickupLocation } from '@/types';
+
+export function FulfillmentPanel( { draft, update }: PanelProps ) {
+	const save = ( locations: PickupLocation[] ) => update( { pickup_locations: locations } );
+	const add = () => save( [ ...draft.pickup_locations, { id: 'pickup-' + Date.now(), label: '', slot_ids: [], capacity: 0 } ] );
+	const change = ( index: number, patch: Partial<PickupLocation> ) => save( draft.pickup_locations.map( ( location, i ) => i === index ? { ...location, ...patch } : location ) );
+	return <div className="ddts:space-y-5 ddts:p-6"><label className="ddts:flex ddts:items-center ddts:justify-between"><span>{ __( 'Offer delivery' ) }</span><input type="checkbox" checked={ draft.delivery_enabled } onChange={ e => update( { delivery_enabled: e.target.checked } ) } /></label><label className="ddts:flex ddts:items-center ddts:justify-between"><span>{ __( 'Offer pickup' ) }</span><input type="checkbox" checked={ draft.pickup_enabled } onChange={ e => update( { pickup_enabled: e.target.checked } ) } /></label><p className="ddts:text-sm ddts:text-stone-500">{ __( 'Each pickup location has its own slot capacity. Leave capacity at 0 for unlimited.' ) }</p>{ draft.pickup_locations.map( ( location, index ) => <div key={ location.id } className="ddts:grid ddts:grid-cols-2 ddts:gap-3 ddts:rounded-md ddts:border ddts:p-3"><Input aria-label={ __( 'Pickup location name' ) } value={ location.label } placeholder={ __( 'Location name' ) } onChange={ e => change( index, { label: e.target.value } ) } /><Input aria-label={ __( 'Pickup capacity' ) } type="number" min="0" value={ String( location.capacity ) } onChange={ e => change( index, { capacity: Math.max( 0, Number( e.target.value ) || 0 ) } ) } /><Input className="ddts:col-span-2" aria-label={ __( 'Allowed slot ids' ) } value={ location.slot_ids.join( ', ' ) } placeholder={ __( 'Allowed slot ids, comma-separated; blank uses all slots' ) } onChange={ e => change( index, { slot_ids: e.target.value.split( ',' ).map( x => x.trim() ).filter( Boolean ) } ) } /><Button variant="ghost" size="sm" onClick={ () => save( draft.pickup_locations.filter( ( _, i ) => i !== index ) ) }>{ __( 'Remove' ) }</Button></div> ) }<Button variant="outline" size="sm" onClick={ add }>{ __( 'Add pickup location' ) }</Button></div>;
+}
