@@ -1,12 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Frontend;
+namespace Flexa\Delivery\Frontend;
 
-use DDTS\Rest\BaseController;
-use DDTS\Domain\Booking;
-use DDTS\Support\Settings;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Rest\BaseController;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Domain\Fulfillment;
+use Flexa\Delivery\Domain\Selection;
+use Flexa\Delivery\Support\Settings;
+use Flexa\Delivery\Support\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,8 +23,8 @@ final class Assets {
 
 	use SingletonTrait;
 
-	public const HANDLE_JS  = 'ddts-picker';
-	public const HANDLE_CSS = 'ddts-picker';
+	public const HANDLE_JS  = 'flexa-delivery-picker';
+	public const HANDLE_CSS = 'flexa-delivery-picker';
 
 	private bool $needed = false;
 
@@ -34,20 +36,20 @@ final class Assets {
 	public function register(): void {
 		wp_register_style(
 			self::HANDLE_CSS,
-			DDTS_URL . 'assets/css/ddts-picker.css',
+			FLEXA_DELIVERY_URL . 'assets/css/flexa-delivery-picker.css',
 			[],
-			DDTS_VERSION
+			FLEXA_DELIVERY_VERSION
 		);
 
 		wp_register_script(
 			self::HANDLE_JS,
-			DDTS_URL . 'assets/js/ddts-picker.js',
+			FLEXA_DELIVERY_URL . 'assets/js/flexa-delivery-picker.js',
 			[ 'wp-hooks' ],
-			DDTS_VERSION,
+			FLEXA_DELIVERY_VERSION,
 			true
 		);
 
-		wp_localize_script( self::HANDLE_JS, 'ddtsData', $this->script_data() );
+		wp_localize_script( self::HANDLE_JS, 'flexaDeliveryData', $this->script_data() );
 	}
 
 	/** Flag that this request renders a picker; safe to call many times. */
@@ -86,17 +88,32 @@ final class Assets {
 			'csrfToken'    => Booking::csrf_token(),
 			'dateLabel'    => $this->date_label(),
 			'slotLabel'    => $this->slot_label(),
+			// A custom date label is the merchant's wording for both cases.
+			'pickupDateLabel' => $this->pickup_date_label(),
 			// Month and weekday names come from WP_Locale so the calendar is
 			// translated by the site locale without shipping our own list.
 			'monthNames'   => $wp_locale ? array_values( $wp_locale->month ) : [],
 			'weekdayNames' => $wp_locale ? array_values( $wp_locale->weekday_abbrev ) : [],
 			'i18n'         => [
-				'loading'         => __( 'Loading delivery dates…', 'delivery-date-time-slots-for-woocommerce' ),
-				'prevMonth'       => __( 'Previous month', 'delivery-date-time-slots-for-woocommerce' ),
-				'nextMonth'       => __( 'Next month', 'delivery-date-time-slots-for-woocommerce' ),
+				'loading'         => __( 'Loading delivery dates…', 'flexa-delivery' ),
+				'prevMonth'       => __( 'Previous month', 'flexa-delivery' ),
+				'nextMonth'       => __( 'Next month', 'flexa-delivery' ),
 				'slotLabel'       => $this->slot_label(),
-				'slotPlaceholder' => __( 'Choose a time…', 'delivery-date-time-slots-for-woocommerce' ),
-				'genericError'    => __( 'Something went wrong. Please try again.', 'delivery-date-time-slots-for-woocommerce' ),
+				// A custom slot label is the merchant's wording for both cases.
+				'pickupSlotLabel' => '' !== (string) Settings::instance()->get( 'slot_label', '' ) ? $this->slot_label() : __( 'Pickup time', 'flexa-delivery' ),
+				'slotPlaceholder' => __( 'Choose a time…', 'flexa-delivery' ),
+				'genericError'    => __( 'Something went wrong. Please try again.', 'flexa-delivery' ),
+				'fulfillment'     => __( 'Delivery or pickup', 'flexa-delivery' ),
+				'delivery'        => __( 'Delivery to my address', 'flexa-delivery' ),
+				/* translators: %s: pickup location name. */
+				'pickupAt'        => __( 'Pick up at %s', 'flexa-delivery' ),
+				'pickupLocation'  => __( 'Pickup location', 'flexa-delivery' ),
+				'pickupContact'   => __( 'Who is collecting?', 'flexa-delivery' ),
+				'deliveryChoice'  => __( 'Delivery', 'flexa-delivery' ),
+				'pickupChoice'    => __( 'Pickup', 'flexa-delivery' ),
+				'deliveryHint'    => __( 'To your address', 'flexa-delivery' ),
+				'pickupHint'      => __( 'Collect from our store', 'flexa-delivery' ),
+				'chooseHeading'   => __( 'How would you like to get your order?', 'flexa-delivery' ),
 			],
 			'settings'     => [
 				'dateRequired'   => $settings->bool( 'date_required' ),
@@ -109,23 +126,38 @@ final class Assets {
 				'autoSelectFirst' => $settings->bool( 'auto_select_first' ),
 				'deliveryEnabled' => $settings->bool( 'delivery_enabled' ),
 				'pickupEnabled' => $settings->bool( 'pickup_enabled' ),
+				'fulfillmentMode' => Fulfillment::mode(),
+				// Filled into the hidden address fields when the shopper collects.
+				'storeAddress'    => function_exists( 'WC' ) && WC()->countries ? PickupAddress::store_address( null ) : null,
 				'pickupLocations' => (array) $settings->get( 'pickup_locations', [] ),
 			],
 		];
 
 		/** Filter the data object handed to the storefront picker. */
-		return (array) apply_filters( 'ddts/frontend/script_data', $data );
+		return (array) apply_filters( 'flexa_delivery/frontend/script_data', $data );
 	}
 
 	public function date_label(): string {
 		$label = (string) Settings::instance()->get( 'date_label', '' );
 
-		return '' !== $label ? $label : __( 'Delivery date', 'delivery-date-time-slots-for-woocommerce' );
+		return '' !== $label ? $label : __( 'Delivery date', 'flexa-delivery' );
+	}
+
+	/** A custom date label is the merchant's wording for both delivery and pickup. */
+	public function pickup_date_label(): string {
+		$label = (string) Settings::instance()->get( 'date_label', '' );
+
+		return '' !== $label ? $label : __( 'Pickup date', 'flexa-delivery' );
+	}
+
+	/** Heading for a chosen date: "Delivery date" or "Pickup date". */
+	public function label_for( Selection $selection ): string {
+		return 'pickup' === $selection->fulfillment ? $this->pickup_date_label() : $this->date_label();
 	}
 
 	public function slot_label(): string {
 		$label = (string) Settings::instance()->get( 'slot_label', '' );
 
-		return '' !== $label ? $label : __( 'Delivery time', 'delivery-date-time-slots-for-woocommerce' );
+		return '' !== $label ? $label : __( 'Delivery time', 'flexa-delivery' );
 	}
 }

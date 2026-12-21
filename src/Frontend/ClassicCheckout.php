@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Frontend;
+namespace Flexa\Delivery\Frontend;
 
-use DDTS\Domain\Availability;
-use DDTS\Domain\Booking;
-use DDTS\Domain\Selection;
-use DDTS\Support\Settings;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Domain\Availability;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Domain\Selection;
+use Flexa\Delivery\Support\Settings;
+use Flexa\Delivery\Support\SingletonTrait;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -69,7 +69,7 @@ final class ClassicCheckout {
 
 		$selection = Booking::session_get();
 
-		// The fulfilment context is what makes a pickup location's own capacity
+		// The fulfillment context is what makes a pickup location's own capacity
 		// visible; without it this path read delivery caps for a pickup order,
 		// which is also the figure the hold below has to agree with.
 		$availability = $selection instanceof Selection
@@ -89,7 +89,7 @@ final class ClassicCheckout {
 		// hold here makes the check and the claim a single critical section.
 		if ( $selection instanceof Selection && ! Booking::reserve_session( $selection, $availability ) ) {
 			wc_add_notice(
-				__( 'That delivery slot was just reserved by another customer. Please choose another slot.', 'delivery-date-time-slots-for-woocommerce' ),
+				__( 'That delivery slot was just reserved by another customer. Please choose another slot.', 'flexa-delivery' ),
 				'error'
 			);
 		}
@@ -142,13 +142,22 @@ final class ClassicCheckout {
 		Booking::session_clear();
 	}
 
-	/** True when the current page renders the Checkout Block rather than the shortcode. */
+	/**
+	 * True when the page being shown renders the Checkout Block rather than the
+	 * shortcode.
+	 *
+	 * The page on screen decides, not the one set as WooCommerce's checkout:
+	 * the [woocommerce_checkout] shortcode works on any page, and judging by
+	 * the configured page hid the picker from such a form while the server
+	 * still demanded a date — no order could be placed there at all.
+	 */
 	public static function is_block_checkout(): bool {
 		if ( ! function_exists( 'has_block' ) || ! function_exists( 'wc_get_page_id' ) ) {
 			return false;
 		}
 
-		$page_id = wc_get_page_id( 'checkout' );
+		$page_id = is_singular() ? (int) get_queried_object_id() : 0;
+		$page_id = $page_id > 0 ? $page_id : (int) wc_get_page_id( 'checkout' );
 
 		if ( $page_id <= 0 ) {
 			return false;

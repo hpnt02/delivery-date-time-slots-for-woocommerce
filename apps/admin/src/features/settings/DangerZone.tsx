@@ -43,23 +43,23 @@ export function DangerZone() {
 	};
 
 	return (
-		<section className="ddts:overflow-hidden ddts:rounded-xl ddts:border ddts:border-red-200 ddts:bg-white ddts:shadow-plate ddts:dark:border-red-500/30 ddts:dark:bg-stone-900">
-			<div className="ddts:flex ddts:items-center ddts:gap-2 ddts:border-b ddts:border-red-200 ddts:bg-red-50/70 ddts:px-5 ddts:py-2.5 ddts:dark:border-red-500/25 ddts:dark:bg-red-500/10">
+		<section className="fd:overflow-hidden fd:rounded-xl fd:border fd:border-red-200 fd:bg-white fd:shadow-plate fd:dark:border-red-500/30 fd:dark:bg-slate-900">
+			<div className="fd:flex fd:items-center fd:gap-2 fd:border-b fd:border-red-200 fd:bg-red-50/70 fd:px-5 fd:py-2.5 fd:dark:border-red-500/25 fd:dark:bg-red-500/10">
 				<TriangleAlert
 					aria-hidden="true"
-					className="ddts:size-3.5 ddts:text-red-700 ddts:dark:text-red-400"
+					className="fd:size-3.5 fd:text-red-700 fd:dark:text-red-400"
 				/>
-				<h3 className="ddts-eyebrow ddts:text-[0.6875rem] ddts:font-semibold ddts:text-red-800 ddts:dark:text-red-300">
+				<h3 className="fd-eyebrow fd:text-[0.6875rem] fd:font-semibold fd:text-red-800 fd:dark:text-red-300">
 					{ __( 'Danger zone' ) }
 				</h3>
 			</div>
 
-			<div className="ddts:flex ddts:flex-wrap ddts:items-center ddts:justify-between ddts:gap-x-6 ddts:gap-y-4 ddts:px-5 ddts:py-5">
-				<div className="ddts:min-w-0">
-					<h4 className="ddts:text-[0.9375rem] ddts:font-semibold ddts:text-stone-900 ddts:dark:text-stone-50">
+			<div className="fd:flex fd:flex-wrap fd:items-center fd:justify-between fd:gap-x-6 fd:gap-y-4 fd:px-5 fd:py-5">
+				<div className="fd:min-w-0">
+					<h4 className="fd:text-[0.9375rem] fd:font-semibold fd:text-slate-900 fd:dark:text-slate-50">
 						{ __( 'Reset all settings' ) }
 					</h4>
-					<p className="ddts:mt-1 ddts:max-w-[56ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+					<p className="fd:mt-1 fd:max-w-[56ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 						{ __(
 							'Every option returns to its default: time slots, blocked dates, labels and display rules. Delivery dates already stored on orders are never touched.'
 						) }
@@ -68,7 +68,7 @@ export function DangerZone() {
 
 				<Dialog open={ open } onOpenChange={ setOpen }>
 					<DialogTrigger asChild>
-						<Button variant="destructive" className="ddts:shrink-0">
+						<Button variant="destructive" className="fd:shrink-0">
 							{ __( 'Reset settings' ) }
 						</Button>
 					</DialogTrigger>
@@ -82,11 +82,11 @@ export function DangerZone() {
 						</DialogHeader>
 
 						<DialogBody>
-							<Label htmlFor="ddts-confirm" className="ddts:mb-2">
+							<Label htmlFor="fd-confirm" className="fd:mb-2">
 								{ __( 'Type RESET to confirm' ) }
 							</Label>
 							<Input
-								id="ddts-confirm"
+								id="fd-confirm"
 								value={ typed }
 								autoComplete="off"
 								spellCheck={ false }
@@ -95,7 +95,7 @@ export function DangerZone() {
 							/>
 
 							{ reset.isError ? (
-								<p className="ddts:mt-2 ddts:text-[0.8125rem] ddts:text-red-700 ddts:dark:text-red-400">
+								<p className="fd:mt-2 fd:text-[0.8125rem] fd:text-red-700 fd:dark:text-red-400">
 									{ reset.error.message }
 								</p>
 							) : null }

@@ -1,6 +1,8 @@
+import { CalendarClock, CalendarRange, Gauge, Hourglass, Timer } from 'lucide-react';
 import { SettingRow } from './SettingRow';
 import type { PanelProps } from './panel';
 import { Input } from '@/components/ui/input';
+import { TimePicker } from '@/components/ui/time-picker';
 import { weekOrder, weekdayNames } from '@/lib/week';
 import { cn } from '@/lib/cn';
 import { __, sprintf } from '@/lib/i18n';
@@ -25,72 +27,73 @@ export function AvailabilityPanel( { draft, update }: PanelProps ) {
 	return (
 		<>
 			<SettingRow
+				icon={ Hourglass }
 				label={ __( 'Minimum notice' ) }
 				description={ __(
 					'Hours of lead time before the earliest delivery. A slot disappears once its start time falls inside this window.'
 				) }
-				htmlFor="ddts-lead"
+				htmlFor="fd-lead"
 				wide
 			>
-				<div className="ddts:flex ddts:w-full ddts:items-center ddts:gap-2">
+				<div className="fd:flex fd:w-full fd:items-center fd:gap-2">
 					<Input
-						id="ddts-lead"
+						id="fd-lead"
 						type="number"
 						min={ 0 }
 						max={ 8760 }
-						className="ddts:w-24 ddts:text-right"
+						className="fd:w-24 fd:text-right"
 						value={ String( draft.min_lead_hours ) }
 						onChange={ ( event ) =>
 							update( { min_lead_hours: Math.max( 0, Number( event.target.value ) || 0 ) } )
 						}
 					/>
-					<span className="ddts:text-[0.8125rem] ddts:text-stone-500 ddts:dark:text-stone-400">
+					<span className="fd:text-[0.8125rem] fd:text-slate-500 fd:dark:text-slate-400">
 						{ __( 'hours' ) }
 					</span>
 				</div>
 			</SettingRow>
 
 			<SettingRow
+				icon={ CalendarClock }
 				label={ __( 'Delivery estimate' ) }
 				description={ __( 'Optionally show a delivery-date range above the calendar. This is useful when customers need an expectation before choosing a slot.' ) }
 				wide
 			>
-				<div className="ddts:flex ddts:flex-wrap ddts:items-center ddts:gap-3">
-					<label className="ddts:flex ddts:items-center ddts:gap-2"><input type="checkbox" checked={ draft.estimate_enabled } onChange={ ( event ) => update( { estimate_enabled: event.target.checked } ) } />{ __( 'Show estimate' ) }</label>
-					<Input aria-label={ __( 'Minimum estimate days' ) } type="number" min={ 0 } max={ 365 } className="ddts:w-20" value={ String( draft.estimate_min_days ) } onChange={ ( event ) => update( { estimate_min_days: Math.max( 0, Number( event.target.value ) || 0 ) } ) } />
+				<div className="fd:flex fd:flex-wrap fd:items-center fd:gap-3">
+					<label className="fd:flex fd:items-center fd:gap-2"><input type="checkbox" checked={ draft.estimate_enabled } onChange={ ( event ) => update( { estimate_enabled: event.target.checked } ) } />{ __( 'Show estimate' ) }</label>
+					<Input aria-label={ __( 'Minimum estimate days' ) } type="number" min={ 0 } max={ 365 } className="fd:w-20" value={ String( draft.estimate_min_days ) } onChange={ ( event ) => update( { estimate_min_days: Math.max( 0, Number( event.target.value ) || 0 ) } ) } />
 					<span>{ __( 'to' ) }</span>
-					<Input aria-label={ __( 'Maximum estimate days' ) } type="number" min={ draft.estimate_min_days } max={ 365 } className="ddts:w-20" value={ String( draft.estimate_max_days ) } onChange={ ( event ) => update( { estimate_max_days: Math.max( draft.estimate_min_days, Number( event.target.value ) || 0 ) } ) } />
+					<Input aria-label={ __( 'Maximum estimate days' ) } type="number" min={ draft.estimate_min_days } max={ 365 } className="fd:w-20" value={ String( draft.estimate_max_days ) } onChange={ ( event ) => update( { estimate_max_days: Math.max( draft.estimate_min_days, Number( event.target.value ) || 0 ) } ) } />
 					<span>{ __( 'days' ) }</span>
 				</div>
 			</SettingRow>
 
 			<SettingRow
+				icon={ Timer }
 				label={ __( 'Daily cut-off time' ) }
 				description={ __(
 					'Orders placed after this time no longer count for the current day, so the earliest delivery date moves forward by one. Leave empty to disable. This works alongside the notice period above, not instead of it.'
 				) }
-				htmlFor="ddts-cutoff"
+				htmlFor="fd-cutoff"
 				wide
 			>
-				<div className="ddts:flex ddts:w-full ddts:items-center ddts:gap-2">
-					<Input
-						id="ddts-cutoff"
-						type="time"
-						step={ 60 }
-						className="ddts:w-28"
+				<div className="fd:flex fd:w-full fd:items-center fd:gap-2">
+					<TimePicker
+						id="fd-cutoff"
+						className="fd:w-36"
 						value={ draft.cutoff_time }
-						onChange={ ( event ) => update( { cutoff_time: event.target.value } ) }
+						onChange={ ( value ) => update( { cutoff_time: value } ) }
 					/>
 					{ draft.cutoff_time ? (
 						<button
 							type="button"
 							onClick={ () => update( { cutoff_time: '' } ) }
-							className="ddts:cursor-pointer ddts:text-[0.75rem] ddts:text-stone-400 ddts:underline ddts:underline-offset-2 ddts:hover:text-stone-600 ddts:dark:hover:text-stone-300"
+							className="fd:cursor-pointer fd:text-[0.75rem] fd:text-slate-400 fd:underline fd:underline-offset-2 fd:hover:text-slate-600 fd:dark:hover:text-slate-300"
 						>
 							{ __( 'clear' ) }
 						</button>
 					) : (
-						<span className="ddts:text-[0.8125rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+						<span className="fd:text-[0.8125rem] fd:text-slate-400 fd:dark:text-slate-500">
 							{ __( 'off' ) }
 						</span>
 					) }
@@ -98,22 +101,23 @@ export function AvailabilityPanel( { draft, update }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ CalendarRange }
 				label={ __( 'Booking window' ) }
 				description={ sprintf(
 					/* translators: %d: number of days. */
 					__( 'The calendar reaches %d days from today.' ),
 					draft.max_days_ahead
 				) }
-				htmlFor="ddts-max-days"
+				htmlFor="fd-max-days"
 				wide
 			>
-				<div className="ddts:flex ddts:w-full ddts:items-center ddts:gap-2">
+				<div className="fd:flex fd:w-full fd:items-center fd:gap-2">
 					<Input
-						id="ddts-max-days"
+						id="fd-max-days"
 						type="number"
 						min={ 0 }
 						max={ 365 }
-						className="ddts:w-24 ddts:text-right"
+						className="fd:w-24 fd:text-right"
 						value={ String( draft.max_days_ahead ) }
 						onChange={ ( event ) =>
 							update( {
@@ -124,44 +128,45 @@ export function AvailabilityPanel( { draft, update }: PanelProps ) {
 							} )
 						}
 					/>
-					<span className="ddts:text-[0.8125rem] ddts:text-stone-500 ddts:dark:text-stone-400">
+					<span className="fd:text-[0.8125rem] fd:text-slate-500 fd:dark:text-slate-400">
 						{ __( 'days' ) }
 					</span>
 				</div>
 			</SettingRow>
 
 			<SettingRow
+				icon={ Gauge }
 				label={ __( 'Maximum deliveries per day' ) }
 				description={ __(
 					'Once a date reaches this many orders it disappears from the calendar. Leave at 0 for no limit. Cancelled and refunded orders free their place again.'
 				) }
-				htmlFor="ddts-max-per-day"
+				htmlFor="fd-max-per-day"
 				wide
 			>
-				<div className="ddts:flex ddts:w-full ddts:items-center ddts:gap-2">
+				<div className="fd:flex fd:w-full fd:items-center fd:gap-2">
 					<Input
-						id="ddts-max-per-day"
+						id="fd-max-per-day"
 						type="number"
 						min={ 0 }
 						max={ 9999 }
-						className="ddts:w-24 ddts:text-right"
+						className="fd:w-24 fd:text-right"
 						value={ String( draft.max_orders_per_day ) }
 						onChange={ ( event ) =>
 							update( { max_orders_per_day: Math.max( 0, Number( event.target.value ) || 0 ) } )
 						}
 					/>
-					<span className="ddts:text-[0.8125rem] ddts:text-stone-500 ddts:dark:text-stone-400">
+					<span className="fd:text-[0.8125rem] fd:text-slate-500 fd:dark:text-slate-400">
 						{ draft.max_orders_per_day === 0 ? __( 'no limit' ) : __( 'orders' ) }
 					</span>
 				</div>
 			</SettingRow>
 
-			<div className="ddts:px-6 ddts:py-5">
-				<div className="ddts:flex ddts:items-baseline ddts:justify-between ddts:gap-4">
-					<h3 className="ddts:text-[0.875rem] ddts:font-medium ddts:text-stone-800 ddts:dark:text-stone-100">
+			<div className="fd:px-6 fd:py-5">
+				<div className="fd:flex fd:items-baseline fd:justify-between fd:gap-4">
+					<h3 className="fd:text-[0.875rem] fd:font-medium fd:text-slate-800 fd:dark:text-slate-100">
 						{ __( 'Days you never deliver' ) }
 					</h3>
-					<span className="ddts:text-[0.75rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+					<span className="fd:text-[0.75rem] fd:text-slate-400 fd:dark:text-slate-500">
 						{ closedCount === 0
 							? __( 'open all week' )
 							: sprintf(
@@ -172,12 +177,12 @@ export function AvailabilityPanel( { draft, update }: PanelProps ) {
 					</span>
 				</div>
 
-				<p className="ddts:mt-1 ddts:max-w-[58ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+				<p className="fd:mt-1 fd:max-w-[58ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 					{ __( 'Selected days are struck through on every calendar.' ) }
 				</p>
 
 				{ /* A seven-across grid reads as a week; a wrapping pill row does not. */ }
-				<div className="ddts:mt-4 ddts:grid ddts:grid-cols-7 ddts:gap-1.5">
+				<div className="fd:mt-4 fd:grid fd:grid-cols-7 fd:gap-1.5">
 					{ order.map( ( day ) => {
 						const blocked = draft.blocked_weekdays.includes( day );
 						const name = weekdays[ day ] ?? String( day );
@@ -190,14 +195,14 @@ export function AvailabilityPanel( { draft, update }: PanelProps ) {
 								aria-label={ name }
 								onClick={ () => toggleWeekday( day ) }
 								className={ cn(
-									'ddts-press ddts:rounded-md ddts:border ddts:py-2 ddts:text-center ddts:text-[0.8125rem] ddts:cursor-pointer',
-									'ddts:focus-visible:outline-none ddts:focus-visible:ring-3 ddts:focus-visible:ring-brand-200',
+									'fd-press fd:rounded-md fd:border fd:py-2 fd:text-center fd:text-[0.8125rem] fd:cursor-pointer',
+									'fd:focus-visible:outline-none fd:focus-visible:ring-3 fd:focus-visible:ring-brand-200',
 									blocked
-										? 'ddts:border-stone-300 ddts:bg-stone-100 ddts:text-stone-400 ddts:line-through ddts:dark:border-stone-700 ddts:dark:bg-stone-800 ddts:dark:text-stone-500'
-										: 'ddts:border-brand-200 ddts:bg-brand-50 ddts:font-medium ddts:text-brand-800 ddts:hover:border-brand-300 ddts:dark:border-brand-700/50 ddts:dark:bg-brand-700/15 ddts:dark:text-brand-200'
+										? 'fd:border-slate-300 fd:bg-slate-100 fd:text-slate-400 fd:line-through fd:dark:border-slate-700 fd:dark:bg-slate-800 fd:dark:text-slate-500'
+										: 'fd:border-brand-200 fd:bg-brand-50 fd:font-medium fd:text-brand-800 fd:hover:border-brand-300 fd:dark:border-brand-700/50 fd:dark:bg-brand-700/15 fd:dark:text-brand-200'
 								) }
 							>
-								<span className="ddts:block ddts:truncate ddts:px-1">
+								<span className="fd:block fd:truncate fd:px-1">
 									{ name.slice( 0, 3 ) }
 								</span>
 							</button>

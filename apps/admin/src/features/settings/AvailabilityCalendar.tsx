@@ -76,20 +76,20 @@ export function AvailabilityCalendar( { data, selected, onSelect }: Props ) {
 
 	return (
 		<div>
-			<div className="ddts:mb-2.5 ddts:flex ddts:items-center ddts:justify-between ddts:gap-2">
+			<div className="fd:mb-2.5 fd:flex fd:items-center fd:justify-between fd:gap-2">
 				<button
 					type="button"
 					onClick={ () => shift( -1 ) }
 					disabled={ atStart }
 					aria-label={ __( 'Previous month' ) }
-					className="ddts-press ddts:flex ddts:size-6 ddts:cursor-pointer ddts:items-center ddts:justify-center ddts:rounded ddts:text-stone-400 ddts:hover:bg-stone-100 ddts:hover:text-stone-700 ddts:disabled:pointer-events-none ddts:disabled:opacity-30 ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-300 ddts:dark:hover:bg-stone-800 ddts:dark:hover:text-stone-200"
+					className="fd-press fd:flex fd:size-6 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded fd:text-slate-400 fd:hover:bg-slate-100 fd:hover:text-slate-700 fd:disabled:pointer-events-none fd:disabled:opacity-30 fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-300 fd:dark:hover:bg-slate-800 fd:dark:hover:text-slate-200"
 				>
-					<ChevronLeft aria-hidden="true" className="ddts:size-4" />
+					<ChevronLeft aria-hidden="true" className="fd:size-4" />
 				</button>
 
 				<span
 					aria-live="polite"
-					className="ddts:text-[0.8125rem] ddts:font-medium ddts:text-stone-700 ddts:dark:text-stone-200"
+					className="fd:text-[0.8125rem] fd:font-medium fd:text-slate-700 fd:dark:text-slate-200"
 				>
 					{ monthLabel }
 				</span>
@@ -99,18 +99,18 @@ export function AvailabilityCalendar( { data, selected, onSelect }: Props ) {
 					onClick={ () => shift( 1 ) }
 					disabled={ atEnd }
 					aria-label={ __( 'Next month' ) }
-					className="ddts-press ddts:flex ddts:size-6 ddts:cursor-pointer ddts:items-center ddts:justify-center ddts:rounded ddts:text-stone-400 ddts:hover:bg-stone-100 ddts:hover:text-stone-700 ddts:disabled:pointer-events-none ddts:disabled:opacity-30 ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-300 ddts:dark:hover:bg-stone-800 ddts:dark:hover:text-stone-200"
+					className="fd-press fd:flex fd:size-6 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded fd:text-slate-400 fd:hover:bg-slate-100 fd:hover:text-slate-700 fd:disabled:pointer-events-none fd:disabled:opacity-30 fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-300 fd:dark:hover:bg-slate-800 fd:dark:hover:text-slate-200"
 				>
-					<ChevronRight aria-hidden="true" className="ddts:size-4" />
+					<ChevronRight aria-hidden="true" className="fd:size-4" />
 				</button>
 			</div>
 
-			<div className="ddts:grid ddts:grid-cols-7 ddts:gap-0.5">
+			<div className="fd:grid fd:grid-cols-7 fd:gap-0.5">
 				{ order.map( ( day ) => (
 					<span
 						key={ day }
 						aria-hidden="true"
-						className="ddts:pb-1 ddts:text-center ddts:text-[0.625rem] ddts:font-medium ddts:uppercase ddts:tracking-wider ddts:text-stone-400 ddts:dark:text-stone-600"
+						className="fd:pb-1 fd:text-center fd:text-[0.625rem] fd:font-medium fd:uppercase fd:tracking-wider fd:text-slate-400 fd:dark:text-slate-600"
 					>
 						{ weekdayInitials[ day ] }
 					</span>
@@ -136,16 +136,16 @@ export function AvailabilityCalendar( { data, selected, onSelect }: Props ) {
 							aria-pressed={ isSelected }
 							aria-label={ iso }
 							className={ cn(
-								'ddts-press ddts:relative ddts:flex ddts:aspect-square ddts:items-center ddts:justify-center',
-								'ddts:rounded-md ddts:text-[0.75rem] ddts:tabular-nums',
-								'ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-400',
+								'fd-press fd:relative fd:flex fd:aspect-square fd:items-center fd:justify-center',
+								'fd:rounded-md fd:text-[0.75rem] fd:tabular-nums',
+								'fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-400',
 								! open &&
-									'ddts:cursor-not-allowed ddts:text-stone-300 ddts:line-through ddts:decoration-stone-300 ddts:dark:text-stone-700 ddts:dark:decoration-stone-700',
+									'fd:cursor-not-allowed fd:text-slate-300 fd:line-through fd:decoration-slate-300 fd:dark:text-slate-700 fd:dark:decoration-slate-700',
 								open &&
 									! isSelected &&
-									'ddts:cursor-pointer ddts:bg-brand-50 ddts:font-medium ddts:text-brand-800 ddts:hover:bg-brand-100 ddts:dark:bg-brand-700/20 ddts:dark:text-brand-200 ddts:dark:hover:bg-brand-700/30',
+									'fd:cursor-pointer fd:bg-brand-50 fd:font-medium fd:text-brand-800 fd:hover:bg-brand-100 fd:dark:bg-brand-700/20 fd:dark:text-brand-200 fd:dark:hover:bg-brand-700/30',
 								isSelected &&
-									'ddts:cursor-pointer ddts:bg-brand-700 ddts:font-semibold ddts:text-white ddts:dark:bg-brand-500 ddts:dark:text-stone-950'
+									'fd:cursor-pointer fd:bg-brand-700 fd:font-semibold fd:text-white fd:dark:bg-brand-500 fd:dark:text-slate-950'
 							) }
 						>
 							{ i + 1 }
@@ -153,7 +153,7 @@ export function AvailabilityCalendar( { data, selected, onSelect }: Props ) {
 							{ isToday && ! isSelected ? (
 								<span
 									aria-hidden="true"
-									className="ddts:absolute ddts:inset-0 ddts:rounded-md ddts:ring-1 ddts:ring-inset ddts:ring-stone-400 ddts:dark:ring-stone-500"
+									className="fd:absolute fd:inset-0 fd:rounded-md fd:ring-1 fd:ring-inset fd:ring-slate-400 fd:dark:ring-slate-500"
 								/>
 							) : null }
 
@@ -163,8 +163,8 @@ export function AvailabilityCalendar( { data, selected, onSelect }: Props ) {
 								<span
 									aria-hidden="true"
 									className={ cn(
-										'ddts:absolute ddts:bottom-0.5 ddts:size-0.5 ddts:rounded-full',
-										isSelected ? 'ddts:bg-white/70' : 'ddts:bg-brand-500/60'
+										'fd:absolute fd:bottom-0.5 fd:size-0.5 fd:rounded-full',
+										isSelected ? 'fd:bg-white/70' : 'fd:bg-brand-500/60'
 									) }
 								/>
 							) : null }

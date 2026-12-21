@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Blocks;
+namespace Flexa\Delivery\Blocks;
 
 use Automattic\WooCommerce\Blocks\Integrations\IntegrationInterface;
-use DDTS\Frontend\Assets;
+use Flexa\Delivery\Frontend\Assets;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 final class CheckoutIntegration implements IntegrationInterface {
 
 	public function get_name(): string {
-		return 'ddts-delivery';
+		return 'flexa-delivery';
 	}
 
 	public function initialize(): void {
@@ -27,39 +27,42 @@ final class CheckoutIntegration implements IntegrationInterface {
 		// wc-blocks-checkout handle. Depending on globals rather than bundling
 		// @woocommerce/blocks-checkout keeps this build-step free.
 		wp_register_script(
-			'ddts-checkout-block',
-			DDTS_URL . 'assets/js/ddts-checkout-block.js',
+			'flexa-delivery-checkout-block',
+			FLEXA_DELIVERY_URL . 'assets/js/flexa-delivery-checkout-block.js',
 			[
 				Assets::HANDLE_JS,
 				'wc-blocks-checkout',
+				'wc-blocks-checkout-events',
+				'wp-api-fetch',
+				'wp-data',
 				'wp-element',
 				'wp-i18n',
 				'wp-hooks',
 			],
-			DDTS_VERSION,
+			FLEXA_DELIVERY_VERSION,
 			true
 		);
 
 		wp_register_style(
-			'ddts-checkout-block',
-			DDTS_URL . 'assets/css/ddts-picker.css',
+			'flexa-delivery-checkout-block',
+			FLEXA_DELIVERY_URL . 'assets/css/flexa-delivery-picker.css',
 			[],
-			DDTS_VERSION
+			FLEXA_DELIVERY_VERSION
 		);
 
 		// The island reads its config from the same localized object the classic
 		// checkout uses, so the block inherits labels and REST config for free.
-		wp_localize_script( Assets::HANDLE_JS, 'ddtsData', Assets::instance()->script_data() );
+		wp_localize_script( Assets::HANDLE_JS, 'flexaDeliveryData', Assets::instance()->script_data() );
 	}
 
 	/** @return string[] */
 	public function get_script_handles(): array {
-		return [ 'ddts-checkout-block' ];
+		return [ 'flexa-delivery-checkout-block' ];
 	}
 
 	/** @return string[] */
 	public function get_editor_script_handles(): array {
-		return [ 'ddts-checkout-block' ];
+		return [ 'flexa-delivery-checkout-block' ];
 	}
 
 	/** @return array<string,mixed> */

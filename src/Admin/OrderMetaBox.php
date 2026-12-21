@@ -1,16 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Admin;
+namespace Flexa\Delivery\Admin;
 
-use DDTS\Domain\Availability;
-use DDTS\Domain\Booking;
-use DDTS\Domain\Notifications;
-use DDTS\Domain\Selection;
-use DDTS\Domain\TimeSlot;
-use DDTS\Support\Dates;
-use DDTS\Support\Settings;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Domain\Availability;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Domain\BookingLifecycle;
+use Flexa\Delivery\Domain\Fulfillment;
+use Flexa\Delivery\Domain\Notifications;
+use Flexa\Delivery\Domain\Selection;
+use Flexa\Delivery\Domain\TimeSlot;
+use Flexa\Delivery\Support\Dates;
+use Flexa\Delivery\Support\Settings;
+use Flexa\Delivery\Support\SingletonTrait;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -27,7 +29,7 @@ final class OrderMetaBox {
 
 	use SingletonTrait;
 
-	private const NONCE = 'ddts_order_meta';
+	private const NONCE = 'flexa_delivery_order_meta';
 
 	public function hooks(): void {
 		add_action( 'add_meta_boxes', [ $this, 'register' ], 30, 2 );
@@ -47,8 +49,8 @@ final class OrderMetaBox {
 		}
 
 		add_meta_box(
-			'ddts-delivery',
-			__( 'Delivery date & time', 'delivery-date-time-slots-for-woocommerce' ),
+			'flexa-delivery',
+			__( 'Delivery date & time', 'flexa-delivery' ),
 			[ $this, 'render' ],
 			$screen_id,
 			'side',
@@ -70,15 +72,28 @@ final class OrderMetaBox {
 		$date      = $selection?->date ?? '';
 		$slot_id   = $selection?->slot_id ?? '';
 		$slots     = ( new Availability() )->slots();
+		// Read from the meta as well: an order whose date was cleared has no
+		// booking, but is still a pickup from the same store.
+		$pickup      = 'pickup' === ( $selection?->fulfillment ?? (string) $order->get_meta( Booking::META_FULFILLMENT ) );
+		$location_id = $selection?->location_id ?? (string) $order->get_meta( Booking::META_LOCATION_ID );
 
 		wp_nonce_field( self::NONCE, self::NONCE );
+
+		if ( $pickup ) :
+			?>
+			<p>
+				<strong><?php esc_html_e( 'Pickup location', 'flexa-delivery' ); ?></strong><br />
+				<?php echo esc_html( Fulfillment::location_text( Fulfillment::location( $location_id ), $location_id ) ); ?>
+			</p>
+			<?php
+		endif;
 		?>
 		<p>
-			<label for="ddts_meta_date"><strong><?php esc_html_e( 'Delivery date', 'delivery-date-time-slots-for-woocommerce' ); ?></strong></label><br />
+			<label for="flexa_delivery_meta_date"><strong><?php $pickup ? esc_html_e( 'Pickup date', 'flexa-delivery' ) : esc_html_e( 'Delivery date', 'flexa-delivery' ); ?></strong></label><br />
 			<input
 				type="date"
-				id="ddts_meta_date"
-				name="ddts_meta_date"
+				id="flexa_delivery_meta_date"
+				name="flexa_delivery_meta_date"
 				class="widefat"
 				value="<?php echo esc_attr( $date ); ?>"
 			/>
@@ -86,9 +101,9 @@ final class OrderMetaBox {
 
 		<?php if ( [] !== $slots ) : ?>
 			<p>
-				<label for="ddts_meta_slot"><strong><?php esc_html_e( 'Time slot', 'delivery-date-time-slots-for-woocommerce' ); ?></strong></label><br />
-				<select id="ddts_meta_slot" name="ddts_meta_slot" class="widefat">
-					<option value=""><?php esc_html_e( '— None —', 'delivery-date-time-slots-for-woocommerce' ); ?></option>
+				<label for="flexa_delivery_meta_slot"><strong><?php $pickup ? esc_html_e( 'Pickup time', 'flexa-delivery' ) : esc_html_e( 'Time slot', 'flexa-delivery' ); ?></strong></label><br />
+				<select id="flexa_delivery_meta_slot" name="flexa_delivery_meta_slot" class="widefat">
+					<option value=""><?php esc_html_e( '— None —', 'flexa-delivery' ); ?></option>
 					<?php foreach ( $slots as $slot ) : ?>
 						<option value="<?php echo esc_attr( $slot->id ); ?>" <?php selected( $slot_id, $slot->id ); ?>>
 							<?php echo esc_html( $slot->display_label() ); ?>
@@ -109,11 +124,11 @@ final class OrderMetaBox {
 				<?php
 				printf(
 					/* translators: %s: stored time slot label. */
-					esc_html__( 'Stored slot: %s (no longer configured).', 'delivery-date-time-slots-for-woocommerce' ),
+					esc_html__( 'Stored slot: %s (no longer configured).', 'flexa-delivery' ),
 					esc_html( Booking::slot_label_for_order( $order ) )
 				);
 				?>
-				<input type="hidden" name="ddts_meta_slot" value="<?php echo esc_attr( $slot_id ); ?>" />
+				<input type="hidden" name="flexa_delivery_meta_slot" value="<?php echo esc_attr( $slot_id ); ?>" />
 			</p>
 		<?php endif; ?>
 
@@ -127,16 +142,16 @@ final class OrderMetaBox {
 
 		if ( is_array( $original ) && ( $original['date'] !== $date || $original['slot_id'] !== $slot_id ) ) :
 			?>
-			<p class="description ddts-original">
-				<strong><?php esc_html_e( 'Customer booked:', 'delivery-date-time-slots-for-woocommerce' ); ?></strong>
+			<p class="description fd-original">
+				<strong><?php esc_html_e( 'Customer booked:', 'flexa-delivery' ); ?></strong>
 				<?php echo esc_html( self::describe( $original['date'], $original['label'] ) ); ?>
 				<br />
-				<?php esc_html_e( 'The date above was changed after the order was placed. See the order notes for who changed it.', 'delivery-date-time-slots-for-woocommerce' ); ?>
+				<?php esc_html_e( 'The date above was changed after the order was placed. See the order notes for who changed it.', 'flexa-delivery' ); ?>
 			</p>
 		<?php endif; ?>
 
 		<p class="description">
-			<?php esc_html_e( 'Leave the date empty to remove the delivery booking from this order.', 'delivery-date-time-slots-for-woocommerce' ); ?>
+			<?php $pickup ? esc_html_e( 'Leave the date empty to remove the pickup booking from this order.', 'flexa-delivery' ) : esc_html_e( 'Leave the date empty to remove the delivery booking from this order.', 'flexa-delivery' ); ?>
 		</p>
 		<?php
 	}
@@ -162,7 +177,7 @@ final class OrderMetaBox {
 			return;
 		}
 
-		$date = isset( $_POST['ddts_meta_date'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['ddts_meta_date'] ) ) : '';
+		$date = isset( $_POST['flexa_delivery_meta_date'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['flexa_delivery_meta_date'] ) ) : '';
 
 		// Read before writing: the notification and the order note both have to
 		// say what the delivery was, and Booking has already overwritten it by
@@ -170,10 +185,12 @@ final class OrderMetaBox {
 		$was       = (string) $order->get_meta( Booking::META_DATE );
 		$was_label = Booking::slot_label_for_order( $order );
 
+		$current_before = Booking::for_order( $order );
+
 		if ( '' === $date ) {
 			Booking::delete_from_order( $order );
-			$this->note_change( $order, $was, $was_label, '', '' );
-			Notifications::instance()->notify_date_change( $order, $was, '' );
+			$this->note_change( $order, $was, $was_label, '', '', 'pickup' === ( $current_before?->fulfillment ?? '' ) );
+			Notifications::instance()->notify_date_change( $order, $was, '', $was_label, $current_before );
 
 			return;
 		}
@@ -182,11 +199,28 @@ final class OrderMetaBox {
 			return;
 		}
 
-		$slot_id = isset( $_POST['ddts_meta_slot'] ) ? sanitize_key( wp_unslash( (string) $_POST['ddts_meta_slot'] ) ) : '';
+		$slot_id = isset( $_POST['flexa_delivery_meta_slot'] ) ? sanitize_key( wp_unslash( (string) $_POST['flexa_delivery_meta_slot'] ) ) : '';
 
-		Booking::save_to_order( $order, new Selection( $date, $slot_id ) );
-		$this->note_change( $order, $was, $was_label, $date, Booking::slot_label_for_order( $order ) );
-		Notifications::instance()->notify_date_change( $order, $was, $date );
+		// Keep how the order is fulfilled: this box edits when, not how. A bare
+		// Selection defaults to delivery, which silently turned a pickup order
+		// into a delivery (and moved its booking out of the pickup's capacity).
+		$current = Booking::for_order( $order );
+
+		// With the date cleared earlier there is no booking, but how the order
+		// is fulfilled is still on it.
+		$fulfillment = $current ? $current->fulfillment : ( (string) $order->get_meta( Booking::META_FULFILLMENT ) ?: 'delivery' );
+		$location_id = $current ? $current->location_id : (string) $order->get_meta( Booking::META_LOCATION_ID );
+
+		$moved   = new Selection( $date, $slot_id, $fulfillment, 'pickup' === $fulfillment ? $location_id : '' );
+		$was_key = $current ? $current->date . '|' . $current->slot_id : '';
+
+		Booking::save_to_order( $order, $moved );
+		$this->note_change( $order, $was, $was_label, $date, Booking::slot_label_for_order( $order ), 'pickup' === $moved->fulfillment );
+
+		if ( $was_key !== $date . '|' . $slot_id && ! in_array( $order->get_status(), BookingLifecycle::released_statuses(), true ) ) {
+			BookingLifecycle::flag_over_capacity( $order, $moved );
+		}
+		Notifications::instance()->notify_date_change( $order, $was, $date, $was_label );
 	}
 
 	/**
@@ -197,17 +231,20 @@ final class OrderMetaBox {
 	 * looks at while the customer is on the phone. The customer is told
 	 * separately by notify_date_change(); this is the shop's own copy.
 	 */
-	private function note_change( WC_Order $order, string $old_date, string $old_label, string $new_date, string $new_label ): void {
+	private function note_change( WC_Order $order, string $old_date, string $old_label, string $new_date, string $new_label, bool $pickup = false ): void {
 		if ( $old_date === $new_date && $old_label === $new_label ) {
 			return;
 		}
 
 		$order->add_order_note(
 			sprintf(
-				/* translators: 1: the delivery as it was. 2: the delivery as it now is. */
-				__( 'Delivery changed from %1$s to %2$s.', 'delivery-date-time-slots-for-woocommerce' ),
-				self::describe( $old_date, $old_label ),
-				self::describe( $new_date, $new_label )
+				$pickup
+					/* translators: 1: the pickup as it was. 2: the pickup as it now is. */
+					? __( 'Pickup changed from %1$s to %2$s.', 'flexa-delivery' )
+					/* translators: 1: the delivery as it was. 2: the delivery as it now is. */
+					: __( 'Delivery changed from %1$s to %2$s.', 'flexa-delivery' ),
+				self::describe( $old_date, $old_label, $pickup ),
+				self::describe( $new_date, $new_label, $pickup )
 			),
 			0,
 			true
@@ -215,9 +252,9 @@ final class OrderMetaBox {
 	}
 
 	/** One delivery, written the way the rest of the plugin writes dates. */
-	private static function describe( string $date, string $label ): string {
+	private static function describe( string $date, string $label, bool $pickup = false ): string {
 		if ( '' === $date ) {
-			return __( 'no delivery booked', 'delivery-date-time-slots-for-woocommerce' );
+			return $pickup ? __( 'no pickup booked', 'flexa-delivery' ) : __( 'no delivery booked', 'flexa-delivery' );
 		}
 
 		$shown = Dates::format( $date, (string) Settings::instance()->get( 'date_display_format', '' ) );

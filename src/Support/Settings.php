@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Support;
+namespace Flexa\Delivery\Support;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +16,7 @@ final class Settings {
 
 	use SingletonTrait;
 
-	public const OPTION = 'ddts_settings';
+	public const OPTION = 'flexa_delivery_settings';
 
 	/** Most slots 'auto' will still render as radios before falling back to a dropdown. */
 	public const SLOT_RADIO_MAX = 5;
@@ -112,6 +112,8 @@ final class Settings {
 			'slot_fees'            => [ 'type' => 'fees', 'default' => [] ],
 			'weekday_fees'         => [ 'type' => 'fees', 'default' => [] ],
 			'delivery_fee_taxable' => [ 'type' => 'bool', 'default' => false ],
+			// Slot and weekday surcharges are delivery fees; pickup is free of them unless this is on.
+			'fees_on_pickup'       => [ 'type' => 'bool', 'default' => false ],
 			'delivery_rules'       => [
 				'type'    => 'delivery_rules',
 				'default' => [],
@@ -119,6 +121,10 @@ final class Settings {
 			'delivery_enabled'     => [ 'type' => 'bool', 'default' => true ],
 			'pickup_enabled'       => [ 'type' => 'bool', 'default' => false ],
 			'pickup_locations'     => [ 'type' => 'pickup_locations', 'default' => [] ],
+			// Who asks "delivery or pickup": this plugin's own chooser, which then
+			// narrows WooCommerce's shipping options to match, or WooCommerce's
+			// shipping options, which the picker then follows.
+			'fulfillment_mode'     => [ 'type' => 'fulfillment_mode', 'default' => 'plugin' ],
 
 			// Rendering.
 			'auto_inject_checkout' => [
@@ -242,7 +248,7 @@ final class Settings {
 		}
 
 		/** Filter the fully-resolved settings array on every read. */
-		$this->cache = (array) apply_filters( 'ddts/settings', $resolved );
+		$this->cache = (array) apply_filters( 'flexa_delivery/settings', $resolved );
 
 		return $this->cache;
 	}
@@ -283,7 +289,7 @@ final class Settings {
 		$all = $this->all();
 
 		/** Fires after settings are persisted. */
-		do_action( 'ddts/settings/saved', $all, array_keys( $partial ) );
+		do_action( 'flexa_delivery/settings/saved', $all, array_keys( $partial ) );
 
 		return $all;
 	}
@@ -307,6 +313,7 @@ final class Settings {
 			'hook'         => in_array( (string) $value, self::allowed_hooks(), true ) ? (string) $value : $fallback,
 			'slot_display' => in_array( (string) $value, self::allowed_slot_display_modes(), true ) ? (string) $value : $fallback,
 			'slot_input'   => in_array( (string) $value, self::allowed_slot_input_styles(), true ) ? (string) $value : $fallback,
+			'fulfillment_mode' => in_array( (string) $value, [ 'plugin', 'woocommerce' ], true ) ? (string) $value : $fallback,
 			'weekdays'     => self::cast_weekdays( $value ),
 			'dates'        => self::cast_dates( $value ),
 			'recurring'    => self::cast_recurring( $value ),
@@ -364,7 +371,7 @@ final class Settings {
 			$slots = is_array( $raw['slot_ids'] ?? null ) ? array_values( array_unique( array_filter( array_map( static fn( $slot ): string => is_scalar( $slot ) ? sanitize_key( (string) $slot ) : '', $raw['slot_ids'] ) ) ) ) : [];
 			if ( '' === $id || '' === $label || isset( $seen[ $id ] ) ) { continue; }
 			$seen[ $id ] = true;
-			$locations[] = [ 'id' => $id, 'label' => $label, 'slot_ids' => $slots, 'capacity' => max( 0, min( 9999, (int) ( $raw['capacity'] ?? 0 ) ) ) ];
+			$locations[] = [ 'id' => $id, 'label' => $label, 'address' => sanitize_text_field( (string) ( $raw['address'] ?? '' ) ), 'slot_ids' => $slots, 'capacity' => max( 0, min( 9999, (int) ( $raw['capacity'] ?? 0 ) ) ) ];
 		}
 		return $locations;
 	}
@@ -543,7 +550,10 @@ final class Settings {
 				continue;
 			}
 
-			$ids = array_keys( $clean );
+			// Slot ids are usually all digits ("08001100"), and PHP turns numeric
+			// array keys into integers, so cast back or the admin's strict
+			// includes() check never matches a stored block.
+			$ids = array_map( 'strval', array_keys( $clean ) );
 			sort( $ids );
 
 			$blocks[ $date ] = $ids;

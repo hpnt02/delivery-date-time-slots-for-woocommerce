@@ -1,5 +1,5 @@
 /**
- * Editor UI for the standalone [ddts/delivery-picker] block.
+ * Editor UI for the standalone [flexa-delivery/picker] block.
  *
  * Plain JS against the wp.* globals — no JSX, no build step. The block is
  * server-rendered, so save() returns null and the editor shows a description of
@@ -30,11 +30,11 @@
 	var TextControl = components.TextControl;
 	var ToggleControl = components.ToggleControl;
 
-	blocks.registerBlockType( 'ddts/delivery-picker', {
+	blocks.registerBlockType( 'flexa-delivery/picker', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
-			var blockProps = useBlockProps( { className: 'ddts-block-preview' } );
+			var blockProps = useBlockProps( { className: 'fd-block-preview' } );
 
 			return createElement(
 				Fragment,
@@ -44,24 +44,24 @@
 					null,
 					createElement(
 						PanelBody,
-						{ title: __( 'Delivery picker', 'delivery-date-time-slots-for-woocommerce' ) },
+						{ title: __( 'Delivery picker', 'flexa-delivery' ) },
 						createElement( ToggleControl, {
-							label: __( 'Show field label', 'delivery-date-time-slots-for-woocommerce' ),
+							label: __( 'Show field label', 'flexa-delivery' ),
 							checked: !! attributes.showLabel,
 							onChange: function ( value ) {
 								setAttributes( { showLabel: value } );
 							},
 						} ),
 						createElement( TextControl, {
-							label: __( 'Custom label', 'delivery-date-time-slots-for-woocommerce' ),
-							help: __( 'Leave empty to use the label from the plugin settings.', 'delivery-date-time-slots-for-woocommerce' ),
+							label: __( 'Custom label', 'flexa-delivery' ),
+							help: __( 'Leave empty to use the label from the plugin settings.', 'flexa-delivery' ),
 							value: attributes.title || '',
 							onChange: function ( value ) {
 								setAttributes( { title: value } );
 							},
 						} ),
 						createElement( TextControl, {
-							label: __( 'Help text', 'delivery-date-time-slots-for-woocommerce' ),
+							label: __( 'Help text', 'flexa-delivery' ),
 							value: attributes.description || '',
 							onChange: function ( value ) {
 								setAttributes( { description: value } );
@@ -74,18 +74,18 @@
 					blockProps,
 					createElement(
 						'div',
-						{ className: 'ddts-block-preview__inner' },
+						{ className: 'fd-block-preview__inner' },
 						createElement(
 							'strong',
 							null,
-							attributes.title || __( 'Delivery date', 'delivery-date-time-slots-for-woocommerce' )
+							attributes.title || __( 'Delivery date', 'flexa-delivery' )
 						),
 						createElement(
 							'p',
 							null,
 							__(
 								'A delivery calendar and time-slot chooser render here on the front end.',
-								'delivery-date-time-slots-for-woocommerce'
+								'flexa-delivery'
 							)
 						)
 					)

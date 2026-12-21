@@ -1,11 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Admin;
+namespace Flexa\Delivery\Admin;
 
-use DDTS\Rest\BaseController;
-use DDTS\Support\Settings;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Rest\BaseController;
+use Flexa\Delivery\Support\Dates;
+use Flexa\Delivery\Support\Settings;
+use Flexa\Delivery\Support\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +17,7 @@ final class Assets {
 
 	use SingletonTrait;
 
-	public const HANDLE    = 'ddts-admin';
+	public const HANDLE    = 'flexa-delivery-admin';
 	private const DIST     = 'assets/dist/admin/';
 	private const JS_FILE  = 'app.js';
 	private const CSS_FILE = 'app.css';
@@ -30,7 +31,7 @@ final class Assets {
 			return;
 		}
 
-		$js_path = DDTS_PATH . self::DIST . self::JS_FILE;
+		$js_path = FLEXA_DELIVERY_PATH . self::DIST . self::JS_FILE;
 
 		if ( ! is_readable( $js_path ) ) {
 			add_action( 'admin_notices', [ $this, 'render_missing_build_notice' ] );
@@ -40,25 +41,25 @@ final class Assets {
 
 		wp_enqueue_script(
 			self::HANDLE,
-			DDTS_URL . self::DIST . self::JS_FILE,
+			FLEXA_DELIVERY_URL . self::DIST . self::JS_FILE,
 			[ 'wp-hooks', 'wp-i18n' ],
 			(string) filemtime( $js_path ),
 			true
 		);
 
-		$css_path = DDTS_PATH . self::DIST . self::CSS_FILE;
+		$css_path = FLEXA_DELIVERY_PATH . self::DIST . self::CSS_FILE;
 
 		if ( is_readable( $css_path ) ) {
 			wp_enqueue_style(
 				self::HANDLE,
-				DDTS_URL . self::DIST . self::CSS_FILE,
+				FLEXA_DELIVERY_URL . self::DIST . self::CSS_FILE,
 				[],
 				(string) filemtime( $css_path )
 			);
 		}
 
-		wp_localize_script( self::HANDLE, 'ddtsAdmin', $this->script_data() );
-		wp_set_script_translations( self::HANDLE, 'delivery-date-time-slots-for-woocommerce', DDTS_PATH . 'languages' );
+		wp_localize_script( self::HANDLE, 'flexaDeliveryAdmin', $this->script_data() );
+		wp_set_script_translations( self::HANDLE, 'flexa-delivery', FLEXA_DELIVERY_PATH . 'languages' );
 	}
 
 	/**
@@ -77,11 +78,43 @@ final class Assets {
 			'startOfWeek'  => (int) get_option( 'start_of_week', 0 ),
 			'schema'       => array_keys( Settings::schema() ),
 			// Default selection for the holiday importer.
-			'storeCountry' => \DDTS\Rest\HolidaysController::store_country(),
+			'storeCountry' => \Flexa\Delivery\Rest\HolidaysController::store_country(),
+			// Which tab opens first: operations (the daily list) or settings.
+			'view'         => $this->current_view(),
+			'today'        => Dates::today(),
+			'pages'        => [
+				'settings'   => add_query_arg( 'tab', 'settings', Menu::url() ),
+				'operations' => Operations::url(),
+			],
+			// Base download link; the screen appends &date= and &format=.
+			'exportUrl'    => wp_nonce_url( admin_url( 'admin-post.php?action=flexa_delivery_operations_export' ), 'flexa_delivery_operations_export' ),
 		];
 
 		/** Filter the data object handed to the React admin app. */
-		return (array) apply_filters( 'ddts/admin/script_data', $data );
+		return (array) apply_filters( 'flexa_delivery/admin/script_data', $data );
+	}
+
+	private function current_view(): string {
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen switch.
+
+		if ( in_array( $tab, [ 'operations', 'settings' ], true ) ) {
+			return $tab;
+		}
+
+		// No tab asked for: open the daily list once the shop is set up, and the
+		// settings while it is not.
+		return self::is_set_up() ? 'operations' : 'settings';
+	}
+
+	/** The essentials a shop needs before customers can book anything. */
+	private static function is_set_up(): bool {
+		$settings = Settings::instance();
+
+		if ( ! $settings->bool( 'enabled' ) || count( (array) $settings->get( 'blocked_weekdays', [] ) ) >= 7 ) {
+			return false;
+		}
+
+		return ! $settings->bool( 'slots_enabled' ) || [] !== (array) $settings->get( 'time_slots', [] );
 	}
 
 	/**
@@ -102,7 +135,7 @@ final class Assets {
 			'<div class="notice notice-warning"><p>%s</p></div>',
 			esc_html__(
 				'The Delivery Date admin interface has not been built yet. Run "pnpm install && pnpm build" inside apps/admin.',
-				'delivery-date-time-slots-for-woocommerce'
+				'flexa-delivery'
 			)
 		);
 	}

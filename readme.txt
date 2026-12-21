@@ -1,5 +1,5 @@
-=== Delivery Date & Time Slots for WooCommerce ===
-Contributors: hpnt
+=== Flexa Delivery – Delivery Date & Time Slots for WooCommerce ===
+Contributors: flexatech
 Tags: woocommerce, delivery date, time slots, checkout, delivery
 Requires at least: 6.4
 Tested up to: 7.1
@@ -49,13 +49,13 @@ Most delivery-date plugins support one checkout and bolt the other on later. Thi
 
 * **Checkout Blocks** — a native inner block
 * **Classic checkout** — inserted automatically, at a position you choose
-* **Shortcode** — `[ddts_delivery_picker]`
+* **Shortcode** — `[flexa_delivery_picker]`
 * **Gutenberg** — "Delivery date picker" block
 * **Elementor** — "Delivery Date Picker" widget with style controls
 
 = Built for developers =
 
-A documented, stable hook API — filters for availability, slot capacity, conditional visibility and display formatting, plus PHP actions, JavaScript hooks via `@wordpress/hooks`, and a REST namespace (`ddts/v1`). See HOOKS.md in the plugin folder.
+A documented, stable hook API — filters for availability, slot capacity, conditional visibility and display formatting, plus PHP actions, JavaScript hooks via `@wordpress/hooks`, and a REST namespace (`flexa-delivery/v1`). See HOOKS.md in the plugin folder.
 
 High-Performance Order Storage (HPOS) is supported; the delivery date is written through the order CRUD, never with `update_post_meta()`.
 
@@ -90,7 +90,7 @@ so you can block them in one click.
   https://date.nager.at/Home/Privacy
 
 Removing the feature entirely is one line:
-`add_filter( 'ddts/holidays/pre_fetch', '__return_empty_array' );`
+`add_filter( 'flexa_delivery/holidays/pre_fetch', '__return_empty_array' );`
 
 == Frequently Asked Questions ==
 

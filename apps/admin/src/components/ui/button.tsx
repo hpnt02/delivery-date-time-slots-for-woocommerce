@@ -4,27 +4,27 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/cn';
 
 const buttonVariants = cva(
-	'ddts-press ddts:inline-flex ddts:items-center ddts:justify-center ddts:gap-1.5 ddts:whitespace-nowrap ddts:rounded-md ddts:text-sm ddts:font-medium ddts:cursor-pointer ddts:focus-visible:outline-none ddts:focus-visible:ring-3 ddts:focus-visible:ring-brand-200 ddts:disabled:pointer-events-none ddts:disabled:opacity-45 ddts:[&_svg]:size-4 ddts:[&_svg]:shrink-0',
+	'fd-press fd:inline-flex fd:items-center fd:justify-center fd:gap-2 fd:whitespace-nowrap fd:rounded-md fd:text-sm fd:font-medium fd:cursor-pointer fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-500 fd:focus-visible:ring-offset-2 fd:disabled:pointer-events-none fd:disabled:opacity-50 fd:[&_svg]:size-4 fd:[&_svg]:shrink-0',
 	{
 		variants: {
 			variant: {
 				default:
-					'ddts:bg-brand-700 ddts:text-white ddts:hover:bg-brand-800 ddts:dark:bg-brand-500 ddts:dark:hover:bg-brand-400 ddts:dark:text-stone-950',
+					'fd:bg-brand-600 fd:text-white fd:hover:bg-brand-700',
 				outline:
-					'ddts:border ddts:border-stone-300 ddts:bg-white ddts:text-stone-800 ddts:hover:border-stone-400 ddts:hover:bg-stone-50 ddts:dark:border-stone-700 ddts:dark:bg-stone-900 ddts:dark:text-stone-100 ddts:dark:hover:bg-stone-800',
+					'fd:border fd:border-solid fd:border-slate-300 fd:bg-white fd:text-slate-800 fd:hover:border-brand-300 fd:hover:bg-brand-50 fd:hover:text-brand-700 fd:dark:border-slate-700 fd:dark:bg-slate-900 fd:dark:text-slate-100 fd:dark:hover:bg-slate-800',
 				ghost:
-					'ddts:text-stone-600 ddts:hover:bg-stone-100 ddts:hover:text-stone-900 ddts:dark:text-stone-300 ddts:dark:hover:bg-stone-800 ddts:dark:hover:text-stone-50',
+					'fd:text-slate-600 fd:hover:bg-slate-100 fd:hover:text-slate-900 fd:dark:text-slate-300 fd:dark:hover:bg-slate-800 fd:dark:hover:text-slate-50',
 				destructive:
-					'ddts:bg-red-700 ddts:text-white ddts:hover:bg-red-800 ddts:focus-visible:ring-red-200',
+					'fd:bg-red-700 fd:text-white fd:hover:bg-red-800 fd:focus-visible:ring-red-200',
 				// Tertiary: reduces the "one filled + one ghost" pairing that makes
 				// every dialog footer look the same.
-				link: 'ddts:text-brand-700 ddts:underline ddts:underline-offset-4 ddts:decoration-brand-700/30 ddts:hover:decoration-brand-700 ddts:dark:text-brand-300',
+				link: 'fd:text-brand-700 fd:underline fd:underline-offset-4 fd:decoration-brand-700/30 fd:hover:decoration-brand-700 fd:dark:text-brand-300',
 			},
 			size: {
-				default: 'ddts:h-9 ddts:px-3.5',
-				sm: 'ddts:h-8 ddts:px-3 ddts:text-[0.8125rem]',
-				lg: 'ddts:h-10 ddts:px-5',
-				icon: 'ddts:h-8 ddts:w-8',
+				default: 'fd:h-9 fd:px-4',
+				sm: 'fd:h-8 fd:px-3 fd:text-[0.8125rem]',
+				lg: 'fd:h-10 fd:px-5',
+				icon: 'fd:h-8 fd:w-8',
 			},
 		},
 		defaultVariants: {

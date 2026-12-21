@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Plus, X, CalendarClock } from 'lucide-react';
 import type { PanelProps } from './panel';
 import { Input } from '@/components/ui/input';
+import { TimePicker } from '@/components/ui/time-picker';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Button } from '@/components/ui/button';
 import { useUiStore } from '@/lib/store';
 import { __, sprintf } from '@/lib/i18n';
@@ -87,51 +89,46 @@ export function SpecialHoursSection( { draft, update }: PanelProps ) {
 	};
 
 	return (
-		<div className="ddts:border-t ddts:border-stone-150 ddts:px-6 ddts:py-5 ddts:dark:border-stone-800">
-			<h3 className="ddts:text-[0.875rem] ddts:font-medium ddts:text-stone-800 ddts:dark:text-stone-100">
+		<div className="fd:border-t fd:border-slate-150 fd:px-6 fd:py-5 fd:dark:border-slate-800">
+			<h3 className="fd:text-[0.875rem] fd:font-medium fd:text-slate-800 fd:dark:text-slate-100">
 				{ __( 'Different hours on a date' ) }
 			</h3>
-			<p className="ddts:mt-1 ddts:max-w-[58ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+			<p className="fd:mt-1 fd:max-w-[58ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 				{ __(
 					'For a holiday you still deliver on, but at different times. Hours added here replace the usual timetable on that date — the normal slots are not offered.'
 				) }
 			</p>
 
-			<div className="ddts:mt-4 ddts:flex ddts:flex-wrap ddts:items-center ddts:gap-2">
-				<Input
-					type="date"
+			<div className="fd:mt-4 fd:flex fd:flex-wrap fd:items-center fd:gap-2">
+				<DatePicker
 					aria-label={ __( 'Date these hours apply to' ) }
-					className="ddts:w-44"
+					className="fd:w-48"
 					value={ date }
-					onChange={ ( event ) => {
-						setDate( event.target.value );
+					onChange={ ( next ) => {
+						setDate( next );
 						setError( null );
 					} }
 				/>
-				<Input
-					type="time"
-					step={ 60 }
+				<TimePicker
 					aria-label={ __( 'Opening time' ) }
-					className="ddts:w-36"
+					className="fd:w-36"
 					value={ start }
-					onChange={ ( event ) => setStart( event.target.value ) }
+					onChange={ ( value ) => setStart( value ) }
 				/>
-				<span aria-hidden="true" className="ddts:text-stone-400">
+				<span aria-hidden="true" className="fd:text-slate-400">
 					&ndash;
 				</span>
-				<Input
-					type="time"
-					step={ 60 }
+				<TimePicker
 					aria-label={ __( 'Closing time' ) }
-					className="ddts:w-36"
+					className="fd:w-36"
 					value={ end }
-					onChange={ ( event ) => setEnd( event.target.value ) }
+					onChange={ ( value ) => setEnd( value ) }
 				/>
 				<Input
 					type="text"
 					aria-label={ __( 'Name for these hours' ) }
 					placeholder={ __( 'Optional name, e.g. Christmas Eve' ) }
-					className="ddts:min-w-48 ddts:flex-1"
+					className="fd:min-w-48 fd:flex-1"
 					value={ label }
 					onChange={ ( event ) => setLabel( event.target.value ) }
 				/>
@@ -142,31 +139,31 @@ export function SpecialHoursSection( { draft, update }: PanelProps ) {
 			</div>
 
 			{ error ? (
-				<p className="ddts:mt-2 ddts:text-[0.8125rem] ddts:text-red-700 ddts:dark:text-red-400">
+				<p className="fd:mt-2 fd:text-[0.8125rem] fd:text-red-700 fd:dark:text-red-400">
 					{ error }
 				</p>
 			) : null }
 
 			{ special.length > 0 ? (
-				<ul className="ddts:mt-4 ddts:flex ddts:flex-col ddts:gap-2">
+				<ul className="fd:mt-4 fd:flex fd:flex-col fd:gap-2">
 					{ special.map( ( slot ) => (
 						<li
 							key={ slot.id }
-							className="ddts:flex ddts:flex-wrap ddts:items-center ddts:gap-x-3 ddts:gap-y-1.5 ddts:rounded-lg ddts:border ddts:border-brand-200 ddts:bg-brand-50/50 ddts:px-3 ddts:py-2.5 ddts:dark:border-brand-900 ddts:dark:bg-brand-900/20"
+							className="fd:flex fd:flex-wrap fd:items-center fd:gap-x-3 fd:gap-y-1.5 fd:rounded-lg fd:border fd:border-brand-200 fd:bg-brand-50/50 fd:px-3 fd:py-2.5 fd:dark:border-brand-900 fd:dark:bg-brand-900/20"
 						>
 							<CalendarClock
 								aria-hidden="true"
-								className="ddts:size-4 ddts:shrink-0 ddts:text-brand-600 ddts:dark:text-brand-300"
+								className="fd:size-4 fd:shrink-0 fd:text-brand-600 fd:dark:text-brand-300"
 							/>
-							<span className="ddts:text-[0.8125rem] ddts:font-medium ddts:tabular-nums ddts:text-stone-800 ddts:dark:text-stone-100">
+							<span className="fd:text-[0.8125rem] fd:font-medium fd:tabular-nums fd:text-slate-800 fd:dark:text-slate-100">
 								{ slot.start } &ndash; { slot.end }
 							</span>
 							{ slot.label ? (
-								<span className="ddts:text-[0.8125rem] ddts:text-stone-600 ddts:dark:text-stone-300">
+								<span className="fd:text-[0.8125rem] fd:text-slate-600 fd:dark:text-slate-300">
 									{ slot.label }
 								</span>
 							) : null }
-							<span className="ddts:text-[0.75rem] ddts:text-stone-500 ddts:dark:text-stone-400">
+							<span className="fd:text-[0.75rem] fd:text-slate-500 fd:dark:text-slate-400">
 								{ ( slot.dates ?? [] ).map( readable ).join( ', ' ) }
 							</span>
 
@@ -178,9 +175,9 @@ export function SpecialHoursSection( { draft, update }: PanelProps ) {
 									`${ slot.start }–${ slot.end }`
 								) }
 								onClick={ () => remove( slot.id ) }
-								className="ddts:ml-auto ddts:flex ddts:size-6 ddts:cursor-pointer ddts:items-center ddts:justify-center ddts:rounded ddts:text-stone-400 ddts:transition-colors ddts:hover:bg-red-50 ddts:hover:text-red-700 ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-300 ddts:dark:hover:bg-red-500/15 ddts:dark:hover:text-red-300"
+								className="fd:ml-auto fd:flex fd:size-6 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded fd:text-slate-400 fd:transition-colors fd:hover:bg-red-50 fd:hover:text-red-700 fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-300 fd:dark:hover:bg-red-500/15 fd:dark:hover:text-red-300"
 							>
-								<X aria-hidden="true" className="ddts:size-3.5" />
+								<X aria-hidden="true" className="fd:size-3.5" />
 							</button>
 						</li>
 					) ) }
@@ -189,12 +186,12 @@ export function SpecialHoursSection( { draft, update }: PanelProps ) {
 
 			{ /* These are ordinary slots underneath, so the full editor — capacity,
 			     extra dates, renaming — is one tab away rather than rebuilt here. */ }
-			<p className="ddts:mt-3 ddts:text-[0.75rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+			<p className="fd:mt-3 fd:text-[0.75rem] fd:text-slate-400 fd:dark:text-slate-500">
 				{ __( 'These are time slots pinned to a date.' ) }{ ' ' }
 				<button
 					type="button"
 					onClick={ () => setActiveTab( 'slots' ) }
-					className="ddts:cursor-pointer ddts:font-medium ddts:text-brand-700 ddts:underline-offset-2 ddts:hover:underline ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-300 ddts:dark:text-brand-300"
+					className="fd:cursor-pointer fd:font-medium fd:text-brand-700 fd:underline-offset-2 fd:hover:underline fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-300 fd:dark:text-brand-300"
 				>
 					{ __( 'Edit them on the Time slots tab' ) }
 				</button>

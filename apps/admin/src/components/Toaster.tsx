@@ -13,7 +13,7 @@ import { useUiStore } from '@/lib/store';
 const claim = { holder: null as symbol | null };
 
 export function Toaster(): React.ReactElement | null {
-	const id = React.useRef( Symbol( 'ddts-toaster' ) );
+	const id = React.useRef( Symbol( 'fd-toaster' ) );
 	const [ owns, setOwns ] = React.useState( false );
 
 	React.useEffect( () => {
@@ -52,7 +52,7 @@ export function Toaster(): React.ReactElement | null {
 
 	return createPortal(
 		<div
-			className="ddts:pointer-events-none ddts:fixed ddts:left-1/2 ddts:top-10 ddts:z-[160003] ddts:flex ddts:-translate-x-1/2 ddts:flex-col ddts:gap-2"
+			className="fd:pointer-events-none fd:fixed fd:left-1/2 fd:top-10 fd:z-[160003] fd:flex fd:-translate-x-1/2 fd:flex-col fd:gap-2"
 			role="status"
 			aria-live="polite"
 		>
@@ -60,17 +60,17 @@ export function Toaster(): React.ReactElement | null {
 				<div
 					key={ toast.id }
 					className={ cn(
-						'ddts:pointer-events-auto ddts:flex ddts:items-center ddts:gap-2 ddts:rounded-md ddts:px-3 ddts:py-2',
-						'ddts:text-sm ddts:shadow-lg ddts:animate-in ddts:fade-in-0 ddts:slide-in-from-top-2',
+						'fd:pointer-events-auto fd:flex fd:items-center fd:gap-2 fd:rounded-md fd:px-3 fd:py-2',
+						'fd:text-sm fd:shadow-lg fd:animate-in fd:fade-in-0 fd:slide-in-from-top-2',
 						toast.tone === 'error'
-							? 'ddts:bg-red-600 ddts:text-white'
-							: 'ddts:bg-stone-900 ddts:text-white'
+							? 'fd:bg-red-600 fd:text-white'
+							: 'fd:bg-slate-900 fd:text-white'
 					) }
 				>
 					{ toast.tone === 'error' ? (
-						<AlertCircle aria-hidden="true" className="ddts:size-4" />
+						<AlertCircle aria-hidden="true" className="fd:size-4" />
 					) : (
-						<CheckCircle2 aria-hidden="true" className="ddts:size-4" />
+						<CheckCircle2 aria-hidden="true" className="fd:size-4" />
 					) }
 					<span>{ toast.message }</span>
 				</div>

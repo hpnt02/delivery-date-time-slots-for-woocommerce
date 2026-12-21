@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Domain;
+namespace Flexa\Delivery\Domain;
 
-use DDTS\Support\Dates;
-use DDTS\Support\Settings;
+use Flexa\Delivery\Support\Dates;
+use Flexa\Delivery\Support\Settings;
 use DateTimeImmutable;
 
 defined( 'ABSPATH' ) || exit;
@@ -40,12 +40,12 @@ final class Availability {
 
 	public function min_lead_hours(): int {
 		/** Filter the minimum notice, in hours, before the earliest delivery. */
-		return max( 0, (int) apply_filters( 'ddts/availability/min_lead_hours', $this->settings->int( 'min_lead_hours' ) ) );
+		return max( 0, (int) apply_filters( 'flexa_delivery/availability/min_lead_hours', $this->settings->int( 'min_lead_hours' ) ) );
 	}
 
 	public function max_days_ahead(): int {
 		/** Filter how many days ahead the calendar reaches. */
-		$days = (int) apply_filters( 'ddts/availability/max_days_ahead', $this->settings->int( 'max_days_ahead' ) );
+		$days = (int) apply_filters( 'flexa_delivery/availability/max_days_ahead', $this->settings->int( 'max_days_ahead' ) );
 
 		return max( 0, min( self::MAX_WINDOW_DAYS, $days ) );
 	}
@@ -53,7 +53,7 @@ final class Availability {
 	/** @return int[] 0 = Sunday, matching WordPress. */
 	public function blocked_weekdays(): array {
 		/** Filter the weekdays on which no delivery happens. */
-		$days = (array) apply_filters( 'ddts/availability/blocked_weekdays', (array) $this->settings->get( 'blocked_weekdays', [] ) );
+		$days = (array) apply_filters( 'flexa_delivery/availability/blocked_weekdays', (array) $this->settings->get( 'blocked_weekdays', [] ) );
 
 		return array_values( array_unique( array_filter( array_map( 'intval', $days ), static fn ( int $d ): bool => $d >= 0 && $d <= 6 ) ) );
 	}
@@ -61,7 +61,7 @@ final class Availability {
 	/** @return string[] Y-m-d holiday list. */
 	public function blocked_dates(): array {
 		/** Filter the explicitly blocked calendar dates. */
-		$dates = (array) apply_filters( 'ddts/availability/blocked_dates', (array) $this->settings->get( 'blocked_dates', [] ) );
+		$dates = (array) apply_filters( 'flexa_delivery/availability/blocked_dates', (array) $this->settings->get( 'blocked_dates', [] ) );
 
 		return array_values( array_filter( array_map( 'strval', $dates ), [ Dates::class, 'is_valid' ] ) );
 	}
@@ -69,7 +69,7 @@ final class Availability {
 	/** @return string[] MM-DD entries closed in every year. */
 	public function blocked_recurring(): array {
 		/** Filter the month-day pairs blocked in every year. */
-		$days = (array) apply_filters( 'ddts/availability/blocked_recurring', (array) $this->settings->get( 'blocked_recurring', [] ) );
+		$days = (array) apply_filters( 'flexa_delivery/availability/blocked_recurring', (array) $this->settings->get( 'blocked_recurring', [] ) );
 
 		return array_values(
 			array_filter(
@@ -96,7 +96,7 @@ final class Availability {
 		}
 
 		/** Filter the full slot list. Pro replaces this to vary slots by weekday. */
-		$slots = (array) apply_filters( 'ddts/availability/slots', $slots );
+		$slots = (array) apply_filters( 'flexa_delivery/availability/slots', $slots );
 
 		$slots = array_values( array_filter( $slots, static fn ( $s ): bool => $s instanceof TimeSlot ) );
 
@@ -114,7 +114,7 @@ final class Availability {
 			return 0;
 		}
 		/** Filter the maximum number of deliveries accepted on a single date. 0 = unlimited. */
-		return max( 0, (int) apply_filters( 'ddts/availability/max_orders_per_day', $this->settings->int( 'max_orders_per_day' ) ) );
+		return max( 0, (int) apply_filters( 'flexa_delivery/availability/max_orders_per_day', $this->settings->int( 'max_orders_per_day' ) ) );
 	}
 
 	/**
@@ -175,7 +175,7 @@ final class Availability {
 	 * counting — "order before 14:00 for delivery tomorrow".
 	 */
 	public function cutoff_time(): string {
-		$time = (string) apply_filters( 'ddts/availability/cutoff_time', (string) $this->settings->get( 'cutoff_time', '' ) );
+		$time = (string) apply_filters( 'flexa_delivery/availability/cutoff_time', (string) $this->settings->get( 'cutoff_time', '' ) );
 
 		return Dates::is_valid_time( $time ) ? $time : '';
 	}
@@ -234,7 +234,7 @@ final class Availability {
 		$available = $this->compute_date_available( $date );
 
 		/** Filter the final availability verdict for one date. */
-		return (bool) apply_filters( 'ddts/availability/date_is_available', $available, $date, $this );
+		return (bool) apply_filters( 'flexa_delivery/availability/date_is_available', $available, $date, $this );
 	}
 
 	private function compute_date_available( string $date ): bool {
@@ -296,7 +296,7 @@ final class Availability {
 		$closed = isset( $blocks[ $date ] ) && is_array( $blocks[ $date ] ) ? $blocks[ $date ] : [];
 
 		/** Filter the slot ids closed on one specific date. */
-		$closed = (array) apply_filters( 'ddts/availability/slot_blocks', $closed, $date, $this );
+		$closed = (array) apply_filters( 'flexa_delivery/availability/slot_blocks', $closed, $date, $this );
 
 		return array_values( array_filter( array_map( 'strval', $closed ) ) );
 	}
@@ -353,7 +353,7 @@ final class Availability {
 		}
 
 		/** Filter the slots offered on one specific date. */
-		$open = (array) apply_filters( 'ddts/availability/slots_for_date', $open, $date, $this );
+		$open = (array) apply_filters( 'flexa_delivery/availability/slots_for_date', $open, $date, $this );
 
 		return array_values( array_filter( $open, static fn ( $s ): bool => $s instanceof TimeSlot ) );
 	}
@@ -379,7 +379,7 @@ final class Availability {
 	/** Effective per-slot limit, shared by calendar and reservation writes. */
 	public function slot_capacity( TimeSlot $slot, string $date ): int {
 		/** Filter the maximum number of orders for a slot on a date. 0 = unlimited. */
-		$capacity = (int) apply_filters( 'ddts/slot/capacity', $slot->capacity, $slot->id, $date, $this );
+		$capacity = (int) apply_filters( 'flexa_delivery/slot/capacity', $slot->capacity, $slot->id, $date, $this );
 
 		$location = 'pickup' === $this->fulfillment ? Fulfillment::location( $this->location_id ) : null;
 		if ( is_array( $location ) && (int) $location['capacity'] > 0 ) {
@@ -393,16 +393,23 @@ final class Availability {
 	 *
 	 * Both checkout flows call this, so classic and Blocks reject exactly the
 	 * same input for exactly the same reason.
+	 *
+	 * $partial is for the picker saving a choice while the shopper is still
+	 * making it: a date with no slot yet is a step, not a mistake. Refusing it
+	 * showed "Please choose a delivery time slot" the moment a date was
+	 * clicked. Checkout never passes it, so a missing slot is still refused there.
 	 */
-	public function validate( ?Selection $selection ): bool|\WP_Error {
+	public function validate( ?Selection $selection, bool $partial = false ): bool|\WP_Error {
 		$required      = $this->settings->bool( 'date_required' );
-		$slot_required = $this->settings->bool( 'slot_required' );
+		$slot_required = $this->settings->bool( 'slot_required' ) && ! $partial;
+		// Speak to a shopper who is collecting in pickup terms.
+		$pickup        = 'pickup' === ( $selection instanceof Selection ? $selection->fulfillment : Fulfillment::current()[0] );
 
 		if ( ! $selection instanceof Selection ) {
 			if ( $required ) {
 				return new \WP_Error(
-					'ddts_date_required',
-					__( 'Please choose a delivery date.', 'delivery-date-time-slots-for-woocommerce' )
+					'flexa_delivery_date_required',
+					$pickup ? __( 'Please choose a pickup date.', 'flexa-delivery' ) : __( 'Please choose a delivery date.', 'flexa-delivery' )
 				);
 			}
 
@@ -410,13 +417,22 @@ final class Availability {
 		}
 
 		if ( ! Fulfillment::valid( $selection ) ) {
-			return new \WP_Error( 'ddts_invalid_fulfillment', __( 'That fulfilment option is no longer available. Please choose another option.', 'delivery-date-time-slots-for-woocommerce' ) );
+			return new \WP_Error( 'flexa_delivery_invalid_fulfillment', __( 'That delivery or pickup option is no longer available. Please choose again.', 'flexa-delivery' ) );
+		}
+
+		if ( ! $partial && ! Fulfillment::matches_shipping( $selection ) ) {
+			return new \WP_Error(
+				'flexa_delivery_fulfillment_changed',
+				__( 'You changed between delivery and pickup. Please choose your date and time again.', 'flexa-delivery' )
+			);
 		}
 
 		if ( ! $this->is_date_available( $selection->date ) ) {
 			return new \WP_Error(
-				'ddts_date_unavailable',
-				__( 'The delivery date you selected is no longer available. Please pick another date.', 'delivery-date-time-slots-for-woocommerce' )
+				'flexa_delivery_date_unavailable',
+				$pickup
+					? __( 'The pickup date you selected is no longer available. Please pick another date.', 'flexa-delivery' )
+					: __( 'The delivery date you selected is no longer available. Please pick another date.', 'flexa-delivery' )
 			);
 		}
 
@@ -425,8 +441,8 @@ final class Availability {
 		if ( ! $selection->has_slot() ) {
 			if ( $slot_required && [] !== $open_slots ) {
 				return new \WP_Error(
-					'ddts_slot_required',
-					__( 'Please choose a delivery time slot.', 'delivery-date-time-slots-for-woocommerce' )
+					'flexa_delivery_slot_required',
+					$pickup ? __( 'Please choose a pickup time.', 'flexa-delivery' ) : __( 'Please choose a delivery time slot.', 'flexa-delivery' )
 				);
 			}
 
@@ -437,8 +453,10 @@ final class Availability {
 
 		if ( ! in_array( $selection->slot_id, $ids, true ) ) {
 			return new \WP_Error(
-				'ddts_slot_unavailable',
-				__( 'The delivery time slot you selected is no longer available. Please pick another slot.', 'delivery-date-time-slots-for-woocommerce' )
+				'flexa_delivery_slot_unavailable',
+				$pickup
+					? __( 'The pickup time you selected is not available at this store on that day. Please pick another time.', 'flexa-delivery' )
+					: __( 'The delivery time slot you selected is no longer available. Please pick another slot.', 'flexa-delivery' )
 			);
 		}
 
@@ -493,7 +511,7 @@ final class Availability {
 		];
 
 		/** Filter the entire calendar payload before it reaches any front end. */
-		return (array) apply_filters( 'ddts/availability/calendar', $payload, $this );
+		return (array) apply_filters( 'flexa_delivery/availability/calendar', $payload, $this );
 	}
 
 	private function slot_instant( string $date, string $time ): DateTimeImmutable {

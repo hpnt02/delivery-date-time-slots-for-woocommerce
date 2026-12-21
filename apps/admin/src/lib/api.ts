@@ -2,28 +2,32 @@ import type { AdminBootstrap } from '@/types';
 
 declare global {
 	interface Window {
-		ddtsAdmin?: AdminBootstrap;
+		flexaDeliveryAdmin?: AdminBootstrap;
 	}
 }
 
 const fallback: AdminBootstrap = {
 	restUrl: '',
 	nonce: '',
-	mountId: 'ddts-admin-root',
+	mountId: 'fd-admin-root',
 	adminTheme: 'light',
 	weekdays: [],
 	dateFormat: 'F j, Y',
 	startOfWeek: 0,
 	schema: [],
 	storeCountry: 'US',
+	view: 'settings',
+	today: new Date().toISOString().slice( 0, 10 ),
+	pages: { settings: '', operations: '' },
+	exportUrl: '',
 };
 
-export const bootstrap: AdminBootstrap = window.ddtsAdmin ?? fallback;
+export const bootstrap: AdminBootstrap = window.flexaDeliveryAdmin ?? fallback;
 
 export class ApiError extends Error {
 	constructor(
 		message: string,
-		public readonly code: string = 'ddts_error',
+		public readonly code: string = 'flexa_delivery_error',
 		public readonly status: number = 0
 	) {
 		super( message );
@@ -51,7 +55,7 @@ async function request< T >( path: string, init: RequestInit = {} ): Promise< T 
 	if ( ! response.ok ) {
 		throw new ApiError(
 			payload?.message ?? 'Request failed.',
-			payload?.code ?? 'ddts_error',
+			payload?.code ?? 'flexa_delivery_error',
 			response.status
 		);
 	}

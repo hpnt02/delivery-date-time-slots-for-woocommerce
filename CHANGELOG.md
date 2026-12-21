@@ -97,7 +97,7 @@ Fixed in the usual way.
 ### Placement
 
 - Checkout Block (a native inner block), classic checkout (at a hook you
-  choose), shortcode `[ddts_delivery_picker]`, Gutenberg block and Elementor
+  choose), shortcode `[flexa_delivery_picker]`, Gutenberg block and Elementor
   widget — all rendering through one code path.
 - Carts that need no shipping skip the picker entirely, so a download-only order
   is never blocked by a required delivery date.
@@ -105,7 +105,7 @@ Fixed in the usual way.
 ### For developers
 
 - Around forty documented hooks and filters — see `HOOKS.md`.
-- REST namespace `ddts/v1`, every route behind an explicit
+- REST namespace `flexa-delivery/v1`, every route behind an explicit
   `permission_callback`.
 - A bookings index table keyed by `(delivery_date, slot_id)`, so capacity checks
   are an indexed count rather than a meta scan. Order meta stays authoritative

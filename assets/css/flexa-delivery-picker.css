@@ -1,0 +1,423 @@
+/**
+ * Storefront picker styles.
+ *
+ * Deliberately plain CSS, not Tailwind: this loads on the customer's checkout
+ * page alongside an unknown theme. A utility framework's reset would fight the
+ * theme, and every value below is exposed as a custom property so a theme or a
+ * child plugin can restyle the picker without overriding selectors.
+ */
+
+.fd-picker {
+	--fd-accent: #2f6fed;
+	--fd-accent-contrast: #fff;
+	--fd-border: #dcdfe4;
+	--fd-muted: #7b8493;
+	--fd-disabled: #c3c8d0;
+	--fd-radius: 6px;
+	--fd-gap: 4px;
+	--fd-cell: 2.5rem;
+	--fd-surface: transparent;
+	--fd-hover: rgba( 47, 111, 237, 0.08 );
+	--fd-error: #b3261e;
+
+	display: block;
+	max-width: 22rem;
+	color: inherit;
+	font-size: inherit;
+}
+
+.fd-picker.is-busy {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.fd-loading,
+.fd-error {
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.fd-error {
+	color: var( --fd-error );
+	margin-top: 0.5rem;
+}
+
+/* Delivery or pickup ----------------------------------------------------- */
+
+.fd-fulfillment {
+	margin-bottom: 0.75rem;
+}
+
+.fd-fulfillment__label {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: 0.9em;
+	color: var( --fd-muted );
+}
+
+.fd-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect( 0, 0, 0, 0 );
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Delivery | Pickup, then the store: cards, not a cramped dropdown. */
+.fd-choice {
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.fd-stores {
+	display: grid;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.fd-choice__option,
+.fd-store {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0.75rem 0.875rem;
+	border: 1px solid var( --fd-border );
+	border-radius: var( --fd-radius );
+	background: var( --fd-surface );
+	cursor: pointer;
+	line-height: 1.3;
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fd-choice__option:hover,
+.fd-store:not( .is-static ):hover {
+	background: var( --fd-hover );
+}
+
+.fd-choice__option.is-selected,
+.fd-store.is-selected {
+	border-color: var( --fd-accent );
+	box-shadow: inset 0 0 0 1px var( --fd-accent );
+}
+
+.fd-store.is-static {
+	cursor: default;
+}
+
+.fd-choice__option:focus-within,
+.fd-store:focus-within {
+	outline: 2px solid var( --fd-accent );
+	outline-offset: 2px;
+}
+
+.fd-choice__icon {
+	display: inline-flex;
+	flex: none;
+	color: var( --fd-muted );
+}
+
+.fd-choice__option.is-selected .fd-choice__icon {
+	color: var( --fd-accent );
+}
+
+.fd-choice__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.fd-choice__title {
+	font-weight: 600;
+}
+
+.fd-choice__hint {
+	font-size: 0.85em;
+	color: var( --fd-muted );
+	overflow-wrap: anywhere;
+}
+
+.fd-date-caption {
+	margin: 0 0 0.5rem;
+	font-weight: 600;
+}
+
+.fd-date-caption abbr {
+	margin-left: 0.15em;
+	text-decoration: none;
+}
+
+/* The two choices need more room than the calendar; the calendar keeps its size. */
+.fd-picker:has( .fd-choice ) {
+	max-width: 32rem;
+}
+
+.fd-picker:has( .fd-choice ) .fd-calendar,
+.fd-picker:has( .fd-choice ) .fd-slots {
+	max-width: 22rem;
+}
+
+.fd-calendar.is-stale {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+@media ( max-width: 360px ) {
+	.fd-choice {
+		grid-template-columns: 1fr;
+	}
+}
+
+/*
+ * Collecting from a store: no street address to type. The picker sets the
+ * class; the fields stay in the form (filled with the store's address) so the
+ * checkout's own validation is satisfied.
+ */
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-form__country,
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-form__address_1,
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-form__address_2,
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-form__address_2-toggle,
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-form__city,
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-form__state,
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-form__postcode,
+body.fd-is-pickup .wc-block-checkout__shipping-fields .wc-block-components-address-card,
+body.fd-is-pickup .wc-block-checkout__use-address-for-billing,
+body.fd-is-pickup .wc-block-checkout__billing-fields,
+body.fd-is-pickup form.woocommerce-checkout .woocommerce-shipping-fields,
+body.fd-is-pickup form.woocommerce-checkout #billing_country_field,
+body.fd-is-pickup form.woocommerce-checkout #billing_address_1_field,
+body.fd-is-pickup form.woocommerce-checkout #billing_address_2_field,
+body.fd-is-pickup form.woocommerce-checkout #billing_city_field,
+body.fd-is-pickup form.woocommerce-checkout #billing_state_field,
+body.fd-is-pickup form.woocommerce-checkout #billing_postcode_field {
+	display: none !important;
+}
+
+/* Calendar ---------------------------------------------------------------- */
+
+.fd-calendar {
+	border: 1px solid var( --fd-border );
+	border-radius: var( --fd-radius );
+	padding: 0.75rem;
+	background: var( --fd-surface );
+}
+
+.fd-calendar__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-bottom: 0.5rem;
+}
+
+.fd-calendar__title {
+	font-weight: 600;
+	text-align: center;
+	flex: 1;
+}
+
+.fd-nav {
+	appearance: none;
+	background: none;
+	border: 1px solid var( --fd-border );
+	border-radius: var( --fd-radius );
+	cursor: pointer;
+	color: inherit;
+	font-size: 1.1em;
+	line-height: 1;
+	width: 2rem;
+	height: 2rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+
+.fd-nav:hover:not( [disabled] ) {
+	background: var( --fd-hover );
+}
+
+.fd-nav[disabled] {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.fd-weekdays,
+.fd-grid {
+	display: grid;
+	grid-template-columns: repeat( 7, 1fr );
+	gap: var( --fd-gap );
+}
+
+.fd-weekday {
+	text-align: center;
+	font-size: 0.75em;
+	color: var( --fd-muted );
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding-bottom: 0.25rem;
+}
+
+.fd-day {
+	appearance: none;
+	background: none;
+	border: 1px solid transparent;
+	border-radius: var( --fd-radius );
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	line-height: 1;
+	min-height: var( --fd-cell );
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.fd-day--pad {
+	visibility: hidden;
+	cursor: default;
+}
+
+.fd-day:hover:not( [disabled] ):not( .is-selected ) {
+	background: var( --fd-hover );
+}
+
+.fd-day.is-today:not( .is-selected ) {
+	border-color: var( --fd-accent );
+}
+
+.fd-day.is-selected {
+	background: var( --fd-accent );
+	border-color: var( --fd-accent );
+	color: var( --fd-accent-contrast );
+	font-weight: 600;
+}
+
+/* A blocked day stays visible but visibly unreachable — hiding it makes the
+   grid jump and hides the fact that the store simply does not deliver then. */
+.fd-day.is-disabled {
+	color: var( --fd-disabled );
+	cursor: not-allowed;
+	text-decoration: line-through;
+}
+
+.fd-day:focus-visible,
+.fd-nav:focus-visible {
+	outline: 2px solid var( --fd-accent );
+	outline-offset: 2px;
+}
+
+/* Time slots -------------------------------------------------------------- */
+
+.fd-slots {
+	border: 0;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	min-width: 0;
+}
+
+.fd-slots__legend {
+	font-size: 0.85em;
+	font-weight: 600;
+	margin-bottom: 0.4rem;
+	padding: 0;
+	color: var( --fd-muted );
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.fd-slots__list {
+	display: grid;
+	gap: var( --fd-gap );
+}
+
+.fd-slot {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	border: 1px solid var( --fd-border );
+	border-radius: var( --fd-radius );
+	padding: 0.5rem 0.75rem;
+	cursor: pointer;
+	margin: 0;
+}
+
+.fd-slot:hover {
+	background: var( --fd-hover );
+}
+
+.fd-slot.is-selected {
+	border-color: var( --fd-accent );
+	box-shadow: inset 0 0 0 1px var( --fd-accent );
+}
+
+.fd-slot input {
+	margin: 0;
+	flex: none;
+}
+
+.fd-slot__label {
+	line-height: 1.3;
+}
+
+.fd-slots__select {
+	display: block;
+}
+
+/*
+ * Deliberately unstyled beyond the box: themes style their own <select>, and
+ * a checkout that already has a styled country dropdown should not get a
+ * differently-shaped one from us. Only the sizing is forced.
+ */
+.fd-slots__control {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	border: 1px solid var( --fd-border );
+	border-radius: var( --fd-radius );
+	padding: 0.5rem 0.75rem;
+	line-height: 1.3;
+	background-color: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+.fd-slots__control:focus-visible {
+	outline: 2px solid var( --fd-accent );
+	outline-offset: 2px;
+}
+
+/* Read-only summary shown on cart / thank-you / emails --------------------- */
+
+.fd-summary {
+	margin: 0.5rem 0;
+}
+
+.fd-summary__label {
+	font-weight: 600;
+}
+
+@media ( prefers-color-scheme: dark ) {
+	.fd-picker {
+		--fd-border: #3a3f47;
+		--fd-muted: #9aa2b1;
+		--fd-disabled: #5a616b;
+		--fd-hover: rgba( 120, 160, 255, 0.14 );
+	}
+}
+
+/* Checkout Block ---------------------------------------------------------- */
+
+/* The block sits between WooCommerce's own steps, which space themselves
+   with a bottom margin; without one the calendar touches the next heading. */
+.fd-field--checkout {
+	margin-bottom: 2rem;
+}

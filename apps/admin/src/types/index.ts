@@ -12,7 +12,7 @@ export interface TimeSlot {
 	capacity: number;
 }
 
-/** Mirrors DDTS\Support\Settings::schema() field for field. */
+/** Mirrors Flexa\Delivery\Support\Settings::schema() field for field. */
 export interface DeliverySettings {
 	enabled: boolean;
 	date_required: boolean;
@@ -45,8 +45,10 @@ export interface DeliverySettings {
 	slot_fees: Record<string, number>;
 	weekday_fees: Record<string, number>;
 	delivery_fee_taxable: boolean;
+	fees_on_pickup: boolean;
 	delivery_enabled: boolean;
 	pickup_enabled: boolean;
+	fulfillment_mode: FulfillmentMode;
 	pickup_locations: PickupLocation[];
 
 	auto_inject_checkout: boolean;
@@ -78,7 +80,7 @@ export interface DeliveryRule {
 	slot_ids: string[];
 }
 
-export interface PickupLocation { id: string; label: string; slot_ids: string[]; capacity: number; }
+export interface PickupLocation { id: string; label: string; /** Street address shown under the name; also the order's pickup address. */ address?: string; slot_ids: string[]; capacity: number; }
 
 export type SlotDisplayMode = 'label' | 'time' | 'both';
 
@@ -101,6 +103,13 @@ export interface AdminBootstrap {
 	startOfWeek: number;
 	schema: string[];
 	storeCountry: string;
+	/** Which submenu page this load is; both share the bundle. */
+	view: 'settings' | 'operations';
+	/** Site-timezone today, Y-m-d. */
+	today: string;
+	pages: { settings: string; operations: string };
+	/** Nonced admin-post link; append &date= and &format=. */
+	exportUrl: string;
 }
 
 export type ToastTone = 'success' | 'error';
@@ -110,3 +119,6 @@ export interface Toast {
 	tone: ToastTone;
 	message: string;
 }
+
+/** Who asks "delivery or pickup": this plugin, or WooCommerce's shipping options. */
+export type FulfillmentMode = 'plugin' | 'woocommerce';

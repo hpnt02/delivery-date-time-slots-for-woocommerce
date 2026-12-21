@@ -6,39 +6,39 @@
  */
 export function SettingsSkeleton() {
 	return (
-		<div className="ddts:min-h-screen ddts:bg-stone-100/70 ddts:dark:bg-stone-950">
-			<header className="ddts:border-b ddts:border-stone-200 ddts:bg-white ddts:px-6 ddts:py-6 ddts:dark:border-stone-800 ddts:dark:bg-stone-900">
-				<div className="ddts:mx-auto ddts:max-w-6xl ddts:space-y-2">
-					<div className="ddts:h-6 ddts:w-64 ddts:animate-pulse ddts:rounded ddts:bg-stone-150 ddts:dark:bg-stone-800" />
-					<div className="ddts:h-4 ddts:w-80 ddts:animate-pulse ddts:rounded ddts:bg-stone-150 ddts:dark:bg-stone-800" />
+		<div className="fd:min-h-screen fd:bg-slate-100/70 fd:dark:bg-slate-950">
+			<header className="fd:border-b fd:border-slate-200 fd:bg-white fd:px-6 fd:py-6 fd:dark:border-slate-800 fd:dark:bg-slate-900">
+				<div className="fd:mx-auto fd:max-w-6xl fd:space-y-2">
+					<div className="fd:h-6 fd:w-64 fd:animate-pulse fd:rounded fd:bg-slate-150 fd:dark:bg-slate-800" />
+					<div className="fd:h-4 fd:w-80 fd:animate-pulse fd:rounded fd:bg-slate-150 fd:dark:bg-slate-800" />
 				</div>
 			</header>
 
-			<div className="ddts:mx-auto ddts:mt-7 ddts:flex ddts:max-w-6xl ddts:flex-col ddts:gap-7 ddts:px-6 ddts:md:flex-row">
-				<div className="ddts:shrink-0 ddts:space-y-1.5 ddts:md:w-60">
+			<div className="fd:mx-auto fd:mt-7 fd:flex fd:max-w-6xl fd:flex-col fd:gap-7 fd:px-6 fd:md:flex-row">
+				<div className="fd:shrink-0 fd:space-y-1.5 fd:md:w-60">
 					{ Array.from( { length: 5 } ).map( ( _, i ) => (
 						<div
 							key={ i }
-							className="ddts:h-9 ddts:animate-pulse ddts:rounded-md ddts:bg-stone-150 ddts:dark:bg-stone-800"
+							className="fd:h-9 fd:animate-pulse fd:rounded-md fd:bg-slate-150 fd:dark:bg-slate-800"
 						/>
 					) ) }
 				</div>
 
-				<div className="ddts:min-w-0 ddts:flex-1 ddts:rounded-xl ddts:border ddts:border-stone-200 ddts:bg-white ddts:dark:border-stone-800 ddts:dark:bg-stone-900">
-					<div className="ddts:border-b ddts:border-stone-150 ddts:px-6 ddts:py-5 ddts:dark:border-stone-800">
-						<div className="ddts:h-5 ddts:w-32 ddts:animate-pulse ddts:rounded ddts:bg-stone-150 ddts:dark:bg-stone-800" />
+				<div className="fd:min-w-0 fd:flex-1 fd:rounded-xl fd:border fd:border-slate-200 fd:bg-white fd:dark:border-slate-800 fd:dark:bg-slate-900">
+					<div className="fd:border-b fd:border-slate-150 fd:px-6 fd:py-5 fd:dark:border-slate-800">
+						<div className="fd:h-5 fd:w-32 fd:animate-pulse fd:rounded fd:bg-slate-150 fd:dark:bg-slate-800" />
 					</div>
 
 					{ Array.from( { length: 5 } ).map( ( _, i ) => (
 						<div
 							key={ i }
-							className="ddts:flex ddts:items-center ddts:gap-6 ddts:border-b ddts:border-stone-150 ddts:px-6 ddts:py-5 ddts:last:border-b-0 ddts:dark:border-stone-800/70"
+							className="fd:flex fd:items-center fd:gap-6 fd:border-b fd:border-slate-150 fd:px-6 fd:py-5 fd:last:border-b-0 fd:dark:border-slate-800/70"
 						>
-							<div className="ddts:flex-1 ddts:space-y-2">
-								<div className="ddts:h-4 ddts:w-40 ddts:animate-pulse ddts:rounded ddts:bg-stone-150 ddts:dark:bg-stone-800" />
-								<div className="ddts:h-3 ddts:w-3/5 ddts:animate-pulse ddts:rounded ddts:bg-stone-150 ddts:dark:bg-stone-800" />
+							<div className="fd:flex-1 fd:space-y-2">
+								<div className="fd:h-4 fd:w-40 fd:animate-pulse fd:rounded fd:bg-slate-150 fd:dark:bg-slate-800" />
+								<div className="fd:h-3 fd:w-3/5 fd:animate-pulse fd:rounded fd:bg-slate-150 fd:dark:bg-slate-800" />
 							</div>
-							<div className="ddts:h-5 ddts:w-9 ddts:shrink-0 ddts:animate-pulse ddts:rounded-full ddts:bg-stone-150 ddts:dark:bg-stone-800" />
+							<div className="fd:h-5 fd:w-9 fd:shrink-0 fd:animate-pulse fd:rounded-full fd:bg-slate-150 fd:dark:bg-slate-800" />
 						</div>
 					) ) }
 				</div>

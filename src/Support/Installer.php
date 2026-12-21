@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Support;
+namespace Flexa\Delivery\Support;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 final class Installer {
 
 	public const DB_VERSION        = '2';
-	public const DB_VERSION_OPTION = 'ddts_db_version';
+	public const DB_VERSION_OPTION = 'flexa_delivery_db_version';
 
 	/** Bookings index table, without the wpdb prefix. */
-	public const TABLE = 'ddts_bookings';
-	public const RESERVATIONS_TABLE = 'ddts_reservations';
+	public const TABLE = 'flexa_delivery_bookings';
+	public const RESERVATIONS_TABLE = 'flexa_delivery_reservations';
 
 	public static function table(): string {
 		global $wpdb;
@@ -33,14 +33,14 @@ final class Installer {
 		self::install_tables();
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION, false );
 
-		do_action( 'ddts/activated' );
+		do_action( 'flexa_delivery/activated' );
 	}
 
 	public static function deactivate(): void {
-		wp_clear_scheduled_hook( 'ddts/cron/cleanup' );
-		wp_clear_scheduled_hook( 'ddts/cron/reminders' );
+		wp_clear_scheduled_hook( 'flexa_delivery/cron/cleanup' );
+		wp_clear_scheduled_hook( 'flexa_delivery/cron/reminders' );
 
-		do_action( 'ddts/deactivated' );
+		do_action( 'flexa_delivery/deactivated' );
 	}
 
 	/** Runs on every boot; cheap option compare, real work only on version bump. */

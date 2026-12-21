@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Integrations\Elementor;
+namespace Flexa\Delivery\Integrations\Elementor;
 
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Support\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -45,9 +45,9 @@ final class Loader {
 		}
 
 		$elements_manager->add_category(
-			'ddts',
+			'flexa-delivery',
 			[
-				'title' => __( 'Delivery', 'delivery-date-time-slots-for-woocommerce' ),
+				'title' => __( 'Delivery', 'flexa-delivery' ),
 				'icon'  => 'eicon-calendar',
 			]
 		);

@@ -22,7 +22,7 @@ import { resolve } from 'node:path';
  */
 function wrapInIife(): Plugin {
 	return {
-		name: 'ddts-wrap-iife',
+		name: 'fd-wrap-iife',
 		enforce: 'post',
 		generateBundle( _options, bundle ) {
 			for ( const file of Object.values( bundle ) ) {

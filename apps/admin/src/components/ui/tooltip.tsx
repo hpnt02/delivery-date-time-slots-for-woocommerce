@@ -21,11 +21,11 @@ const TooltipContent = React.forwardRef<
 				data-theme={ theme }
 				sideOffset={ sideOffset }
 				className={ cn(
-					'ddts:z-[160002] ddts:max-w-xs ddts:rounded-md ddts:bg-stone-900 ddts:px-2.5 ddts:py-1.5',
-					'ddts:text-xs ddts:text-white ddts:shadow-md',
-					'ddts:dark:bg-stone-100 ddts:dark:text-stone-900',
-					'ddts:data-[state=delayed-open]:animate-in ddts:data-[state=closed]:animate-out',
-					'ddts:data-[state=delayed-open]:fade-in-0 ddts:data-[state=closed]:fade-out-0',
+					'fd:z-[160002] fd:max-w-xs fd:rounded-md fd:bg-slate-900 fd:px-2.5 fd:py-1.5',
+					'fd:text-xs fd:text-white fd:shadow-md',
+					'fd:dark:bg-slate-100 fd:dark:text-slate-900',
+					'fd:data-[state=delayed-open]:animate-in fd:data-[state=closed]:animate-out',
+					'fd:data-[state=delayed-open]:fade-in-0 fd:data-[state=closed]:fade-out-0',
 					className
 				) }
 				{ ...props }

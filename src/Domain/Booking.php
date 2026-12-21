@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Domain;
+namespace Flexa\Delivery\Domain;
 
 use WC_Order;
 
@@ -17,13 +17,13 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Booking {
 
-	public const SESSION_KEY   = 'ddts_selection';
-	public const CSRF_KEY      = 'ddts_csrf_token';
-	public const META_DATE     = '_ddts_date';
-	public const META_SLOT_ID  = '_ddts_slot_id';
-	public const META_SLOT_TXT = '_ddts_slot_label';
-	public const META_FULFILLMENT = '_ddts_fulfillment';
-	public const META_LOCATION_ID = '_ddts_location_id';
+	public const SESSION_KEY   = 'flexa_delivery_selection';
+	public const CSRF_KEY      = 'flexa_delivery_csrf_token';
+	public const META_DATE     = '_flexa_delivery_date';
+	public const META_SLOT_ID  = '_flexa_delivery_slot_id';
+	public const META_SLOT_TXT = '_flexa_delivery_slot_label';
+	public const META_FULFILLMENT = '_flexa_delivery_fulfillment';
+	public const META_LOCATION_ID = '_flexa_delivery_location_id';
 
 	/*
 	 * What the customer themselves booked, snapshotted once when the order was
@@ -32,9 +32,9 @@ final class Booking {
 	 * one the office moved them to — which is the only record either side has
 	 * when they disagree about it months later.
 	 */
-	public const META_ORIGINAL_DATE = '_ddts_original_date';
-	public const META_ORIGINAL_SLOT = '_ddts_original_slot_id';
-	public const META_ORIGINAL_TXT  = '_ddts_original_slot_label';
+	public const META_ORIGINAL_DATE = '_flexa_delivery_original_date';
+	public const META_ORIGINAL_SLOT = '_flexa_delivery_original_slot_id';
+	public const META_ORIGINAL_TXT  = '_flexa_delivery_original_slot_label';
 
 	public static function session_get(): ?Selection {
 		$session = self::session();
@@ -63,7 +63,7 @@ final class Booking {
 		}
 
 		/** Fires whenever the in-session selection changes. */
-		do_action( 'ddts/selection/changed', $selection );
+		do_action( 'flexa_delivery/selection/changed', $selection );
 	}
 
 	/**
@@ -194,7 +194,7 @@ final class Booking {
 		}
 
 		/** Filter the selection immediately before it is written to an order. */
-		$selection = apply_filters( 'ddts/booking/before_save', $selection, $order );
+		$selection = apply_filters( 'flexa_delivery/booking/before_save', $selection, $order );
 
 		if ( ! $selection instanceof Selection ) {
 			return;
@@ -218,13 +218,14 @@ final class Booking {
 		// land immediately; if the shopper then hit an address error, their own
 		// draft sat in the bookings table and locked them out of retrying. The
 		// order_processed hooks call sync_index() once the order is real, which
-		// is where the row belongs.
-		if ( ! self::is_draft( $order ) ) {
+		// is where the row belongs. A cancelled or refunded order keeps its
+		// record but no place, even when someone edits its date afterwards.
+		if ( ! self::is_draft( $order ) && ! in_array( $order->get_status(), BookingLifecycle::released_statuses(), true ) ) {
 			BookingRepository::upsert( $order->get_id(), $selection );
 		}
 
 		/** Fires after a delivery selection is stored on an order. */
-		do_action( 'ddts/booking/saved', $order->get_id(), $selection->date, $selection->slot_id, $order );
+		do_action( 'flexa_delivery/booking/saved', $order->get_id(), $selection->date, $selection->slot_id, $order );
 	}
 
 	/**
@@ -254,7 +255,7 @@ final class Booking {
 		$draft = [ 'checkout-draft', 'draft', 'auto-draft' ];
 
 		/** Filter the statuses treated as "not yet a real order" for capacity. */
-		$draft = array_map( 'strval', (array) apply_filters( 'ddts/booking/draft_statuses', $draft ) );
+		$draft = array_map( 'strval', (array) apply_filters( 'flexa_delivery/booking/draft_statuses', $draft ) );
 
 		return in_array( $status, $draft, true );
 	}
@@ -293,7 +294,7 @@ final class Booking {
 		$order->save();
 
 		/** Fires once, after the customer's own choice is snapshotted onto an order. */
-		do_action( 'ddts/booking/original_recorded', $order->get_id(), $date, $order );
+		do_action( 'flexa_delivery/booking/original_recorded', $order->get_id(), $date, $order );
 	}
 
 	/**
@@ -325,11 +326,13 @@ final class Booking {
 		// The original snapshot is not touched. An order whose booking was removed
 		// is exactly when "but I booked Saturday morning" comes up, so the record
 		// of what the customer chose has to outlive the booking itself.
+		//
+		// Only the when goes. Delivery or pickup, and which store, is still how
+		// the order is fulfilled; dropping it turned a pickup into a delivery as
+		// soon as someone gave the order a new date.
 		$order->delete_meta_data( self::META_DATE );
 		$order->delete_meta_data( self::META_SLOT_ID );
 		$order->delete_meta_data( self::META_SLOT_TXT );
-		$order->delete_meta_data( self::META_FULFILLMENT );
-		$order->delete_meta_data( self::META_LOCATION_ID );
 
 		if ( $save ) {
 			$order->save();
@@ -338,7 +341,7 @@ final class Booking {
 		BookingRepository::delete( $order->get_id() );
 
 		/** Fires after a delivery selection is removed from an order. */
-		do_action( 'ddts/booking/deleted', $order->get_id(), $order );
+		do_action( 'flexa_delivery/booking/deleted', $order->get_id(), $order );
 	}
 
 	/**

@@ -1,9 +1,11 @@
 import { cn } from '@/lib/cn';
 import { __ } from '@/lib/i18n';
 import type { DeliverySettings } from '@/types';
-import { TABS } from './tabs';
+import type { Tab } from './tabs';
 
 interface Props {
+	/** The sections of the group on screen. */
+	items: Tab[];
 	activeId: string;
 	onSelect: ( id: string ) => void;
 	draft: DeliverySettings;
@@ -12,111 +14,81 @@ interface Props {
 }
 
 /**
- * The section rail.
- *
- * It is a real surface rather than a list of links floating on the canvas:
- * beside a bordered settings card, loose text reads as a caption belonging to
- * the card instead of as the navigation for the page.
+ * The section list for one settings group. The selected section is a white
+ * card with a brand border; a tag appears only when it says something useful.
  */
-export function SettingsNav( { activeId, onSelect, draft, changed }: Props ) {
+export function SettingsNav( { items, activeId, onSelect, draft, changed }: Props ) {
 	return (
-		<nav
-			aria-label={ __( 'Settings sections' ) }
-			className={ cn(
-				'ddts:shrink-0 ddts:md:w-60',
-				// Below md the rail turns into a scroller, so the card chrome
-				// would be a box the content slides out of. Drop it there.
-				'ddts:md:sticky ddts:md:top-8 ddts:md:self-start',
-				'ddts:md:rounded-xl ddts:md:border ddts:md:border-stone-200/70 ddts:md:bg-white/60',
-				'ddts:md:p-2 ddts:md:shadow-plate ddts:md:backdrop-blur-sm',
-				'ddts:md:dark:border-stone-800 ddts:md:dark:bg-stone-900/50'
-			) }
-		>
-			<ul
-				className={ cn(
-					'ddts:m-0 ddts:flex ddts:list-none ddts:flex-row ddts:gap-1 ddts:overflow-x-auto ddts:p-0',
-					'ddts:md:flex-col ddts:md:gap-0.5 ddts:md:overflow-visible'
-				) }
-			>
-				{ TABS.map( ( item ) => {
+		<nav aria-label={ __( 'Settings sections' ) } className="fd:w-full fd:shrink-0 fd:md:w-60">
+			<ul className="fd:m-0 fd:flex fd:list-none fd:flex-row fd:gap-1 fd:overflow-x-auto fd:p-0 fd:md:flex-col fd:md:overflow-visible">
+				{ items.map( ( item ) => {
 					const Icon = item.icon;
 					const active = item.id === activeId;
 					const touched = item.fields.some( ( field ) => field in changed );
-					// An empty list is worth showing as 0 — it is the state that
-					// explains why the storefront is offering nothing.
-						const count = item.count ? item.count( draft ) : null;
+					const tag = item.tag ? item.tag( draft ) : null;
 
 					return (
-						<li key={ item.id } className="ddts:m-0 ddts:shrink-0 ddts:md:shrink">
+						<li key={ item.id } className="fd:m-0 fd:shrink-0 fd:md:shrink">
 							<button
 								type="button"
 								aria-current={ active ? 'page' : undefined }
 								onClick={ () => onSelect( item.id ) }
 								className={ cn(
-									'ddts-press ddts:group ddts:relative ddts:flex ddts:cursor-pointer ddts:md:w-full',
-									'ddts:items-center ddts:gap-2.5 ddts:whitespace-nowrap ddts:rounded-lg',
-									'ddts:py-1.5 ddts:pl-2 ddts:pr-2.5 ddts:text-[0.875rem]',
-									'ddts:focus-visible:outline-none ddts:focus-visible:ring-3 ddts:focus-visible:ring-brand-200',
+									'fd:flex fd:w-full fd:cursor-pointer fd:items-center fd:gap-3 fd:rounded-[0.625rem] fd:border fd:border-solid fd:px-2.5 fd:py-2 fd:text-left fd:transition-colors',
+									'fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-500',
 									active
-										? 'ddts:bg-white ddts:font-medium ddts:text-stone-900 ddts:shadow-plate ddts:dark:bg-stone-800/80 ddts:dark:text-stone-50'
-										: 'ddts:text-stone-500 ddts:hover:bg-white/70 ddts:hover:text-stone-800 ddts:dark:text-stone-400 ddts:dark:hover:bg-stone-900/60 ddts:dark:hover:text-stone-100'
+										? 'fd:border-brand-300 fd:bg-white fd:shadow-sm fd:dark:border-brand-500/50 fd:dark:bg-slate-800'
+										: 'fd:group fd:border-transparent fd:bg-transparent fd:hover:border-brand-200 fd:hover:bg-brand-50/60 fd:dark:hover:border-brand-500/40 fd:dark:hover:bg-brand-500/10'
 								) }
 							>
-								{ /* The indicator is inset rather than flush: on a rounded
-								     corner a flush bar looks clipped, which is what made the
-								     old one read as a stray mark at the edge. */ }
 								<span
 									aria-hidden="true"
 									className={ cn(
-										'ddts:absolute ddts:left-0.5 ddts:top-1/2 ddts:w-0.5 ddts:-translate-y-1/2 ddts:rounded-full ddts:bg-brand-600',
-										'ddts:transition-all ddts:duration-200',
-										active ? 'ddts:h-5 ddts:opacity-100' : 'ddts:h-0 ddts:opacity-0'
-									) }
-								/>
-
-								{ /* A filled chip is what separates the active row at a
-								     glance; the label alone changes only in weight. */ }
-								<span
-									aria-hidden="true"
-									className={ cn(
-										'ddts:flex ddts:size-7 ddts:shrink-0 ddts:items-center ddts:justify-center',
-										'ddts:rounded-md ddts:transition-colors ddts:duration-200',
+										'fd:flex fd:size-8 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-lg',
 										active
-											? 'ddts:bg-linear-to-br ddts:from-brand-500 ddts:to-brand-700 ddts:text-white ddts:shadow-plate'
-											: cn(
-													'ddts:bg-stone-100 ddts:text-stone-500',
-													'ddts:group-hover:bg-brand-50 ddts:group-hover:text-brand-700',
-													'ddts:dark:bg-stone-800 ddts:dark:text-stone-400',
-													'ddts:dark:group-hover:bg-brand-900/40 ddts:dark:group-hover:text-brand-300'
-											  )
+											? 'fd:bg-brand-500 fd:text-white'
+											: 'fd:bg-slate-100 fd:text-slate-600 fd:group-hover:bg-brand-100 fd:group-hover:text-brand-600 fd:dark:bg-white/10 fd:dark:text-slate-300'
 									) }
 								>
-									<Icon className="ddts:size-4" />
+									<Icon className="fd:size-4" />
 								</span>
 
-								<span className="ddts:flex-1 ddts:text-left">{ item.label }</span>
+								<span className="fd:min-w-0 fd:flex-1 fd:leading-tight">
+									<span className="fd:flex fd:items-center fd:gap-2">
+										<span
+											className={ cn(
+												'fd:min-w-0 fd:flex-1 fd:truncate fd:text-sm fd:font-semibold',
+												active ? 'fd:text-brand-700 fd:dark:text-brand-300' : 'fd:text-slate-800 fd:group-hover:text-brand-700 fd:dark:text-slate-100'
+											) }
+										>
+											{ item.label }
+										</span>
+										{ tag && ! touched ? (
+											<span
+												className={ cn(
+													'fd:shrink-0 fd:whitespace-nowrap fd:rounded-full fd:px-2 fd:py-0.5 fd:text-[0.6875rem] fd:font-medium fd:leading-4',
+													'brand' === tag.tone &&
+														'fd:bg-brand-50 fd:text-brand-700 fd:dark:bg-brand-500/15 fd:dark:text-brand-300',
+													'muted' === tag.tone &&
+														'fd:bg-slate-100 fd:text-slate-500 fd:dark:bg-white/10 fd:dark:text-slate-400',
+													'warn' === tag.tone &&
+														'fd:bg-amber-50 fd:text-amber-800 fd:dark:bg-amber-500/15 fd:dark:text-amber-300'
+												) }
+											>
+												{ tag.label }
+											</span>
+										) : null }
+									</span>
+									<span className="fd:block fd:truncate fd:text-xs fd:text-slate-500 fd:dark:text-slate-400">
+										{ item.hint }
+									</span>
+								</span>
 
 								{ touched ? (
 									<span
-										className="ddts:size-1.5 ddts:shrink-0 ddts:rounded-full ddts:bg-brand-600"
+										className="fd:size-2 fd:shrink-0 fd:rounded-full fd:bg-brand-500"
 										title={ __( 'Unsaved changes in this section' ) }
 									/>
-								) : count !== null ? (
-									<span
-										/* Decoration: it repeats what the section itself
-										   lists, and counted into the button name it would
-										   read as "Time slots 3" with no unit. */
-										aria-hidden="true"
-										className={ cn(
-											'ddts:shrink-0 ddts:rounded-full ddts:px-1.5 ddts:py-0.5',
-											'ddts:text-[0.6875rem] ddts:font-medium ddts:tabular-nums',
-											active
-												? 'ddts:bg-brand-50 ddts:text-brand-700 ddts:dark:bg-brand-900/40 ddts:dark:text-brand-300'
-												: 'ddts:bg-stone-100 ddts:text-stone-500 ddts:dark:bg-stone-800 ddts:dark:text-stone-400'
-										) }
-									>
-										{ count }
-									</span>
 								) : null }
 							</button>
 						</li>

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Domain;
+namespace Flexa\Delivery\Domain;
 
-use DDTS\Support\Dates;
+use Flexa\Delivery\Support\Dates;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Rest;
+namespace Flexa\Delivery\Rest;
 
 use WP_REST_Controller;
 
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 abstract class BaseController extends WP_REST_Controller {
 
-	public const REST_NAMESPACE = 'ddts/v1';
+	public const REST_NAMESPACE = 'flexa-delivery/v1';
 
 	protected $namespace = self::REST_NAMESPACE;
 
@@ -31,20 +31,20 @@ abstract class BaseController extends WP_REST_Controller {
 	 */
 	public function public_permission(): bool {
 		/** Filter access to the public storefront routes. */
-		return (bool) apply_filters( 'ddts/rest/public_permission', true );
+		return (bool) apply_filters( 'flexa_delivery/rest/public_permission', true );
 	}
 
 	/** Settings routes: whoever may configure WooCommerce may configure this. */
 	public function manage_permission(): bool|\WP_Error {
-		$capability = (string) apply_filters( 'ddts/rest/manage_capability', 'manage_woocommerce' );
+		$capability = (string) apply_filters( 'flexa_delivery/rest/manage_capability', 'manage_woocommerce' );
 
 		if ( current_user_can( $capability ) ) {
 			return true;
 		}
 
 		return new \WP_Error(
-			'ddts_forbidden',
-			__( 'You are not allowed to manage delivery settings.', 'delivery-date-time-slots-for-woocommerce' ),
+			'flexa_delivery_forbidden',
+			__( 'You are not allowed to manage delivery settings.', 'flexa-delivery' ),
 			[ 'status' => rest_authorization_required_code() ]
 		);
 	}

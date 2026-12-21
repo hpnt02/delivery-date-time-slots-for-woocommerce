@@ -14,7 +14,7 @@ type WpI18n = {
 const wp = ( window as unknown as { wp?: { i18n?: WpI18n } } ).wp;
 const i18n = wp?.i18n;
 
-export const DOMAIN = 'delivery-date-time-slots-for-woocommerce';
+export const DOMAIN = 'flexa-delivery';
 
 export const __ = ( text: string ): string => i18n?.__( text, DOMAIN ) ?? text;
 

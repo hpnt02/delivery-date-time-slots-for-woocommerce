@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS;
+namespace Flexa\Delivery;
 
-use DDTS\Support\Installer;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Support\Installer;
+use Flexa\Delivery\Support\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,12 +42,14 @@ final class Plugin {
 		Domain\BookingLifecycle::instance()->hooks();
 		Domain\Notifications::instance()->hooks();
 		Domain\Pricing::hooks();
+		Domain\Fulfillment::hooks();
 
 		// Storefront.
 		Frontend\Assets::instance()->hooks();
 		Frontend\ClassicCheckout::instance()->hooks();
 		Frontend\Shortcode::instance()->hooks();
 		Frontend\Display::instance()->hooks();
+		Frontend\PickupAddress::hooks();
 
 		// Blocks: the Checkout Block integration plus the editor picker block.
 		Blocks\StoreApi::instance()->hooks();
@@ -66,17 +68,18 @@ final class Plugin {
 			Admin\Operations::instance()->hooks();
 		}
 
-		/** Fires once every DDTS service is attached. Extensions hook in here. */
-		do_action( 'ddts/booted', $this );
+		/** Fires once every Flexa Delivery service is attached. Extensions hook in here. */
+		do_action( 'flexa_delivery/booted', $this );
 	}
 
 	public function register_rest_routes(): void {
 		( new Rest\StorefrontController() )->register_routes();
 		( new Rest\SettingsController() )->register_routes();
 		( new Rest\HolidaysController() )->register_routes();
+		( new Rest\OperationsController() )->register_routes();
 
 		/** Fires after the core REST routes are registered. */
-		do_action( 'ddts/rest/routes_registered' );
+		do_action( 'flexa_delivery/rest/routes_registered' );
 	}
 
 	public function woocommerce_active(): bool {
@@ -91,8 +94,8 @@ final class Plugin {
 		printf(
 			'<div class="notice notice-error"><p>%s</p></div>',
 			esc_html__(
-				'Delivery Date & Time Slots requires WooCommerce to be installed and active.',
-				'delivery-date-time-slots-for-woocommerce'
+				'Flexa Delivery requires WooCommerce to be installed and active.',
+				'flexa-delivery'
 			)
 		);
 	}

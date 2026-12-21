@@ -24,23 +24,23 @@ function Shell( { children, dirty }: { children: React.ReactNode; dirty: boolean
 	return (
 		<aside
 			aria-label={ __( 'Availability preview' ) }
-			className="ddts:overflow-hidden ddts:rounded-xl ddts:border ddts:border-stone-200/80 ddts:bg-white/80 ddts:shadow-plate ddts:backdrop-blur-sm ddts:dark:border-stone-800 ddts:dark:bg-stone-900/80"
+			className="fd:overflow-hidden fd:rounded-xl fd:border fd:border-slate-200/80 fd:bg-white/80 fd:shadow-plate fd:backdrop-blur-sm fd:dark:border-slate-800 fd:dark:bg-slate-900/80"
 		>
-			<div className="ddts:flex ddts:items-center ddts:justify-between ddts:gap-2 ddts:border-b ddts:border-stone-150 ddts:px-4 ddts:py-2.5 ddts:dark:border-stone-800">
-				<p className="ddts-eyebrow ddts:text-[0.625rem] ddts:font-semibold ddts:text-stone-400 ddts:dark:text-stone-500">
+			<div className="fd:flex fd:items-center fd:justify-between fd:gap-2 fd:border-b fd:border-slate-150 fd:px-4 fd:py-2.5 fd:dark:border-slate-800">
+				<p className="fd-eyebrow fd:text-[0.625rem] fd:font-semibold fd:text-slate-400 fd:dark:text-slate-500">
 					{ __( 'What customers see' ) }
 				</p>
 				{ dirty ? (
 					<span
 						title={ __( 'Reflects saved settings — save to update' ) }
-						className="ddts:rounded ddts:bg-amber-100 ddts:px-1.5 ddts:py-0.5 ddts:text-[0.625rem] ddts:font-medium ddts:text-amber-800 ddts:dark:bg-amber-500/15 ddts:dark:text-amber-300"
+						className="fd:rounded fd:bg-amber-100 fd:px-1.5 fd:py-0.5 fd:text-[0.625rem] fd:font-medium fd:text-amber-800 fd:dark:bg-amber-500/15 fd:dark:text-amber-300"
 					>
 						{ __( 'stale' ) }
 					</span>
 				) : null }
 			</div>
 
-			<div className="ddts:p-4">{ children }</div>
+			<div className="fd:p-4">{ children }</div>
 		</aside>
 	);
 }
@@ -48,10 +48,10 @@ function Shell( { children, dirty }: { children: React.ReactNode; dirty: boolean
 function Metric( { value, label }: { value: string; label: string } ) {
 	return (
 		<div>
-			<p className="ddts:text-[1.0625rem] ddts:font-semibold ddts:leading-none ddts:tabular-nums ddts:text-stone-900 ddts:dark:text-stone-50">
+			<p className="fd:text-[1.0625rem] fd:font-semibold fd:leading-none fd:tabular-nums fd:text-slate-900 fd:dark:text-slate-50">
 				{ value }
 			</p>
-			<p className="ddts:mt-1 ddts:text-[0.6875rem] ddts:leading-tight ddts:text-stone-400 ddts:dark:text-stone-500">
+			<p className="fd:mt-1 fd:text-[0.6875rem] fd:leading-tight fd:text-slate-400 fd:dark:text-slate-500">
 				{ label }
 			</p>
 		</div>
@@ -84,9 +84,9 @@ export function PreviewPanel( { dirty }: { dirty: boolean } ) {
 	if ( isLoading ) {
 		return (
 			<Shell dirty={ false }>
-				<div className="ddts:space-y-2">
-					<div className="ddts:h-4 ddts:w-2/3 ddts:animate-pulse ddts:rounded ddts:bg-stone-150 ddts:dark:bg-stone-800" />
-					<div className="ddts:h-40 ddts:animate-pulse ddts:rounded-md ddts:bg-stone-150 ddts:dark:bg-stone-800" />
+				<div className="fd:space-y-2">
+					<div className="fd:h-4 fd:w-2/3 fd:animate-pulse fd:rounded fd:bg-slate-150 fd:dark:bg-slate-800" />
+					<div className="fd:h-40 fd:animate-pulse fd:rounded-md fd:bg-slate-150 fd:dark:bg-slate-800" />
 				</div>
 			</Shell>
 		);
@@ -95,7 +95,7 @@ export function PreviewPanel( { dirty }: { dirty: boolean } ) {
 	if ( isError || ! data ) {
 		return (
 			<Shell dirty={ dirty }>
-				<p className="ddts:text-[0.8125rem] ddts:text-stone-500">
+				<p className="fd:text-[0.8125rem] fd:text-slate-500">
 					{ __( 'Preview unavailable.' ) }
 				</p>
 			</Shell>
@@ -105,12 +105,12 @@ export function PreviewPanel( { dirty }: { dirty: boolean } ) {
 	if ( ! data.enabled ) {
 		return (
 			<Shell dirty={ dirty }>
-				<div className="ddts:py-2 ddts:text-center">
+				<div className="fd:py-2 fd:text-center">
 					<PowerOff
 						aria-hidden="true"
-						className="ddts:mx-auto ddts:size-5 ddts:text-stone-300 ddts:dark:text-stone-600"
+						className="fd:mx-auto fd:size-5 fd:text-slate-300 fd:dark:text-slate-600"
 					/>
-					<p className="ddts:mt-2 ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+					<p className="fd:mt-2 fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 						{ __( 'The picker is off, so customers are never asked for a date.' ) }
 					</p>
 				</div>
@@ -125,15 +125,15 @@ export function PreviewPanel( { dirty }: { dirty: boolean } ) {
 	if ( ! data.first_date ) {
 		return (
 			<Shell dirty={ dirty }>
-				<div className="ddts:rounded-md ddts:border ddts:border-red-200 ddts:bg-red-50 ddts:px-3 ddts:py-3 ddts:dark:border-red-500/30 ddts:dark:bg-red-500/10">
+				<div className="fd:rounded-md fd:border fd:border-red-200 fd:bg-red-50 fd:px-3 fd:py-3 fd:dark:border-red-500/30 fd:dark:bg-red-500/10">
 					<CircleAlert
 						aria-hidden="true"
-						className="ddts:size-4 ddts:text-red-700 ddts:dark:text-red-400"
+						className="fd:size-4 fd:text-red-700 fd:dark:text-red-400"
 					/>
-					<p className="ddts:mt-1.5 ddts:text-[0.8125rem] ddts:font-medium ddts:text-red-800 ddts:dark:text-red-200">
+					<p className="fd:mt-1.5 fd:text-[0.8125rem] fd:font-medium fd:text-red-800 fd:dark:text-red-200">
 						{ __( 'Nothing is bookable' ) }
 					</p>
-					<p className="ddts:mt-1 ddts:text-[0.75rem] ddts:leading-relaxed ddts:text-red-700/80 ddts:dark:text-red-300/80">
+					<p className="fd:mt-1 fd:text-[0.75rem] fd:leading-relaxed fd:text-red-700/80 fd:dark:text-red-300/80">
 						{ __(
 							'Your notice period, closed weekdays and blocked dates together rule out the entire window.'
 						) }
@@ -148,24 +148,24 @@ export function PreviewPanel( { dirty }: { dirty: boolean } ) {
 			<AvailabilityCalendar data={ data } selected={ selected } onSelect={ setSelected } />
 
 			{ selected ? (
-				<div className="ddts:mt-3.5 ddts:border-t ddts:border-stone-150 ddts:pt-3 ddts:dark:border-stone-800">
-					<p className="ddts:text-[0.8125rem] ddts:font-medium ddts:leading-snug ddts:text-stone-900 ddts:dark:text-stone-50">
+				<div className="fd:mt-3.5 fd:border-t fd:border-slate-150 fd:pt-3 fd:dark:border-slate-800">
+					<p className="fd:text-[0.8125rem] fd:font-medium fd:leading-snug fd:text-slate-900 fd:dark:text-slate-50">
 						{ longDate( selected ) }
 					</p>
 
 					{ selectedSlots.length > 0 ? (
-						<ul className="ddts:mt-2 ddts:flex ddts:flex-wrap ddts:gap-1">
+						<ul className="fd:mt-2 fd:flex fd:flex-wrap fd:gap-1">
 							{ selectedSlots.map( ( id ) => (
 								<li
 									key={ id }
-									className="ddts:rounded ddts:bg-brand-50 ddts:px-1.5 ddts:py-0.5 ddts:text-[0.6875rem] ddts:text-brand-800 ddts:tabular-nums ddts:dark:bg-brand-700/20 ddts:dark:text-brand-200"
+									className="fd:rounded fd:bg-brand-50 fd:px-1.5 fd:py-0.5 fd:text-[0.6875rem] fd:text-brand-800 fd:tabular-nums fd:dark:bg-brand-700/20 fd:dark:text-brand-200"
 								>
 									{ data.slots[ id ]?.label ?? id }
 								</li>
 							) ) }
 						</ul>
 					) : (
-						<p className="ddts:mt-1.5 ddts:text-[0.6875rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+						<p className="fd:mt-1.5 fd:text-[0.6875rem] fd:text-slate-400 fd:dark:text-slate-500">
 							{ data.slots_enabled && slotCount > 0
 								? __( 'No slot left on this day — date only.' )
 								: __( 'Date only, no time slots configured.' ) }
@@ -176,8 +176,8 @@ export function PreviewPanel( { dirty }: { dirty: boolean } ) {
 
 			<div
 				className={ cn(
-					'ddts:mt-3.5 ddts:grid ddts:grid-cols-3 ddts:gap-3 ddts:border-t ddts:border-stone-150 ddts:pt-3',
-					'ddts:dark:border-stone-800'
+					'fd:mt-3.5 fd:grid fd:grid-cols-3 fd:gap-3 fd:border-t fd:border-slate-150 fd:pt-3',
+					'fd:dark:border-slate-800'
 				) }
 			>
 				<Metric

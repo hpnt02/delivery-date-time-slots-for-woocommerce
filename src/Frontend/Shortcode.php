@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Frontend;
+namespace Flexa\Delivery\Frontend;
 
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Support\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * [ddts_delivery_picker] and its documented alias.
+ * [flexa_delivery_picker] and its documented alias.
  *
  * The alias exists because the original plan documented
  * [delivery_date_picker]; both resolve to the same renderer.
@@ -17,7 +17,7 @@ final class Shortcode {
 
 	use SingletonTrait;
 
-	public const TAG   = 'ddts_delivery_picker';
+	public const TAG   = 'flexa_delivery_picker';
 	public const ALIAS = 'delivery_date_picker';
 
 	public function hooks(): void {

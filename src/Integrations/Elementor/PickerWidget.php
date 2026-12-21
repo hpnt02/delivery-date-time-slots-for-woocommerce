@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Integrations\Elementor;
+namespace Flexa\Delivery\Integrations\Elementor;
 
-use DDTS\Frontend\PickerRenderer;
+use Flexa\Delivery\Frontend\PickerRenderer;
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 
@@ -19,11 +19,11 @@ defined( 'ABSPATH' ) || exit;
 final class PickerWidget extends Widget_Base {
 
 	public function get_name(): string {
-		return 'ddts_delivery_picker';
+		return 'flexa_delivery_picker';
 	}
 
 	public function get_title(): string {
-		return __( 'Delivery Date Picker', 'delivery-date-time-slots-for-woocommerce' );
+		return __( 'Delivery Date Picker', 'flexa-delivery' );
 	}
 
 	public function get_icon(): string {
@@ -32,7 +32,7 @@ final class PickerWidget extends Widget_Base {
 
 	/** @return string[] */
 	public function get_categories(): array {
-		return [ 'ddts', 'woocommerce-elements' ];
+		return [ 'flexa-delivery', 'woocommerce-elements' ];
 	}
 
 	/** @return string[] */
@@ -43,13 +43,13 @@ final class PickerWidget extends Widget_Base {
 	protected function register_controls(): void {
 		$this->start_controls_section(
 			'content',
-			[ 'label' => __( 'Content', 'delivery-date-time-slots-for-woocommerce' ) ]
+			[ 'label' => __( 'Content', 'flexa-delivery' ) ]
 		);
 
 		$this->add_control(
 			'show_label',
 			[
-				'label'        => __( 'Show field label', 'delivery-date-time-slots-for-woocommerce' ),
+				'label'        => __( 'Show field label', 'flexa-delivery' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -59,9 +59,9 @@ final class PickerWidget extends Widget_Base {
 		$this->add_control(
 			'title',
 			[
-				'label'       => __( 'Custom label', 'delivery-date-time-slots-for-woocommerce' ),
+				'label'       => __( 'Custom label', 'flexa-delivery' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'Delivery date', 'delivery-date-time-slots-for-woocommerce' ),
+				'placeholder' => __( 'Delivery date', 'flexa-delivery' ),
 				'condition'   => [ 'show_label' => 'yes' ],
 			]
 		);
@@ -69,7 +69,7 @@ final class PickerWidget extends Widget_Base {
 		$this->add_control(
 			'description',
 			[
-				'label' => __( 'Help text', 'delivery-date-time-slots-for-woocommerce' ),
+				'label' => __( 'Help text', 'flexa-delivery' ),
 				'type'  => Controls_Manager::TEXTAREA,
 				'rows'  => 2,
 			]
@@ -80,7 +80,7 @@ final class PickerWidget extends Widget_Base {
 		$this->start_controls_section(
 			'style',
 			[
-				'label' => __( 'Style', 'delivery-date-time-slots-for-woocommerce' ),
+				'label' => __( 'Style', 'flexa-delivery' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -88,10 +88,10 @@ final class PickerWidget extends Widget_Base {
 		$this->add_control(
 			'accent',
 			[
-				'label'     => __( 'Accent colour', 'delivery-date-time-slots-for-woocommerce' ),
+				'label'     => __( 'Accent colour', 'flexa-delivery' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .ddts-picker' => '--ddts-accent: {{VALUE}};',
+					'{{WRAPPER}} .fd-picker' => '--fd-accent: {{VALUE}};',
 				],
 			]
 		);
@@ -99,10 +99,10 @@ final class PickerWidget extends Widget_Base {
 		$this->add_control(
 			'border_color',
 			[
-				'label'     => __( 'Border colour', 'delivery-date-time-slots-for-woocommerce' ),
+				'label'     => __( 'Border colour', 'flexa-delivery' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .ddts-picker' => '--ddts-border: {{VALUE}};',
+					'{{WRAPPER}} .fd-picker' => '--fd-border: {{VALUE}};',
 				],
 			]
 		);
@@ -110,7 +110,7 @@ final class PickerWidget extends Widget_Base {
 		$this->add_control(
 			'radius',
 			[
-				'label'      => __( 'Corner radius', 'delivery-date-time-slots-for-woocommerce' ),
+				'label'      => __( 'Corner radius', 'flexa-delivery' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -120,7 +120,7 @@ final class PickerWidget extends Widget_Base {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .ddts-picker' => '--ddts-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .fd-picker' => '--fd-radius: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
