@@ -41,16 +41,18 @@ final class OrderMetaBox {
 	 * @param mixed  $context   Post or order object supplied by WordPress.
 	 */
 	public function register( string $screen_id, $context = null ): void {
-		unset( $context );
-
 		// HPOS uses the wc-orders screen; legacy stores still use the CPT screen.
 		if ( ! in_array( $screen_id, [ 'shop_order', 'woocommerce_page_wc-orders' ], true ) ) {
 			return;
 		}
 
+		// Named after how this order is fulfilled; the meta outlives a cleared date.
+		$order  = $context instanceof WC_Order ? $context : wc_get_order( $context->ID ?? 0 );
+		$pickup = $order instanceof WC_Order && 'pickup' === (string) $order->get_meta( Booking::META_FULFILLMENT );
+
 		add_meta_box(
 			'flexa-delivery',
-			__( 'Delivery date & time', 'flexa-delivery' ),
+			$pickup ? __( 'Pickup date & time', 'flexa-delivery' ) : __( 'Delivery date & time', 'flexa-delivery' ),
 			[ $this, 'render' ],
 			$screen_id,
 			'side',

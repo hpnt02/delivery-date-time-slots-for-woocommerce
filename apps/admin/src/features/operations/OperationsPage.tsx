@@ -22,6 +22,7 @@ import { DatePicker } from '@/components/ui/date-picker';
 import { bootstrap } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { __, _n, sprintf } from '@/lib/i18n';
+import { weekdayShortNames } from '@/lib/week';
 import { useOperations, type OperationOrder } from './useOperations';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -271,7 +272,7 @@ export function OperationsPage( { onNavigate }: { onNavigate: ( target: Destinat
 												active ? 'fd:text-white/80' : 'fd:text-slate-500 fd:dark:text-slate-400'
 											) }
 										>
-											{ ( bootstrap.weekdays[ weekday( day.date ) ] ?? '' ).slice( 0, 3 ) }
+											{ weekdayShortNames()[ weekday( day.date ) ] ?? '' }
 										</span>
 										<span className="fd:text-lg fd:font-semibold fd:leading-none">
 											{ Number( day.date.slice( 8 ) ) }

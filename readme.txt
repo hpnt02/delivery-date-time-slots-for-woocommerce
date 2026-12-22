@@ -2,7 +2,7 @@
 Contributors: flexatech
 Tags: woocommerce, delivery date, time slots, checkout, delivery
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -39,10 +39,15 @@ Most delivery-date plugins support one checkout and bolt the other on later. Thi
 * Shop managers can edit or clear the delivery date on any existing order
 * Temporary reservations and MySQL advisory locks prevent two shoppers taking the final capacity at the same time
 * Cart rules can restrict slots by product, category, shipping method or shipping zone
-* Delivery or pickup fulfilment, with per-location slot capacity that is independent from delivery
-* Optional scheduling fees by slot or weekday, calculated by WooCommerce on the server
+* Delivery or pickup, chosen from cards in the picker, or driven by your WooCommerce shipping methods instead
+* Pickup locations with their own address and slot capacity, independent from delivery
+* Pickup shoppers are not asked for a delivery address; the store becomes the order's shipping address
+* Order emails list the date, time and pickup location on separate lines
+* Optional scheduling fees by slot or weekday, named after the slot or day and calculated by WooCommerce on the server; pickup orders are exempt unless you say otherwise
 * Optional minimum/maximum delivery-date estimate
-* Daily operations view with CSV and iCalendar exports
+* Daily operations view with a week strip, status filters and CSV and iCalendar exports
+* Admin edits that push a slot past its limit leave a note on the order
+* Ships with a Vietnamese translation
 * Pickup locations, fees and operations exports are configured locally; the plugin does not send customer or order data to third parties
 
 = Works everywhere you place it =
@@ -55,7 +60,7 @@ Most delivery-date plugins support one checkout and bolt the other on later. Thi
 
 = Built for developers =
 
-A documented, stable hook API — filters for availability, slot capacity, conditional visibility and display formatting, plus PHP actions, JavaScript hooks via `@wordpress/hooks`, and a REST namespace (`flexa-delivery/v1`). See HOOKS.md in the plugin folder.
+A documented, stable hook API — filters for availability, slot capacity, conditional visibility and display formatting, plus PHP actions, JavaScript hooks via `@wordpress/hooks`, and a REST namespace (`flexa-delivery/v1`). Every hook carries a docblock with its arguments where it is fired, and HOOKS.md in the source repository lists them all in one place.
 
 High-Performance Order Storage (HPOS) is supported; the delivery date is written through the order CRUD, never with `update_post_meta()`.
 
@@ -66,11 +71,15 @@ apps/admin/, included in this release together with its build configuration.
 The bundle is produced with pnpm run build from that directory. This keeps
 the distributed JavaScript auditable and reproducible.
 
+Integration tests live in tests/. With WooCommerce active, run them from the
+plugin folder with wp eval-file tests/run.php. They leave saved settings
+untouched and delete the orders they create.
+
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install it through Plugins → Add New.
 2. Activate it.
-3. Go to WooCommerce → Delivery Date to add your time slots and delivery rules.
+3. Go to WooCommerce → Flexa Delivery → Schedule to add your time slots, then Delivery & pickup for pickup locations and fees.
 
 If you use the Checkout Block, open your Checkout page in the editor and add the "Delivery date & time" block inside the checkout fields once.
 
@@ -80,7 +89,7 @@ This plugin can look up public holidays from **Nager.Date** (https://date.nager.
 so you can block them in one click.
 
 * **When:** only when an administrator opens the holiday import dialog in
-  WooCommerce → Delivery Date → Blocked dates and chooses a country. The plugin
+  WooCommerce → Flexa Delivery → Schedule → Holidays and chooses a country. The plugin
   never contacts the service on activation, on a page load, or during checkout.
 * **What is sent:** a country code and a year, in the request URL. No customer
   data, no order data, and nothing identifying your store is transmitted.
@@ -104,7 +113,7 @@ Settings and the internal bookings index are removed. Delivery dates already sav
 
 = Can I change a delivery date after the order is placed? =
 
-Yes — a "Delivery date & time" box appears on the order edit screen. Admin edits deliberately bypass the storefront availability rules so you can reschedule to a blocked day or a past date when a customer calls.
+Yes — a "Delivery date & time" box ("Pickup date & time" for pickup orders) appears on the order edit screen. Admin edits deliberately bypass the storefront availability rules so you can reschedule to a blocked day or a past date when a customer calls.
 
 = What is the difference between minimum notice and the cut-off time? =
 
@@ -127,6 +136,17 @@ Yes. The shortcode, block and Elementor widget write to the WooCommerce session,
 == Changelog ==
 
 = 0.1.0 =
+* Choose whether shoppers pick delivery or pickup in the Flexa Delivery calendar or through WooCommerce shipping methods.
+* Delivery and Pickup cards, then store cards with their address, in the picker; on the Checkout Block it sits above the address.
+* Pickup orders skip the address fields and record the store as the shipping address.
+* Fees are named after their slot or weekday and apply to delivery only, with an option to charge pickup too.
+* Redesigned settings in tabs, with the daily operations list alongside.
+* A note on the order when an admin edit puts a slot over its limit.
+* Pickup orders are worded as pickups in the order box, order notes and date-change emails.
+* Fix: a name or email typed while the totals refreshed could be wiped on the Checkout Block.
+* Fix: editing a cancelled order's date no longer takes a place back.
+* Fix: clearing a pickup order's date no longer turns it into a delivery when a new date is set.
+* Vietnamese translation.
 * Record the delivery the customer booked and show it beside any later change,
   with an order note for every edit.
 * Hold the delivery place again at checkout, so two shoppers whose earlier holds

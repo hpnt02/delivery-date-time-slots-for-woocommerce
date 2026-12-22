@@ -39,3 +39,22 @@ const FALLBACK_WEEKDAYS = [
 export function weekdayNames(): string[] {
 	return bootstrap.weekdays.length === 7 ? bootstrap.weekdays : FALLBACK_WEEKDAYS;
 }
+
+/**
+ * Localised abbreviations ("Mon", "T2"), 0 = Sunday.
+ *
+ * Taken from WordPress rather than cut from the full name: slicing "Thứ hai"
+ * and "Thứ ba" leaves the same "Thứ" for both.
+ */
+export function weekdayShortNames(): string[] {
+	const short = bootstrap.weekdaysShort ?? [];
+
+	return short.length === 7 ? short : weekdayNames().map( ( name ) => name.slice( 0, 3 ) );
+}
+
+/** Localised one-letter forms ("M"), 0 = Sunday, for the tightest controls. */
+export function weekdayInitials(): string[] {
+	const initials = bootstrap.weekdaysInitial ?? [];
+
+	return initials.length === 7 ? initials : weekdayNames().map( ( name ) => name.slice( 0, 1 ) );
+}

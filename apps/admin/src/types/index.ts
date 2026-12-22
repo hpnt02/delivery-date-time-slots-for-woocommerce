@@ -99,6 +99,10 @@ export interface AdminBootstrap {
 	mountId: string;
 	adminTheme: 'light' | 'dark';
 	weekdays: string[];
+	/** WordPress' translated abbreviations, e.g. "Mon" / "T2"; 0 = Sunday. */
+	weekdaysShort: string[];
+	/** WordPress' translated initials, e.g. "M"; 0 = Sunday. */
+	weekdaysInitial: string[];
 	dateFormat: string;
 	startOfWeek: number;
 	schema: string[];

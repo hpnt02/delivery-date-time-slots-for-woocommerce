@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T08:16:04+00:00\n"
+"POT-Creation-Date: 2026-12-21T08:41:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexa-delivery\n"
@@ -168,7 +168,7 @@ msgstr ""
 #: apps/admin/i18n-src/features/operations/OperationsPage.js:137
 #: apps/admin/i18n-src/features/settings/DisplayPanel.js:12
 #: src/Admin/Operations.php:186
-#: src/Admin/OrderMetaBox.php:92
+#: src/Admin/OrderMetaBox.php:94
 #: src/Frontend/Assets.php:143
 #: src/Integrations/Elementor/PickerWidget.php:64
 #: assets/js/flexa-delivery-checkout-block.js:220
@@ -265,7 +265,7 @@ msgstr ""
 
 #: apps/admin/i18n-src/features/operations/OperationsPage.js:178
 #: src/Admin/Operations.php:187
-#: src/Admin/OrderMetaBox.php:104
+#: src/Admin/OrderMetaBox.php:106
 msgid "Time slot"
 msgstr ""
 
@@ -1722,7 +1722,7 @@ msgstr ""
 msgid "Settings reset to defaults."
 msgstr ""
 
-#: src/Admin/Assets.php:136
+#: src/Admin/Assets.php:144
 msgid "The Delivery Date admin interface has not been built yet. Run \"pnpm install && pnpm build\" inside apps/admin."
 msgstr ""
 
@@ -1792,80 +1792,84 @@ msgstr ""
 msgid "Delivery to"
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:53
+#: src/Admin/OrderMetaBox.php:55
+msgid "Pickup date & time"
+msgstr ""
+
+#: src/Admin/OrderMetaBox.php:55
 #: src/Blocks/CheckoutBlock.php:105
 #: assets/js/flexa-delivery-checkout-block.js:249
 msgid "Delivery date & time"
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:85
+#: src/Admin/OrderMetaBox.php:87
 #: src/Frontend/Assets.php:110
 #: src/Frontend/Display.php:101
 msgid "Pickup location"
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:92
+#: src/Admin/OrderMetaBox.php:94
 #: src/Frontend/Assets.php:150
 msgid "Pickup date"
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:104
+#: src/Admin/OrderMetaBox.php:106
 #: src/Frontend/Assets.php:103
 #: src/Frontend/Display.php:96
 msgid "Pickup time"
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:106
+#: src/Admin/OrderMetaBox.php:108
 msgid "— None —"
 msgstr ""
 
 #. translators: %s: stored time slot label.
-#: src/Admin/OrderMetaBox.php:127
+#: src/Admin/OrderMetaBox.php:129
 #, php-format
 msgid "Stored slot: %s (no longer configured)."
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:146
+#: src/Admin/OrderMetaBox.php:148
 msgid "Customer booked:"
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:149
+#: src/Admin/OrderMetaBox.php:151
 msgid "The date above was changed after the order was placed. See the order notes for who changed it."
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:154
+#: src/Admin/OrderMetaBox.php:156
 msgid "Leave the date empty to remove the pickup booking from this order."
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:154
+#: src/Admin/OrderMetaBox.php:156
 msgid "Leave the date empty to remove the delivery booking from this order."
 msgstr ""
 
 #. translators: 1: the pickup as it was. 2: the pickup as it now is.
-#: src/Admin/OrderMetaBox.php:243
+#: src/Admin/OrderMetaBox.php:245
 #, php-format
 msgid "Pickup changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: 1: the delivery as it was. 2: the delivery as it now is.
-#: src/Admin/OrderMetaBox.php:245
+#: src/Admin/OrderMetaBox.php:247
 #, php-format
 msgid "Delivery changed from %1$s to %2$s."
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:257
+#: src/Admin/OrderMetaBox.php:259
 msgid "no pickup booked"
 msgstr ""
 
-#: src/Admin/OrderMetaBox.php:257
+#: src/Admin/OrderMetaBox.php:259
 msgid "no delivery booked"
 msgstr ""
 
-#: src/Blocks/EditorBlock.php:45
+#: src/Blocks/EditorBlock.php:46
 msgid "Delivery date picker"
 msgstr ""
 
-#: src/Blocks/EditorBlock.php:46
+#: src/Blocks/EditorBlock.php:47
 msgid "Let customers choose a delivery date and time slot."
 msgstr ""
 
@@ -2189,7 +2193,7 @@ msgstr ""
 msgid "Corner radius"
 msgstr ""
 
-#: src/Plugin.php:96
+#: src/Plugin.php:118
 msgid "Flexa Delivery requires WooCommerce to be installed and active."
 msgstr ""
 

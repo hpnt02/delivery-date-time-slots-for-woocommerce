@@ -37,6 +37,7 @@ final class EditorBlock {
 			FLEXA_DELIVERY_VERSION,
 			true
 		);
+		wp_set_script_translations( 'flexa-delivery-editor-block', 'flexa-delivery', FLEXA_DELIVERY_PATH . 'languages' );
 
 		register_block_type(
 			self::BLOCK_NAME,

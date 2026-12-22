@@ -39,10 +39,18 @@ final class Assets {
 			return;
 		}
 
+		// The bundle takes React from WordPress rather than shipping its own
+		// (apps/admin/wp-react-globals.ts). "react-jsx-runtime" arrived in
+		// WordPress 6.6; before that the bundle builds JSX with createElement.
+		$deps = [ 'react', 'react-dom', 'wp-hooks', 'wp-i18n' ];
+		if ( wp_script_is( 'react-jsx-runtime', 'registered' ) ) {
+			$deps[] = 'react-jsx-runtime';
+		}
+
 		wp_enqueue_script(
 			self::HANDLE,
 			FLEXA_DELIVERY_URL . self::DIST . self::JS_FILE,
-			[ 'wp-hooks', 'wp-i18n' ],
+			$deps,
 			(string) filemtime( $js_path ),
 			true
 		);
@@ -74,6 +82,10 @@ final class Assets {
 			'mountId'      => Menu::MOUNT_ID,
 			'adminTheme'   => self::detect_admin_theme(),
 			'weekdays'     => $wp_locale ? array_values( $wp_locale->weekday ) : [],
+			// Short forms come translated from WordPress: cutting the full name
+			// gives "Thứ" for every Vietnamese weekday but Sunday.
+			'weekdaysShort'   => $wp_locale ? array_values( array_map( [ $wp_locale, 'get_weekday_abbrev' ], $wp_locale->weekday ) ) : [],
+			'weekdaysInitial' => $wp_locale ? array_values( array_map( [ $wp_locale, 'get_weekday_initial' ], $wp_locale->weekday ) ) : [],
 			'dateFormat'   => (string) get_option( 'date_format', 'F j, Y' ),
 			'startOfWeek'  => (int) get_option( 'start_of_week', 0 ),
 			'schema'       => array_keys( Settings::schema() ),

@@ -42,6 +42,7 @@ final class CheckoutIntegration implements IntegrationInterface {
 			FLEXA_DELIVERY_VERSION,
 			true
 		);
+		wp_set_script_translations( 'flexa-delivery-checkout-block', 'flexa-delivery', FLEXA_DELIVERY_PATH . 'languages' );
 
 		wp_register_style(
 			'flexa-delivery-checkout-block',

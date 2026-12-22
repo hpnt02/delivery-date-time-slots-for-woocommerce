@@ -6,7 +6,7 @@ import { TimePicker } from '@/components/ui/time-picker';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
-import { weekOrder, weekdayNames } from '@/lib/week';
+import { weekOrder, weekdayInitials, weekdayNames } from '@/lib/week';
 import { cn } from '@/lib/cn';
 import { __, _n, sprintf } from '@/lib/i18n';
 import { GenerateSlotsDialog } from './GenerateSlotsDialog';
@@ -39,6 +39,7 @@ export function TimeSlotsPanel( { draft, update }: PanelProps ) {
 
 	const slots = draft.time_slots;
 	const names = weekdayNames();
+	const initials = weekdayInitials();
 	const order = weekOrder();
 
 	const patchSlot = ( index: number, patch: Partial< TimeSlot > ) => {
@@ -241,7 +242,7 @@ export function TimeSlotsPanel( { draft, update }: PanelProps ) {
 															: 'fd:bg-slate-100 fd:text-slate-400 fd:hover:bg-slate-200 fd:dark:bg-slate-800 fd:dark:text-slate-500 fd:dark:hover:bg-slate-700'
 													) }
 												>
-													{ name.slice( 0, 1 ) }
+													{ initials[ day ] ?? name.slice( 0, 1 ) }
 												</button>
 											);
 										} ) }

@@ -12,6 +12,8 @@ const fallback: AdminBootstrap = {
 	mountId: 'fd-admin-root',
 	adminTheme: 'light',
 	weekdays: [],
+	weekdaysShort: [],
+	weekdaysInitial: [],
 	dateFormat: 'F j, Y',
 	startOfWeek: 0,
 	schema: [],

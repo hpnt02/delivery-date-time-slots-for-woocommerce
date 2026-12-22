@@ -3,12 +3,13 @@ import { SettingRow } from './SettingRow';
 import type { PanelProps } from './panel';
 import { Input } from '@/components/ui/input';
 import { TimePicker } from '@/components/ui/time-picker';
-import { weekOrder, weekdayNames } from '@/lib/week';
+import { weekOrder, weekdayNames, weekdayShortNames } from '@/lib/week';
 import { cn } from '@/lib/cn';
 import { __, sprintf } from '@/lib/i18n';
 
 export function AvailabilityPanel( { draft, update }: PanelProps ) {
 	const weekdays = weekdayNames();
+	const shortNames = weekdayShortNames();
 
 	// Render the week starting on the store's configured first day so the row
 	// matches the calendar the customer sees.
@@ -203,7 +204,7 @@ export function AvailabilityPanel( { draft, update }: PanelProps ) {
 								) }
 							>
 								<span className="fd:block fd:truncate fd:px-1">
-									{ name.slice( 0, 3 ) }
+									{ shortNames[ day ] ?? name.slice( 0, 3 ) }
 								</span>
 							</button>
 						);

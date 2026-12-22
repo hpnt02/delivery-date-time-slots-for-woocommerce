@@ -20,12 +20,34 @@ final class Plugin {
 
 	private bool $booted = false;
 
+	public function load_translations(): void {
+		$domain = 'flexa-delivery';
+		$locale = determine_locale();
+
+		if ( is_readable( WP_LANG_DIR . '/plugins/' . $domain . '-' . $locale . '.mo' ) ) {
+			return;
+		}
+
+		$mofile = FLEXA_DELIVERY_PATH . 'languages/' . $domain . '-' . $locale . '.mo';
+
+		if ( is_readable( $mofile ) ) {
+			load_textdomain( $domain, $mofile );
+		}
+	}
+
 	public function boot(): void {
 		if ( $this->booted ) {
 			return;
 		}
 
 		$this->booted = true;
+
+		// Load the bundled translations (languages/) on `init`, early so blocks,
+		// crons and REST handlers registered at the default priority already see
+		// them. A WordPress.org language pack, when installed, is left for
+		// WordPress to load instead. load_textdomain() rather than
+		// load_plugin_textdomain(), which Plugin Check flags on WordPress.org.
+		add_action( 'init', [ $this, 'load_translations' ], 1 );
 
 		if ( ! $this->woocommerce_active() ) {
 			add_action( 'admin_notices', [ $this, 'render_missing_woocommerce_notice' ] );
