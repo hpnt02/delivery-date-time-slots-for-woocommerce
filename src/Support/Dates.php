@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Support;
+namespace Flexa\Delivery\Support;
 
 use DateTimeImmutable;
 use DateTimeZone;
@@ -87,7 +87,7 @@ final class Dates {
 		$format = '' !== $format ? $format : (string) get_option( 'date_format', 'F j, Y' );
 
 		/** Filter the display format before rendering a delivery date. */
-		$format = (string) apply_filters( 'ddts/date/display_format', $format, $date );
+		$format = (string) apply_filters( 'flexa_delivery/date/display_format', $format, $date );
 
 		return date_i18n( $format, $dt->getTimestamp() + $dt->getOffset() );
 	}

@@ -3,16 +3,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/cn';
 
 const badgeVariants = cva(
-	'ddts:inline-flex ddts:items-center ddts:gap-1 ddts:rounded-full ddts:px-2 ddts:py-0.5 ddts:text-xs ddts:font-medium',
+	'fd:inline-flex fd:items-center fd:gap-1 fd:rounded-full fd:px-2 fd:py-0.5 fd:text-xs fd:font-medium',
 	{
 		variants: {
 			tone: {
 				neutral:
-					'ddts:bg-stone-100 ddts:text-stone-700 ddts:dark:bg-stone-800 ddts:dark:text-stone-200',
-				brand: 'ddts:bg-brand-50 ddts:text-brand-700 ddts:dark:bg-brand-700/20 ddts:dark:text-brand-200',
+					'fd:bg-slate-100 fd:text-slate-700 fd:dark:bg-slate-800 fd:dark:text-slate-200',
+				brand: 'fd:bg-brand-50 fd:text-brand-700 fd:dark:bg-brand-700/20 fd:dark:text-brand-200',
 				success:
-					'ddts:bg-emerald-50 ddts:text-emerald-700 ddts:dark:bg-emerald-500/15 ddts:dark:text-emerald-300',
-				danger: 'ddts:bg-red-50 ddts:text-red-700 ddts:dark:bg-red-500/15 ddts:dark:text-red-300',
+					'fd:bg-emerald-50 fd:text-emerald-700 fd:dark:bg-emerald-500/15 fd:dark:text-emerald-300',
+				danger: 'fd:bg-red-50 fd:text-red-700 fd:dark:bg-red-500/15 fd:dark:text-red-300',
+				warn: 'fd:bg-amber-50 fd:text-amber-800 fd:dark:bg-amber-500/15 fd:dark:text-amber-300',
 			},
 		},
 		defaultVariants: { tone: 'neutral' },

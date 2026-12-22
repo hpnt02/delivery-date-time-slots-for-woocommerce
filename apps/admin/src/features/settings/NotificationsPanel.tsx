@@ -1,3 +1,4 @@
+import { BellRing, CalendarSync, Send } from 'lucide-react';
 import { SettingRow } from './SettingRow';
 import type { PanelProps } from './panel';
 import { Switch } from '@/components/ui/switch';
@@ -23,6 +24,7 @@ export function NotificationsPanel( { draft, update }: PanelProps ) {
 	return (
 		<>
 			<SettingRow
+				icon={ BellRing }
 				label={ __( 'Send a delivery reminder' ) }
 				description={ __(
 					'A plain-text email to the customer ahead of the delivery they booked.'
@@ -36,13 +38,14 @@ export function NotificationsPanel( { draft, update }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ Send }
 				label={ __( 'When to send it' ) }
 				description={ __( 'Checked once a day, so the exact hour follows your WP-Cron.' ) }
-				htmlFor="ddts-reminder-days"
+				htmlFor="fd-reminder-days"
 				wide
 			>
 				<Select
-					id="ddts-reminder-days"
+					id="fd-reminder-days"
 					value={ String( draft.reminder_days ) }
 					disabled={ ! draft.reminder_email }
 					onChange={ ( event ) =>
@@ -56,6 +59,7 @@ export function NotificationsPanel( { draft, update }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ CalendarSync }
 				label={ __( 'Tell customers when you move their date' ) }
 				description={ __(
 					'Emails the customer whenever the delivery date on their order is edited or cleared.'

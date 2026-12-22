@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Domain;
+namespace Flexa\Delivery\Domain;
 
-use DDTS\Support\Dates;
-use DDTS\Support\Settings;
+use Flexa\Delivery\Support\Dates;
+use Flexa\Delivery\Support\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -102,7 +102,7 @@ final class TimeSlot {
 	public function time_range(): string {
 		return sprintf(
 			/* translators: 1: slot start time, 2: slot end time. */
-			_x( '%1$s – %2$s', 'time slot range', 'delivery-date-time-slots-for-woocommerce' ),
+			_x( '%1$s – %2$s', 'time slot range', 'flexa-delivery' ),
 			Dates::format_time( $this->start ),
 			Dates::format_time( $this->end )
 		);
@@ -127,7 +127,7 @@ final class TimeSlot {
 		if ( 'both' === $mode ) {
 			return sprintf(
 				/* translators: 1: slot label, e.g. "Morning". 2: slot time range, e.g. "09:00 – 12:00". */
-				_x( '%1$s (%2$s)', 'time slot label with range', 'delivery-date-time-slots-for-woocommerce' ),
+				_x( '%1$s (%2$s)', 'time slot label with range', 'flexa-delivery' ),
 				$this->label,
 				$this->time_range()
 			);

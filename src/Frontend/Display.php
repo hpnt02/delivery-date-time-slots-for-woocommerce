@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Frontend;
+namespace Flexa\Delivery\Frontend;
 
-use DDTS\Domain\Booking;
-use DDTS\Domain\Selection;
-use DDTS\Support\Dates;
-use DDTS\Support\Settings;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Domain\Selection;
+use Flexa\Delivery\Support\Dates;
+use Flexa\Delivery\Support\Settings;
+use Flexa\Delivery\Support\SingletonTrait;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -46,9 +46,9 @@ final class Display {
 		}
 
 		printf(
-			'<tr class="ddts-cart-row"><th>%s</th><td data-title="%s">%s</td></tr>',
-			esc_html( Assets::instance()->date_label() ),
-			esc_attr( Assets::instance()->date_label() ),
+			'<tr class="fd-cart-row"><th>%s</th><td data-title="%s">%s</td></tr>',
+			esc_html( Assets::instance()->label_for( $selection ) ),
+			esc_attr( Assets::instance()->label_for( $selection ) ),
 			esc_html( self::summary_text( $selection ) )
 		);
 	}
@@ -60,11 +60,49 @@ final class Display {
 			return;
 		}
 
-		printf(
-			'<p class="ddts-summary"><span class="ddts-summary__label">%s:</span> %s</p>',
-			esc_html( Assets::instance()->date_label() ),
-			esc_html( self::summary_text( $selection, $order ) )
-		);
+		$lines = [];
+
+		foreach ( self::summary_rows( $selection, $order ) as $row ) {
+			$lines[] = sprintf( '<span class="fd-summary__label">%s:</span> %s', esc_html( $row[0] ), esc_html( $row[1] ) );
+		}
+
+		echo '<p class="fd-summary">' . implode( '<br>', $lines ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above.
+	}
+
+	/**
+	 * One row per fact — date, time, and for a pickup the store — the way
+	 * WooCommerce lists an order's own details, instead of one long sentence.
+	 *
+	 * @return array<int,array{0:string,1:string}>
+	 */
+	public static function summary_rows( Selection $selection, ?WC_Order $order = null ): array {
+		$assets = Assets::instance();
+		$pickup = 'pickup' === $selection->fulfillment;
+		$rows   = [
+			[ $assets->label_for( $selection ), Dates::format( $selection->date, (string) Settings::instance()->get( 'date_display_format', '' ) ) ],
+		];
+
+		$slot = '';
+
+		if ( $order instanceof WC_Order ) {
+			$slot = Booking::slot_label_for_order( $order );
+		} elseif ( $selection->has_slot() ) {
+			$found = ( new \Flexa\Delivery\Domain\Availability() )->find_slot( $selection->slot_id );
+			$slot  = $found ? $found->display_label() : '';
+		}
+
+		if ( '' !== $slot ) {
+			$custom = '' !== (string) Settings::instance()->get( 'slot_label', '' );
+			$rows[] = [ $pickup && ! $custom ? __( 'Pickup time', 'flexa-delivery' ) : $assets->slot_label(), $slot ];
+		}
+
+		if ( $pickup ) {
+			$location = \Flexa\Delivery\Domain\Fulfillment::location( $selection->location_id );
+			$rows[]   = [ __( 'Pickup location', 'flexa-delivery' ), \Flexa\Delivery\Domain\Fulfillment::location_text( $location, $selection->location_id ) ];
+		}
+
+		/** Filter the rows of delivery details shown on the order page and in emails. */
+		return (array) apply_filters( 'flexa_delivery/display/summary_rows', $rows, $selection, $order );
 	}
 
 	/**
@@ -81,20 +119,24 @@ final class Display {
 			return;
 		}
 
-		$label = Assets::instance()->date_label();
-		$value = self::summary_text( $selection, $order );
+		$rows = self::summary_rows( $selection, $order );
 
 		if ( $plain_text ) {
-			echo "\n" . esc_html( $label ) . ': ' . esc_html( $value ) . "\n";
+			echo "\n";
+			foreach ( $rows as $row ) {
+				echo esc_html( $row[0] ) . ': ' . esc_html( $row[1] ) . "\n";
+			}
 
 			return;
 		}
 
-		printf(
-			'<p><strong>%s:</strong> %s</p>',
-			esc_html( $label ),
-			esc_html( $value )
-		);
+		$lines = [];
+
+		foreach ( $rows as $row ) {
+			$lines[] = sprintf( '<strong>%s:</strong> %s', esc_html( $row[0] ), esc_html( $row[1] ) );
+		}
+
+		echo '<p>' . implode( '<br>', $lines ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above.
 	}
 
 	/**
@@ -111,23 +153,29 @@ final class Display {
 		if ( $order instanceof WC_Order ) {
 			$slot = Booking::slot_label_for_order( $order );
 		} elseif ( $selection->has_slot() ) {
-			$found = ( new \DDTS\Domain\Availability() )->find_slot( $selection->slot_id );
+			$found = ( new \Flexa\Delivery\Domain\Availability() )->find_slot( $selection->slot_id );
 			$slot  = $found ? $found->display_label() : '';
 		}
 
-		$text = '' !== $slot ? sprintf( '%s (%s)', $date, $slot ) : $date;
+		$text = '' !== $slot ? sprintf(
+			/* translators: 1: delivery date, 2: time slot, e.g. "Morning (8:00 am – 11:00 am)". */
+			_x( '%1$s, %2$s', 'delivery date followed by its time slot', 'flexa-delivery' ),
+			$date,
+			$slot
+		) : $date;
 		if ( 'pickup' === $selection->fulfillment ) {
-			$location = \DDTS\Domain\Fulfillment::location( $selection->location_id );
-			$place = is_array( $location ) ? (string) ( $location['label'] ?? '' ) : $selection->location_id;
+			$location = \Flexa\Delivery\Domain\Fulfillment::location( $selection->location_id );
+			$place = \Flexa\Delivery\Domain\Fulfillment::location_text( $location, $selection->location_id );
+			// Shown under a "Pickup date" heading, so it reads: date, time, store.
 			$text = sprintf(
-				/* translators: 1: pickup location name. 2: the date and time slot, e.g. "12 September 2026 (Morning)". */
-				__( 'Pickup at %1$s: %2$s', 'delivery-date-time-slots-for-woocommerce' ),
-				$place,
-				$text
+				/* translators: 1: the date and time slot, e.g. "December 29, 2026, Morning (8:00 am – 11:00 am)". 2: pickup location name. */
+				_x( '%1$s at %2$s', 'pickup date and time, then the pickup location', 'flexa-delivery' ),
+				$text,
+				$place
 			);
 		}
 
 		/** Filter the one-line delivery summary shown to customers. */
-		return (string) apply_filters( 'ddts/display/summary', $text, $selection, $order );
+		return (string) apply_filters( 'flexa_delivery/display/summary', $text, $selection, $order );
 	}
 }

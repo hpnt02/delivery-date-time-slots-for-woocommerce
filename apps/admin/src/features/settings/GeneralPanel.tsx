@@ -1,3 +1,4 @@
+import { AlarmClockCheck, CalendarCheck, Clock, LayoutList, MousePointerClick, Power, ShoppingCart, Truck } from 'lucide-react';
 import { SettingRow } from './SettingRow';
 import type { PanelProps } from './panel';
 import { Switch } from '@/components/ui/switch';
@@ -8,6 +9,7 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 	return (
 		<>
 			<SettingRow
+				icon={ Power }
 				label={ __( 'Enable delivery picker' ) }
 				description={ __(
 					'Turn the whole feature off without losing any settings or existing order data.'
@@ -21,6 +23,7 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ CalendarCheck }
 				label={ __( 'Require a delivery date' ) }
 				description={ __( 'Customers cannot place an order until they pick a date.' ) }
 			>
@@ -32,6 +35,7 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ Clock }
 				label={ __( 'Offer time slots' ) }
 				description={ __( 'Show the time-slot chooser under the calendar.' ) }
 			>
@@ -43,6 +47,7 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ AlarmClockCheck }
 				label={ __( 'Require a time slot' ) }
 				description={ __( 'Only applies on dates that still have a slot available.' ) }
 			>
@@ -55,6 +60,7 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ Truck }
 				label={ __( 'Only ask when the order ships' ) }
 				description={ __(
 					'Skip the picker for carts of downloads or other products that need no delivery.'
@@ -68,6 +74,7 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ MousePointerClick }
 				label={ __( 'Preselect the first available date' ) }
 				description={ __(
 					'Saves a click, but the order carries a date the customer did not choose.'
@@ -81,6 +88,7 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ ShoppingCart }
 				label={ __( 'Add to checkout automatically' ) }
 				description={ __(
 					'Turn this off if you place the picker yourself with the block, widget or shortcode.'
@@ -94,15 +102,16 @@ export function GeneralPanel( { draft, update, meta }: PanelProps ) {
 			</SettingRow>
 
 			<SettingRow
+				icon={ LayoutList }
 				label={ __( 'Position on classic checkout' ) }
 				description={ __(
 					'Which WooCommerce hook renders the picker. Ignored by the Checkout Block.'
 				) }
-				htmlFor="ddts-classic-hook"
+				htmlFor="fd-classic-hook"
 				wide
 			>
 				<Select
-					id="ddts-classic-hook"
+					id="fd-classic-hook"
 					value={ draft.classic_hook }
 					disabled={ ! draft.auto_inject_checkout }
 					onChange={ ( event ) => update( { classic_hook: event.target.value } ) }

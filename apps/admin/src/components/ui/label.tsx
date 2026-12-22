@@ -14,8 +14,8 @@ const Label = React.forwardRef<
 	<LabelPrimitive.Root
 		ref={ ref }
 		className={ cn(
-			'ddts:block ddts:text-sm ddts:font-medium ddts:leading-none ddts:text-stone-800 ddts:dark:text-stone-100',
-			'ddts:peer-disabled:cursor-not-allowed ddts:peer-disabled:opacity-70',
+			'fd:block fd:text-sm fd:font-medium fd:leading-none fd:text-slate-800 fd:dark:text-slate-100',
+			'fd:peer-disabled:cursor-not-allowed fd:peer-disabled:opacity-70',
 			className
 		) }
 		{ ...props }

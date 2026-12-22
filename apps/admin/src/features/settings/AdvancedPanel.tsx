@@ -6,7 +6,7 @@ import { DangerZone } from './DangerZone';
 import { useUiStore } from '@/lib/store';
 import { __ } from '@/lib/i18n';
 
-const SHORTCODE = '[ddts_delivery_picker]';
+const SHORTCODE = '[flexa_delivery_picker]';
 
 function CopyButton( { value }: { value: string } ) {
 	const [ copied, setCopied ] = useState( false );
@@ -30,10 +30,10 @@ function CopyButton( { value }: { value: string } ) {
 			size="icon"
 			onClick={ copy }
 			aria-label={ copied ? __( 'Copied' ) : __( 'Copy to clipboard' ) }
-			className="ddts:shrink-0"
+			className="fd:shrink-0"
 		>
 			{ copied ? (
-				<Check aria-hidden="true" className="ddts:text-emerald-600" />
+				<Check aria-hidden="true" className="fd:text-emerald-600" />
 			) : (
 				<Copy aria-hidden="true" />
 			) }
@@ -53,23 +53,23 @@ function EmbedRow( {
 	code?: string;
 } ) {
 	return (
-		<div className="ddts:flex ddts:items-start ddts:gap-3.5 ddts:border-b ddts:border-stone-150 ddts:px-5 ddts:py-4 ddts:last:border-b-0 ddts:dark:border-stone-800/70">
-			<span className="ddts:mt-0.5 ddts:shrink-0 ddts:text-stone-400 ddts:dark:text-stone-500">
-				<Icon aria-hidden="true" className="ddts:size-4" />
+		<div className="fd:flex fd:items-start fd:gap-3.5 fd:border-b fd:border-slate-150 fd:px-5 fd:py-4 fd:last:border-b-0 fd:dark:border-slate-800/70">
+			<span className="fd:mt-0.5 fd:shrink-0 fd:text-slate-400 fd:dark:text-slate-500">
+				<Icon aria-hidden="true" className="fd:size-4" />
 			</span>
 
-			<div className="ddts:min-w-0 ddts:flex-1">
-				<p className="ddts:text-[0.875rem] ddts:font-medium ddts:text-stone-800 ddts:dark:text-stone-100">
+			<div className="fd:min-w-0 fd:flex-1">
+				<p className="fd:text-[0.875rem] fd:font-medium fd:text-slate-800 fd:dark:text-slate-100">
 					{ title }
 				</p>
-				<p className="ddts:mt-0.5 ddts:max-w-[56ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+				<p className="fd:mt-0.5 fd:max-w-[56ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 					{ description }
 				</p>
 			</div>
 
 			{ code ? (
-				<div className="ddts:flex ddts:shrink-0 ddts:items-center ddts:gap-1">
-					<code className="ddts:rounded-md ddts:border ddts:border-stone-200 ddts:bg-stone-50 ddts:px-2 ddts:py-1 ddts:font-mono ddts:text-[0.75rem] ddts:text-stone-700 ddts:dark:border-stone-700 ddts:dark:bg-stone-800 ddts:dark:text-stone-200">
+				<div className="fd:flex fd:shrink-0 fd:items-center fd:gap-1">
+					<code className="fd:rounded-md fd:border fd:border-slate-200 fd:bg-slate-50 fd:px-2 fd:py-1 fd:font-mono fd:text-[0.75rem] fd:text-slate-700 fd:dark:border-slate-700 fd:dark:bg-slate-800 fd:dark:text-slate-200">
 						{ code }
 					</code>
 					<CopyButton value={ code } />
@@ -89,13 +89,13 @@ function EmbedRow( {
  */
 export function AdvancedPanel() {
 	return (
-		<div className="ddts:space-y-5 ddts:p-6">
-			<section className="ddts:overflow-hidden ddts:rounded-xl ddts:border ddts:border-stone-200/80 ddts:bg-white ddts:dark:border-stone-800 ddts:dark:bg-stone-900">
-				<div className="ddts:border-b ddts:border-stone-150 ddts:px-5 ddts:py-3 ddts:dark:border-stone-800">
-					<h3 className="ddts:text-[0.875rem] ddts:font-semibold ddts:text-stone-900 ddts:dark:text-stone-50">
+		<div className="fd:space-y-5 fd:p-6">
+			<section className="fd:overflow-hidden fd:rounded-xl fd:border fd:border-slate-200/80 fd:bg-white fd:dark:border-slate-800 fd:dark:bg-slate-900">
+				<div className="fd:border-b fd:border-slate-150 fd:px-5 fd:py-3 fd:dark:border-slate-800">
+					<h3 className="fd:text-[0.875rem] fd:font-semibold fd:text-slate-900 fd:dark:text-slate-50">
 						{ __( 'Place the picker yourself' ) }
 					</h3>
-					<p className="ddts:mt-0.5 ddts:max-w-[62ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+					<p className="fd:mt-0.5 fd:max-w-[62ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 						{ __(
 							'The picker writes to the cart session, so it feeds the order from anywhere on the site — not only from the checkout page.'
 						) }

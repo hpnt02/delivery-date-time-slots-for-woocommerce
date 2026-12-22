@@ -1,77 +1,53 @@
-@import "tailwindcss" prefix(ddts);
-@import "tw-animate-css" prefix(ddts);
+@import "tailwindcss" prefix(fd);
+@import "tw-animate-css" prefix(fd);
 
 /**
- * Every utility in this app carries the `ddts:` prefix. Unprefixed utilities
+ * Every utility in this app carries the `fd:` prefix. Unprefixed utilities
  * collide with wp-admin's global stylesheet, which is loaded on the same page.
  */
 
-/* Geist, one variable file covering 100–900. Bundled rather than fetched from
-   a CDN: WordPress.org forbids remote assets, and a settings screen should not
-   depend on a third-party host being reachable.
-   Vite emits the file next to app.css and rewrites this URL, so the path stays
-   correct however the plugin directory is named or nested. */
-@font-face {
-	font-family: "Geist DDTS";
-	src: url("./fonts/geist-variable.woff2") format("woff2-variations");
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
-}
-
 @theme {
-	/* One accent, deliberately desaturated. Chroma stays under 0.10 so it reads
-	   as considered rather than the high-saturation blue every generated admin
-	   screen ships with — and it is distinct from both WP blue and WC purple. */
-	--color-brand-50: oklch(0.97 0.015 200);
-	--color-brand-100: oklch(0.94 0.03 200);
-	--color-brand-200: oklch(0.88 0.05 200);
-	--color-brand-300: oklch(0.79 0.07 200);
-	--color-brand-400: oklch(0.69 0.085 200);
-	--color-brand-500: oklch(0.61 0.095 200);
-	--color-brand-600: oklch(0.53 0.095 200);
-	--color-brand-700: oklch(0.45 0.085 200);
-	--color-brand-800: oklch(0.37 0.07 200);
-	--color-brand-900: oklch(0.29 0.05 200);
+	/* Flexa blue, the same ramp as the other Flexa admin screens (Stay Suite,
+	   Pricing, Wishlist), so the plugins read as one family. */
+	--color-brand-50: oklch(0.97 0.02 250);
+	--color-brand-100: oklch(0.93 0.04 250);
+	--color-brand-200: oklch(0.87 0.07 250);
+	--color-brand-300: oklch(0.79 0.11 250);
+	--color-brand-400: oklch(0.72 0.15 250);
+	--color-brand-500: oklch(0.65 0.18 250);
+	--color-brand-600: oklch(0.58 0.2 250);
+	--color-brand-700: oklch(0.5 0.2 250);
+	--color-brand-800: oklch(0.42 0.17 250);
+	--color-brand-900: oklch(0.35 0.13 250);
 
-	/* Tailwind's stone ramp jumps hard from 100 to 200; row dividers need a step
-	   in between or they read as boxes rather than hairlines. */
-	--color-stone-150: oklch(0.94 0.004 60);
+	/* Hairline row dividers sit between slate-100 and slate-200. */
+	--color-slate-150: oklch(0.948 0.007 255);
 
-	/* Radius varies by nesting depth: softer on containers, tighter inside. */
 	--radius-sm: 0.25rem;
 	--radius-md: 0.375rem;
-	--radius-lg: 0.625rem;
-	--radius-xl: 0.875rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.75rem;
 
-	--font-sans: "Geist DDTS", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-
-	/* Shadows carry the neutral's warm hue instead of neutral black, so they
-	   sit on the page rather than floating above a different colour temperature. */
-	--shadow-plate: 0 1px 2px oklch(0.28 0.01 60 / 0.05), 0 1px 3px oklch(0.28 0.01 60 / 0.04);
-	--shadow-lift: 0 4px 16px oklch(0.28 0.01 60 / 0.08), 0 1px 3px oklch(0.28 0.01 60 / 0.05);
-	--shadow-bar: 0 -1px 3px oklch(0.28 0.01 60 / 0.06), 0 -8px 24px oklch(0.28 0.01 60 / 0.06);
+	--shadow-plate: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--shadow-lift: 0 4px 12px rgb(15 23 42 / 0.08), 0 1px 3px rgb(15 23 42 / 0.05);
+	--shadow-bar: 0 -1px 3px rgb(15 23 42 / 0.06), 0 -8px 24px rgb(15 23 42 / 0.06);
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-.ddts-themed {
-	font-family: var( --font-sans );
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+.fd-themed {
 	/* Data-heavy screen: figures must line up column to column. */
 	font-variant-numeric: tabular-nums;
-	font-feature-settings: "cv11", "ss01";
 }
 
 /* Large type needs negative tracking to stop looking loose; small caps-ish
    labels need the opposite. */
-.ddts-display {
+.fd-display {
 	letter-spacing: -0.021em;
 	text-wrap: balance;
 }
 
-.ddts-eyebrow {
+.fd-eyebrow {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
@@ -86,16 +62,26 @@
 
 /* WP: `h1,h2,h3 { color:#1d2327 }` and `h2,h3 { margin:1em 0 }`.
    revert-layer drops back to the utilities layer so our text-* classes apply. */
-.ddts-wrap :is( h1, h2, h3 )[class*="ddts:"] {
+.fd-wrap :is( h1, h2, h3 )[class*="fd:"] {
 	margin: 0;
+	padding: 0;
 	color: revert-layer;
+	font-size: revert-layer;
+	font-weight: revert-layer;
+	line-height: revert-layer;
 }
 
-/* WP: `p { margin: 1em 0 }` adds a stray gap under every description.
-   The second selector reaches paragraphs rendered inside Radix portals. */
-.ddts-themed p,
-p[class*="ddts:"] {
-	margin-block: 0;
+/* WP: `p { margin: 1em 0 }` adds a stray gap under every description, and its
+   0 inline margin also cancels mx-auto. Plain paragraphs get no margin; ones
+   with our classes drop back to the layers, so mt-* and mx-auto apply (and
+   preflight's 0 otherwise). The p[class] selector reaches Radix portals. */
+.fd-themed p {
+	margin: 0;
+}
+
+.fd-themed p[class*="fd:"],
+p[class*="fd:"] {
+	margin: revert-layer;
 }
 
 /* WP: ul { margin: 0 0 1em; padding: 0 0 0 2em; list-style: disc } inside
@@ -103,15 +89,15 @@ p[class*="ddts:"] {
    editor, a chip row -- so a disc marker and a 2em indent are never wanted.
    Tailwind's list-none/p-0 are utilities and lose to WP's unlayered rule, so
    the reset has to be unlayered too. */
-.ddts-themed :is( ul, ol ),
-:is( ul, ol )[class*="ddts:"] {
+.fd-themed :is( ul, ol ),
+:is( ul, ol )[class*="fd:"] {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.ddts-themed li,
-li[class*="ddts:"] {
+.fd-themed li,
+li[class*="fd:"] {
 	margin: 0;
 	list-style: none;
 }
@@ -119,44 +105,49 @@ li[class*="ddts:"] {
 /* WP forms.css styles bare input/textarea/select: grey border, 3px radius,
    min-height and a blue focus box-shadow. Re-assert our design on marked
    controls. Unscoped on purpose — controls also render inside portals. */
-.ddts-control {
-	border: 1px solid oklch( 0.89 0.004 60 ) !important;
+.fd-control {
+	border: 1px solid #cbd5e1 !important; /* slate-300 */
 	border-radius: var( --radius-md ) !important;
 	background-color: #fff !important;
-	box-shadow: none !important;
+	box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
 	min-height: 0 !important;
 	line-height: 1.25rem !important;
-	color: oklch( 0.26 0.006 60 ) !important;
-	font-family: var( --font-sans ) !important;
+	color: #0f172a !important; /* slate-900 */
 	transition: border-color 160ms ease, background-color 160ms ease !important;
 }
 
-.ddts-control:hover:not( :disabled ) {
-	border-color: oklch( 0.82 0.006 60 ) !important;
+.fd-control:hover:not( :disabled ) {
+	border-color: #94a3b8 !important; /* slate-400 */
 }
 
-.ddts-control:focus,
-.ddts-control:focus-visible {
+.fd-control:focus,
+.fd-control:focus-visible,
+.fd-control:focus:hover,
+.fd-control.fd-control-open,
+.fd-control.fd-control-open:hover {
 	/* Never reserve a ring with a transparent outline — the browser paints its
-	   own UA focus ring around the reserved box, which flashes black. */
+	   own UA focus ring around the reserved box, which flashes black. The
+	   :hover variants matter: the hover rule above is more specific and
+	   otherwise turns a focused field grey again under the pointer. */
 	outline: none !important;
-	box-shadow: 0 0 0 3px var( --color-brand-100 ) !important;
-	border-color: var( --color-brand-500 ) !important;
+	border-color: oklch( 0.65 0.18 250 ) /* brand-500; the theme variable is not emitted at runtime */ !important;
+	box-shadow: 0 0 0 3px oklch( 0.65 0.18 250 / 0.18 ) !important;
 }
 
-[data-theme="dark"] .ddts-control {
-	background-color: oklch( 0.24 0.006 60 ) !important;
-	border-color: oklch( 0.35 0.006 60 ) !important;
-	color: oklch( 0.93 0.004 60 ) !important;
+[data-theme="dark"] .fd-control {
+	background-color: #2c3338 !important;
+	border-color: #3c434a !important;
+	color: #e6e7e8 !important;
 }
 
-[data-theme="dark"] .ddts-control:focus,
-[data-theme="dark"] .ddts-control:focus-visible {
-	box-shadow: 0 0 0 3px oklch( 0.45 0.085 200 / 0.35 ) !important;
+[data-theme="dark"] .fd-control:focus,
+[data-theme="dark"] .fd-control:focus-visible,
+[data-theme="dark"] .fd-control.fd-control-open {
+	box-shadow: 0 0 0 3px oklch( 0.65 0.18 250 / 0.3 ) !important;
 }
 
 /* A borderless field inside an already-bordered container. */
-.ddts-bare-input {
+.fd-bare-input {
 	border: 0 !important;
 	background: transparent !important;
 	box-shadow: none !important;
@@ -165,101 +156,116 @@ li[class*="ddts:"] {
 /* WP paints `input[type=checkbox]:focus` with the same blue ring, outside the
    box. The Switch's hidden peer input is deliberately NOT marked — its track
    ring is peer-driven and needs the focus state to survive. */
-.ddts-check:focus,
-.ddts-check:focus-visible {
+.fd-check:focus,
+.fd-check:focus-visible {
 	outline: none !important;
 	box-shadow: none !important;
 }
 
-/* Radix portals render outside .ddts-themed, where `.wp-core-ui button`
+/* wp-admin colours every link (and its hover/focus) unlayered, which beats
+   the text-* utilities on our tab and button links. Hand them back. */
+.fd-wrap a[class*="fd:"],
+.fd-wrap a[class*="fd:"]:is( :hover, :active, :focus, :visited ) {
+	color: revert-layer;
+	box-shadow: revert-layer;
+}
+
+/* forms.css sets `button { font-size: inherit; font-weight: inherit }`
+   unlayered, which beats text-sm / font-medium on our buttons. */
+.fd-wrap button[class*="fd:"],
+.fd-popover button[class*="fd:"] {
+	font-size: revert-layer;
+	font-weight: revert-layer;
+}
+
+/* Thin overlay-style scrollbars, like Radix ScrollArea, for lists inside
+   pickers. No arrow buttons, a rounded thumb that darkens on hover. */
+.fd-scroll {
+	overscroll-behavior: contain;
+}
+
+.fd-scroll::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+.fd-scroll::-webkit-scrollbar-button {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+.fd-scroll::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.fd-scroll::-webkit-scrollbar-thumb {
+	border: 3px solid transparent;
+	border-radius: 9999px;
+	background-color: #cbd5e1; /* slate-300 */
+	background-clip: padding-box;
+}
+
+.fd-scroll:hover::-webkit-scrollbar-thumb {
+	background-color: #94a3b8; /* slate-400 */
+}
+
+@supports not selector( ::-webkit-scrollbar ) {
+	.fd-scroll {
+		scrollbar-width: thin;
+		scrollbar-color: #cbd5e1 transparent;
+	}
+}
+
+/* A row that may scroll sideways on narrow screens but never shows a bar. */
+.fd-no-scrollbar {
+	scrollbar-width: none;
+}
+
+.fd-no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+/* Radix portals render outside .fd-themed, where `.wp-core-ui button`
    outranks the text utility on portaled buttons. */
-.ddts\:text-white {
+.fd\:text-white {
 	color: #fff !important;
 }
 
 /* Escape #wpbody-content's padding so the app can go full-bleed. */
-.ddts-wrap {
+.fd-wrap {
 	margin: 0 0 0 -20px;
 	padding: 0;
 }
 
 @media screen and ( max-width: 782px ) {
-	.ddts-wrap {
+	.fd-wrap {
 		margin-left: -10px;
 	}
 }
 
-/* -------------------------------------------------------------------------
- * Depth and texture.
- *
- * A settings screen built from flat white rectangles on a flat grey field
- * reads as a form. Three layers give it a body: a tinted canvas with an
- * ambient wash, a fine grain that stops large fills looking like dead pixels,
- * and cards that actually sit on top with warm-tinted elevation.
- * ---------------------------------------------------------------------- */
-
-.ddts-canvas {
-	position: relative;
-	background-color: oklch( 0.97 0.004 70 );
-	/* Ambient light from the top-left, matching the shadow direction. */
-	background-image: radial-gradient(
-			110ch 60ch at 12% -10%,
-			oklch( 0.61 0.095 200 / 0.07 ),
-			transparent 60%
-		),
-		radial-gradient( 80ch 50ch at 100% 0%, oklch( 0.72 0.06 60 / 0.06 ), transparent 55% );
+/* Page canvas and brand strip: flat, the same as the other Flexa screens. */
+.fd-canvas {
+	background-color: #f8fafc; /* slate-50 */
 }
 
-[data-theme="dark"] .ddts-canvas {
-	/* Two steps below the card (stone-900) so the card reads as lifted. At
-	   0.17 the two were close enough that the card edge did all the work. */
-	background-color: oklch( 0.14 0.005 70 );
-	background-image: radial-gradient(
-			110ch 60ch at 12% -10%,
-			oklch( 0.61 0.095 200 / 0.13 ),
-			transparent 60%
-		),
-		radial-gradient( 80ch 50ch at 100% 0%, oklch( 0.5 0.05 60 / 0.1 ), transparent 55% );
+[data-theme="dark"] .fd-canvas {
+	background-color: #1d2327;
 }
 
-/* Grain sits above the canvas but below content, and never eats a click. */
-.ddts-canvas::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	z-index: 0;
-	opacity: 0.5;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+.fd-masthead {
+	background-color: #fff;
 }
 
-.ddts-canvas > * {
-	position: relative;
-	z-index: 1;
-}
-
-/* The masthead carries the product identity; a plain white strip wastes the
-   most prominent band on the page. */
-.ddts-masthead {
-	background:
-		linear-gradient( 180deg, oklch( 1 0 0 / 0.9 ), oklch( 1 0 0 / 0.65 ) ),
-		radial-gradient( 60ch 30ch at 0% 0%, oklch( 0.61 0.095 200 / 0.16 ), transparent 70% ),
-		radial-gradient( 50ch 26ch at 78% 120%, oklch( 0.7 0.07 150 / 0.12 ), transparent 70% );
-	backdrop-filter: saturate( 1.2 );
-}
-
-[data-theme="dark"] .ddts-masthead {
-	background:
-		linear-gradient( 180deg, oklch( 0.21 0.006 70 / 0.94 ), oklch( 0.19 0.006 70 / 0.8 ) ),
-		radial-gradient( 60ch 30ch at 0% 0%, oklch( 0.61 0.095 200 / 0.22 ), transparent 70% ),
-		radial-gradient( 50ch 26ch at 78% 120%, oklch( 0.7 0.07 150 / 0.14 ), transparent 70% );
+[data-theme="dark"] .fd-masthead {
+	background-color: #2c3338;
 }
 
 /* Rows cascade in on tab change instead of appearing all at once.
    Delays come from nth-child rather than an inline custom property so the
    panels stay plain markup with no index plumbing. Past the eighth row the
    delay stops growing — a long list should not feel sluggish. */
-@keyframes ddts-rise {
+@keyframes fd-rise {
 	from {
 		opacity: 0;
 		transform: translateY( 4px );
@@ -270,40 +276,40 @@ li[class*="ddts:"] {
 	}
 }
 
-.ddts-stagger > * {
-	animation: ddts-rise 240ms cubic-bezier( 0.2, 0, 0, 1 ) both;
+.fd-stagger > * {
+	animation: fd-rise 240ms cubic-bezier( 0.2, 0, 0, 1 ) both;
 }
 
-.ddts-stagger > *:nth-child( 1 ) { animation-delay: 0ms; }
-.ddts-stagger > *:nth-child( 2 ) { animation-delay: 26ms; }
-.ddts-stagger > *:nth-child( 3 ) { animation-delay: 52ms; }
-.ddts-stagger > *:nth-child( 4 ) { animation-delay: 78ms; }
-.ddts-stagger > *:nth-child( 5 ) { animation-delay: 104ms; }
-.ddts-stagger > *:nth-child( 6 ) { animation-delay: 130ms; }
-.ddts-stagger > *:nth-child( 7 ) { animation-delay: 156ms; }
-.ddts-stagger > *:nth-child( n + 8 ) { animation-delay: 182ms; }
+.fd-stagger > *:nth-child( 1 ) { animation-delay: 0ms; }
+.fd-stagger > *:nth-child( 2 ) { animation-delay: 26ms; }
+.fd-stagger > *:nth-child( 3 ) { animation-delay: 52ms; }
+.fd-stagger > *:nth-child( 4 ) { animation-delay: 78ms; }
+.fd-stagger > *:nth-child( 5 ) { animation-delay: 104ms; }
+.fd-stagger > *:nth-child( 6 ) { animation-delay: 130ms; }
+.fd-stagger > *:nth-child( 7 ) { animation-delay: 156ms; }
+.fd-stagger > *:nth-child( n + 8 ) { animation-delay: 182ms; }
 
 /* Every interactive surface gets a physical press. */
-.ddts-press {
+.fd-press {
 	transition: transform 120ms cubic-bezier( 0.2, 0, 0, 1 ), background-color 160ms ease,
 		border-color 160ms ease, color 160ms ease;
 }
 
-.ddts-press:active:not( :disabled ) {
+.fd-press:active:not( :disabled ) {
 	transform: translateY( 0.5px );
 }
 
 @media ( prefers-reduced-motion: reduce ) {
-	.ddts-press,
-	.ddts-control {
+	.fd-press,
+	.fd-control {
 		transition: none !important;
 	}
 
-	.ddts-press:active:not( :disabled ) {
+	.fd-press:active:not( :disabled ) {
 		transform: none;
 	}
 
-	.ddts-stagger > * {
+	.fd-stagger > * {
 		animation: none;
 	}
 }

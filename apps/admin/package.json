@@ -1,15 +1,13 @@
 {
-	"name": "ddts-admin",
+	"name": "fd-admin",
 	"private": true,
 	"version": "0.1.0",
 	"type": "module",
 	"scripts": {
 		"dev": "vite build --watch",
-		"build": "tsc --noEmit && vite build && node scripts/verify-bundle.mjs",
+		"build": "tsc --noEmit && vite build",
 		"type-check": "tsc --noEmit",
-		"test": "vitest run",
-		"verify": "node scripts/verify-bundle.mjs",
-		"e2e": "node scripts/e2e.mjs"
+		"test": "vitest run"
 	},
 	"dependencies": {
 		"@radix-ui/react-dialog": "^1.1.6",

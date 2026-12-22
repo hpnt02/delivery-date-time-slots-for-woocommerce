@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Admin;
+namespace Flexa\Delivery\Admin;
 
-use DDTS\Domain\Booking;
-use DDTS\Support\Dates;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Support\Dates;
+use Flexa\Delivery\Support\SingletonTrait;
 use WP_Query;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,8 +24,8 @@ final class OrderFilter {
 
 	use SingletonTrait;
 
-	public const PARAM_FROM = 'ddts_from';
-	public const PARAM_TO   = 'ddts_to';
+	public const PARAM_FROM = 'flexa_delivery_from';
+	public const PARAM_TO   = 'flexa_delivery_to';
 
 	public function hooks(): void {
 		// HPOS.
@@ -45,14 +45,14 @@ final class OrderFilter {
 			'<input type="date" name="%1$s" value="%2$s" placeholder="%3$s" aria-label="%3$s" style="margin-right:4px" />',
 			esc_attr( self::PARAM_FROM ),
 			esc_attr( $from ),
-			esc_attr__( 'Delivery from', 'delivery-date-time-slots-for-woocommerce' )
+			esc_attr__( 'Delivery from', 'flexa-delivery' )
 		);
 
 		printf(
 			'<input type="date" name="%1$s" value="%2$s" placeholder="%3$s" aria-label="%3$s" style="margin-right:4px" />',
 			esc_attr( self::PARAM_TO ),
 			esc_attr( $to ),
-			esc_attr__( 'Delivery to', 'delivery-date-time-slots-for-woocommerce' )
+			esc_attr__( 'Delivery to', 'flexa-delivery' )
 		);
 	}
 

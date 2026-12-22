@@ -24,7 +24,7 @@ export function AppProviders( { children }: { children: ReactNode } ) {
 	return (
 		<QueryClientProvider client={ queryClient }>
 			<TooltipProvider delayDuration={ 200 }>
-				<div data-theme={ bootstrap.adminTheme } className="ddts-themed">
+				<div data-theme={ bootstrap.adminTheme } className="fd-themed">
 					{ children }
 				</div>
 			</TooltipProvider>

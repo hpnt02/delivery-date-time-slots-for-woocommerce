@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Rest;
+namespace Flexa\Delivery\Rest;
 
-use DDTS\Support\Settings;
+use Flexa\Delivery\Support\Settings;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -68,8 +68,8 @@ final class SettingsController extends BaseController {
 
 		if ( ! is_array( $body ) || [] === $body ) {
 			return new \WP_Error(
-				'ddts_empty_payload',
-				__( 'No settings were supplied.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_empty_payload',
+				__( 'No settings were supplied.', 'flexa-delivery' ),
 				[ 'status' => 400 ]
 			);
 		}
@@ -82,15 +82,15 @@ final class SettingsController extends BaseController {
 	public function reset_settings( WP_REST_Request $request ): WP_REST_Response|\WP_Error {
 		if ( 'RESET' !== strtoupper( trim( (string) $request->get_param( 'confirm' ) ) ) ) {
 			return new \WP_Error(
-				'ddts_confirm_required',
-				__( 'Type RESET to confirm.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_confirm_required',
+				__( 'Type RESET to confirm.', 'flexa-delivery' ),
 				[ 'status' => 400 ]
 			);
 		}
 
 		Settings::instance()->reset();
 
-		do_action( 'ddts/settings/reset' );
+		do_action( 'flexa_delivery/settings/reset' );
 
 		return rest_ensure_response( $this->response_payload( $request ) );
 	}
@@ -105,6 +105,6 @@ final class SettingsController extends BaseController {
 		];
 
 		/** Filter the settings REST response — the bridge for Pro fields. */
-		return (array) apply_filters( 'ddts/rest/settings_response', $payload, $request );
+		return (array) apply_filters( 'flexa_delivery/rest/settings_response', $payload, $request );
 	}
 }

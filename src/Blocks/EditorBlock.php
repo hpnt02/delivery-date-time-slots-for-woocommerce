@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Blocks;
+namespace Flexa\Delivery\Blocks;
 
-use DDTS\Frontend\PickerRenderer;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Frontend\PickerRenderer;
+use Flexa\Delivery\Support\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ final class EditorBlock {
 
 	use SingletonTrait;
 
-	public const BLOCK_NAME = 'ddts/delivery-picker';
+	public const BLOCK_NAME = 'flexa-delivery/picker';
 
 	public function hooks(): void {
 		add_action( 'init', [ $this, 'register' ] );
@@ -31,22 +31,23 @@ final class EditorBlock {
 		}
 
 		wp_register_script(
-			'ddts-editor-block',
-			DDTS_URL . 'assets/js/ddts-editor-block.js',
+			'flexa-delivery-editor-block',
+			FLEXA_DELIVERY_URL . 'assets/js/flexa-delivery-editor-block.js',
 			[ 'wp-blocks', 'wp-element', 'wp-i18n', 'wp-block-editor', 'wp-components' ],
-			DDTS_VERSION,
+			FLEXA_DELIVERY_VERSION,
 			true
 		);
+		wp_set_script_translations( 'flexa-delivery-editor-block', 'flexa-delivery', FLEXA_DELIVERY_PATH . 'languages' );
 
 		register_block_type(
 			self::BLOCK_NAME,
 			[
 				'api_version'     => 3,
-				'title'           => __( 'Delivery date picker', 'delivery-date-time-slots-for-woocommerce' ),
-				'description'     => __( 'Let customers choose a delivery date and time slot.', 'delivery-date-time-slots-for-woocommerce' ),
+				'title'           => __( 'Delivery date picker', 'flexa-delivery' ),
+				'description'     => __( 'Let customers choose a delivery date and time slot.', 'flexa-delivery' ),
 				'category'        => 'woocommerce',
 				'icon'            => 'calendar-alt',
-				'editor_script'   => 'ddts-editor-block',
+				'editor_script'   => 'flexa-delivery-editor-block',
 				'render_callback' => [ $this, 'render' ],
 				'supports'        => [
 					'html'  => false,

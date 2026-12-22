@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Admin;
+namespace Flexa\Delivery\Admin;
 
-use DDTS\Domain\Booking;
-use DDTS\Domain\Selection;
-use DDTS\Frontend\Display;
-use DDTS\Support\Settings;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Domain\Selection;
+use Flexa\Delivery\Frontend\Display;
+use Flexa\Delivery\Support\Settings;
+use Flexa\Delivery\Support\SingletonTrait;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,7 +24,7 @@ final class OrderColumn {
 
 	use SingletonTrait;
 
-	public const COLUMN = 'ddts_delivery';
+	public const COLUMN = 'flexa_delivery';
 
 	public function hooks(): void {
 		if ( ! Settings::instance()->bool( 'show_admin_column' ) ) {
@@ -49,7 +49,7 @@ final class OrderColumn {
 	 * @return array<string,string>
 	 */
 	public function add_column( array $columns ): array {
-		$label = __( 'Delivery', 'delivery-date-time-slots-for-woocommerce' );
+		$label = __( 'Delivery', 'flexa-delivery' );
 
 		// Insert immediately before the total so the column sits with the other
 		// order facts rather than being appended after the actions column.
@@ -106,13 +106,13 @@ final class OrderColumn {
 		$selection = Booking::for_order( $order );
 
 		if ( ! $selection instanceof Selection ) {
-			echo '<span class="ddts-col-empty" aria-hidden="true">&mdash;</span>';
+			echo '<span class="fd-col-empty" aria-hidden="true">&mdash;</span>';
 
 			return;
 		}
 
 		printf(
-			'<span class="ddts-col-date">%s</span>',
+			'<span class="fd-col-date">%s</span>',
 			esc_html( Display::summary_text( $selection, $order ) )
 		);
 	}
@@ -125,7 +125,7 @@ final class OrderColumn {
 		}
 
 		printf(
-			'<style>.wp-list-table .column-%1$s{width:14ch}.wp-list-table .column-%1$s .ddts-col-empty{color:#8c8f94}</style>',
+			'<style>.wp-list-table .column-%1$s{width:14ch}.wp-list-table .column-%1$s .fd-col-empty{color:#8c8f94}</style>',
 			esc_attr( self::COLUMN )
 		);
 	}

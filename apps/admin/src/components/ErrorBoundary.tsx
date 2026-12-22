@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component< Props, State > {
 
 	componentDidCatch( error: Error, info: ErrorInfo ): void {
 		// eslint-disable-next-line no-console
-		console.error( '[DDTS] admin crashed', error, info.componentStack );
+		console.error( '[Flexa Delivery] admin crashed', error, info.componentStack );
 	}
 
 	render() {
@@ -38,24 +38,24 @@ export class ErrorBoundary extends Component< Props, State > {
 		}
 
 		return (
-			<div className="ddts:m-6 ddts:max-w-2xl ddts:rounded-lg ddts:border ddts:border-red-200 ddts:bg-red-50 ddts:px-5 ddts:py-4 ddts:dark:border-red-500/30 ddts:dark:bg-red-500/10">
-				<h2 className="ddts:text-[0.9375rem] ddts:font-semibold ddts:text-red-900 ddts:dark:text-red-200">
+			<div className="fd:m-6 fd:max-w-2xl fd:rounded-lg fd:border fd:border-red-200 fd:bg-red-50 fd:px-5 fd:py-4 fd:dark:border-red-500/30 fd:dark:bg-red-500/10">
+				<h2 className="fd:text-[0.9375rem] fd:font-semibold fd:text-red-900 fd:dark:text-red-200">
 					{ __( 'The delivery settings screen hit an error.' ) }
 				</h2>
-				<p className="ddts:mt-1 ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-red-800/85 ddts:dark:text-red-300/85">
+				<p className="fd:mt-1 fd:text-[0.8125rem] fd:leading-relaxed fd:text-red-800/85 fd:dark:text-red-300/85">
 					{ __(
 						'Your settings are unaffected. Reload the page; if it keeps happening, the details below identify the cause.'
 					) }
 				</p>
 
-				<pre className="ddts:mt-3 ddts:max-h-48 ddts:overflow-auto ddts:rounded ddts:bg-white/70 ddts:p-3 ddts:font-mono ddts:text-[0.75rem] ddts:text-red-900 ddts:dark:bg-black/30 ddts:dark:text-red-200">
+				<pre className="fd:mt-3 fd:max-h-48 fd:overflow-auto fd:rounded fd:bg-white/70 fd:p-3 fd:font-mono fd:text-[0.75rem] fd:text-red-900 fd:dark:bg-black/30 fd:dark:text-red-200">
 					{ error.message }
 				</pre>
 
 				<button
 					type="button"
 					onClick={ () => window.location.reload() }
-					className="ddts-press ddts:mt-3 ddts:cursor-pointer ddts:rounded-md ddts:bg-red-700 ddts:px-3 ddts:py-1.5 ddts:text-[0.8125rem] ddts:font-medium ddts:text-white ddts:hover:bg-red-800"
+					className="fd-press fd:mt-3 fd:cursor-pointer fd:rounded-md fd:bg-red-700 fd:px-3 fd:py-1.5 fd:text-[0.8125rem] fd:font-medium fd:text-white fd:hover:bg-red-800"
 				>
 					{ __( 'Reload' ) }
 				</button>

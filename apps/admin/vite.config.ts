@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'node:path';
+import { wpReactGlobals } from './wp-react-globals';
 
 /**
  * Wrap the finished bundle in an IIFE.
@@ -22,7 +23,7 @@ import { resolve } from 'node:path';
  */
 function wrapInIife(): Plugin {
 	return {
-		name: 'ddts-wrap-iife',
+		name: 'fd-wrap-iife',
 		enforce: 'post',
 		generateBundle( _options, bundle ) {
 			for ( const file of Object.values( bundle ) ) {
@@ -46,7 +47,7 @@ export default defineConfig( {
 	// bundle is served from wp-content/plugins/<dir>/assets/dist/admin/, so the
 	// default base of '/' would point the @font-face at the domain root.
 	base: './',
-	plugins: [ react(), tailwindcss(), wrapInIife() ],
+	plugins: [ wpReactGlobals(), react(), tailwindcss(), wrapInIife() ],
 	resolve: {
 		alias: { '@': resolve( __dirname, 'src' ) },
 	},

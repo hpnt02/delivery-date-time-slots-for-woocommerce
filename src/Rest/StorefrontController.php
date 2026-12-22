@@ -1,12 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Rest;
+namespace Flexa\Delivery\Rest;
 
-use DDTS\Domain\Availability;
-use DDTS\Domain\Booking;
-use DDTS\Domain\Selection;
-use DDTS\Frontend\PickerRenderer;
+use Flexa\Delivery\Domain\Availability;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Domain\Fulfillment;
+use Flexa\Delivery\Domain\Selection;
+use Flexa\Delivery\Frontend\PickerRenderer;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -70,7 +71,7 @@ final class StorefrontController extends BaseController {
 						'date'    => [
 							'type'        => [ 'string', 'null' ],
 							'required'    => false,
-							'description' => __( 'Delivery date as Y-m-d, or null to clear the selection.', 'delivery-date-time-slots-for-woocommerce' ),
+							'description' => __( 'Delivery date as Y-m-d, or null to clear the selection.', 'flexa-delivery' ),
 						],
 						'slot_id' => [
 							'type'              => 'string',
@@ -88,6 +89,12 @@ final class StorefrontController extends BaseController {
 	public function get_availability( WP_REST_Request $request ): WP_REST_Response {
 		$fulfillment = sanitize_key( (string) $request->get_param( 'fulfillment' ) );
 		$location_id = sanitize_key( (string) $request->get_param( 'location_id' ) );
+
+		// Cart rules narrow the slots by what is in the cart, and a custom REST
+		// route boots without one: without this the calendar offered slots the
+		// checkout then refused (an evening run for a cake, say).
+		$this->ensure_session();
+
 		return rest_ensure_response( ( new Availability( null, $fulfillment, $location_id ) )->calendar() );
 	}
 
@@ -98,7 +105,9 @@ final class StorefrontController extends BaseController {
 
 		return rest_ensure_response(
 			[
-				'selection' => $selection?->to_array(),
+				'selection'   => $selection?->to_array(),
+				// What the chooser shows before a date is picked: [fulfillment, location id].
+				'fulfillment' => Fulfillment::current(),
 			]
 		);
 	}
@@ -115,10 +124,10 @@ final class StorefrontController extends BaseController {
 	public function set_selection( WP_REST_Request $request ): WP_REST_Response|\WP_Error {
 		$this->ensure_session();
 
-		if ( ! Booking::valid_csrf_token( (string) $request->get_header( 'X-DDTS-CSRF' ) ) ) {
+		if ( ! Booking::valid_csrf_token( (string) $request->get_header( 'X-Flexa-Delivery-CSRF' ) ) ) {
 			return new \WP_Error(
-				'ddts_invalid_csrf',
-				__( 'Your delivery session has expired. Please reload the page and try again.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_invalid_csrf',
+				__( 'Your delivery session has expired. Please reload the page and try again.', 'flexa-delivery' ),
 				[ 'status' => 403 ]
 			);
 		}
@@ -129,14 +138,28 @@ final class StorefrontController extends BaseController {
 
 		if ( null !== $date && '' !== $date && ! PickerRenderer::should_render( 'checkout' ) ) {
 			return new \WP_Error(
-				'ddts_disabled',
-				__( 'Delivery scheduling is not available.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_disabled',
+				__( 'Delivery scheduling is not available.', 'flexa-delivery' ),
 				[ 'status' => 400 ]
 			);
 		}
 
 		// An explicit empty/null date is how a front end clears the choice; it is
 		// not a validation failure, so it short-circuits before validate().
+		$fulfillment = (string) $request->get_param( 'fulfillment' );
+		$location_id = (string) $request->get_param( 'location_id' );
+
+		// In WooCommerce mode the shipping method in the cart decides; whatever
+		// the browser claims is overruled so the two cannot disagree.
+		if ( 'woocommerce' === Fulfillment::mode() ) {
+			$fulfillment = Fulfillment::chosen_method_is_pickup() ? 'pickup' : 'delivery';
+			$location_id = 'pickup' === $fulfillment ? $location_id : '';
+		}
+
+		if ( '' !== $fulfillment ) {
+			Fulfillment::remember( $fulfillment, $location_id );
+		}
+
 		if ( null === $date || '' === $date ) {
 			Booking::session_clear();
 
@@ -152,20 +175,20 @@ final class StorefrontController extends BaseController {
 			[
 				'date'    => (string) $date,
 				'slot_id' => (string) $request->get_param( 'slot_id' ),
-				'fulfillment' => (string) $request->get_param( 'fulfillment' ),
-				'location_id' => (string) $request->get_param( 'location_id' ),
+				'fulfillment' => $fulfillment,
+				'location_id' => $location_id,
 			]
 		);
 
 		if ( ! $selection instanceof Selection ) {
 			return new \WP_Error(
-				'ddts_invalid_date',
-				__( 'That delivery date could not be understood.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_invalid_date',
+				__( 'That delivery date could not be understood.', 'flexa-delivery' ),
 				[ 'status' => 400 ]
 			);
 		}
 
-		$valid = ( new Availability( null, $selection->fulfillment, $selection->location_id ) )->validate( $selection );
+		$valid = ( new Availability( null, $selection->fulfillment, $selection->location_id ) )->validate( $selection, true );
 
 		if ( is_wp_error( $valid ) ) {
 			$valid->add_data( [ 'status' => 400 ] );
@@ -176,8 +199,8 @@ final class StorefrontController extends BaseController {
 		$availability = new Availability( null, $selection->fulfillment, $selection->location_id );
 		if ( ! Booking::reserve_session( $selection, $availability ) ) {
 			return new \WP_Error(
-				'ddts_slot_reserved',
-				__( 'That delivery slot was just reserved by another customer. Please choose another slot.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_slot_reserved',
+				__( 'That delivery slot was just reserved by another customer. Please choose another slot.', 'flexa-delivery' ),
 				[ 'status' => 409 ]
 			);
 		}

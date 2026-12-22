@@ -63,18 +63,18 @@ function readable( key: string, recurring: boolean ): string {
  */
 export function BlockedDatesTable( { rows, onRename, onRemove }: Props ) {
 	return (
-		<div className="ddts:mt-4 ddts:overflow-x-auto">
-			<table className="ddts:w-full ddts:border-collapse ddts:text-[0.8125rem]">
+		<div className="fd:mt-4 fd:overflow-x-auto">
+			<table className="fd:w-full fd:border-collapse fd:text-[0.8125rem]">
 				<thead>
-					<tr className="ddts:border-b ddts:border-stone-200 ddts:text-left ddts:dark:border-stone-800">
-						<th className="ddts:w-48 ddts:pb-2 ddts:pr-3 ddts:font-medium ddts:text-stone-500 ddts:dark:text-stone-400">
+					<tr className="fd:border-b fd:border-slate-200 fd:text-left fd:dark:border-slate-800">
+						<th className="fd:w-48 fd:pb-2 fd:pr-3 fd:font-medium fd:text-slate-500 fd:dark:text-slate-400">
 							{ __( 'Date' ) }
 						</th>
-						<th className="ddts:pb-2 ddts:pr-3 ddts:font-medium ddts:text-stone-500 ddts:dark:text-stone-400">
+						<th className="fd:pb-2 fd:pr-3 fd:font-medium fd:text-slate-500 fd:dark:text-slate-400">
 							{ __( 'Name' ) }
 						</th>
-						<th className="ddts:w-10 ddts:pb-2">
-							<span className="ddts:sr-only">{ __( 'Remove' ) }</span>
+						<th className="fd:w-10 fd:pb-2">
+							<span className="fd:sr-only">{ __( 'Remove' ) }</span>
 						</th>
 					</tr>
 				</thead>
@@ -82,29 +82,29 @@ export function BlockedDatesTable( { rows, onRename, onRemove }: Props ) {
 					{ rows.map( ( row ) => (
 						<tr
 							key={ `${ row.recurring ? 'r' : 'd' }-${ row.key }` }
-							className="ddts:border-b ddts:border-stone-150 ddts:last:border-b-0 ddts:dark:border-stone-800/70"
+							className="fd:border-b fd:border-slate-150 fd:last:border-b-0 fd:dark:border-slate-800/70"
 						>
-							<td className="ddts:py-2 ddts:pr-3 ddts:align-middle">
+							<td className="fd:py-2 fd:pr-3 fd:align-middle">
 								<span
 									className={ cn(
-										'ddts:inline-flex ddts:items-center ddts:gap-1.5',
-										'ddts:text-stone-800 ddts:dark:text-stone-100'
+										'fd:inline-flex fd:items-center fd:gap-1.5',
+										'fd:text-slate-800 fd:dark:text-slate-100'
 									) }
 								>
 									{ readable( row.key, row.recurring ) }
 									{ row.recurring ? (
 										<span
 											title={ __( 'Repeats every year' ) }
-											className="ddts:inline-flex ddts:items-center ddts:gap-1 ddts:rounded ddts:bg-brand-50 ddts:px-1.5 ddts:py-0.5 ddts:text-[0.6875rem] ddts:font-medium ddts:text-brand-700 ddts:dark:bg-brand-900/40 ddts:dark:text-brand-300"
+											className="fd:inline-flex fd:items-center fd:gap-1 fd:rounded fd:bg-brand-50 fd:px-1.5 fd:py-0.5 fd:text-[0.6875rem] fd:font-medium fd:text-brand-700 fd:dark:bg-brand-900/40 fd:dark:text-brand-300"
 										>
-											<Repeat aria-hidden="true" className="ddts:size-3" />
+											<Repeat aria-hidden="true" className="fd:size-3" />
 											{ __( 'every year' ) }
 										</span>
 									) : null }
 								</span>
 							</td>
 
-							<td className="ddts:py-1.5 ddts:pr-3 ddts:align-middle">
+							<td className="fd:py-1.5 fd:pr-3 fd:align-middle">
 								{ /* Editable: an imported name is a starting point, and a
 								     hand-added closure has none until it is typed. */ }
 								<Input
@@ -115,13 +115,13 @@ export function BlockedDatesTable( { rows, onRename, onRemove }: Props ) {
 										readable( row.key, row.recurring )
 									) }
 									placeholder={ __( 'Optional name' ) }
-									className="ddts:h-8"
+									className="fd:h-8"
 									value={ row.label }
 									onChange={ ( event ) => onRename( row.key, event.target.value ) }
 								/>
 							</td>
 
-							<td className="ddts:py-2 ddts:align-middle">
+							<td className="fd:py-2 fd:align-middle">
 								<button
 									type="button"
 									aria-label={ sprintf(
@@ -130,9 +130,9 @@ export function BlockedDatesTable( { rows, onRename, onRemove }: Props ) {
 										readable( row.key, row.recurring )
 									) }
 									onClick={ () => onRemove( row.key, row.recurring ) }
-									className="ddts:flex ddts:size-6 ddts:cursor-pointer ddts:items-center ddts:justify-center ddts:rounded ddts:text-stone-400 ddts:transition-colors ddts:hover:bg-red-50 ddts:hover:text-red-700 ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-300 ddts:dark:hover:bg-red-500/15 ddts:dark:hover:text-red-300"
+									className="fd:flex fd:size-6 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded fd:text-slate-400 fd:transition-colors fd:hover:bg-red-50 fd:hover:text-red-700 fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-300 fd:dark:hover:bg-red-500/15 fd:dark:hover:text-red-300"
 								>
-									<X aria-hidden="true" className="ddts:size-3.5" />
+									<X aria-hidden="true" className="fd:size-3.5" />
 								</button>
 							</td>
 						</tr>

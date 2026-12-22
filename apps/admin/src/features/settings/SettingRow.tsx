@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { Label } from '@/components/ui/label';
 
@@ -6,6 +7,8 @@ interface SettingRowProps {
 	label: string;
 	description?: string;
 	htmlFor?: string;
+	/** Icon chip on the left, the same row shape as the other Flexa screens. */
+	icon?: LucideIcon;
 	/** Right-aligned control. */
 	children: ReactNode;
 	/** Widen the control column for inputs that need room. */
@@ -13,18 +16,12 @@ interface SettingRowProps {
 	className?: string;
 }
 
-/**
- * One "Label : [control] description" line.
- *
- * There is deliberately no icon chip. A grey rounded square holding a Lucide
- * glyph on every single row is the most recognisable generated-settings-page
- * pattern there is; it adds no information here because the label already says
- * what the row does. Icons stay in the section nav, where they aid scanning.
- */
+/** Icon chip · label + description · right-aligned control. */
 export function SettingRow( {
 	label,
 	description,
 	htmlFor,
+	icon: Icon,
 	children,
 	wide = false,
 	className,
@@ -32,18 +29,29 @@ export function SettingRow( {
 	return (
 		<div
 			className={ cn(
-				'ddts:group ddts:flex ddts:items-start ddts:gap-6 ddts:px-6 ddts:py-4 ddts:transition-colors',
-				'ddts:border-b ddts:border-stone-150 ddts:last:border-b-0',
-				'ddts:hover:bg-stone-50/70 ddts:dark:border-stone-800/70 ddts:dark:hover:bg-stone-800/30',
+				'fd:flex fd:items-center fd:gap-3 fd:px-5 fd:py-4',
+				'fd:border-b fd:border-slate-100 fd:last:border-b-0 fd:dark:border-slate-700/60',
 				className
 			) }
 		>
-			<div className="ddts:min-w-0 ddts:flex-1 ddts:pt-0.5">
-				<Label htmlFor={ htmlFor } className="ddts:text-[0.875rem]">
+			{ Icon ? (
+				<span
+					aria-hidden="true"
+					className="fd:flex fd:size-10 fd:shrink-0 fd:items-center fd:justify-center fd:rounded-lg fd:bg-slate-100 fd:text-slate-600 fd:dark:bg-white/10 fd:dark:text-slate-300"
+				>
+					<Icon className="fd:size-4" />
+				</span>
+			) : null }
+
+			<div className="fd:min-w-0 fd:flex-1">
+				<Label
+					htmlFor={ htmlFor }
+					className="fd:block fd:text-sm fd:font-semibold fd:text-slate-900 fd:dark:text-slate-50"
+				>
 					{ label }
 				</Label>
 				{ description ? (
-					<p className="ddts:mt-1 ddts:max-w-[52ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+					<p className="fd:mt-0.5 fd:max-w-[60ch] fd:text-xs fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 						{ description }
 					</p>
 				) : null }
@@ -51,8 +59,8 @@ export function SettingRow( {
 
 			<div
 				className={ cn(
-					'ddts:flex ddts:shrink-0 ddts:items-center ddts:justify-end',
-					wide ? 'ddts:w-56' : 'ddts:w-auto'
+					'fd:flex fd:shrink-0 fd:items-center fd:justify-end',
+					wide ? 'fd:w-56' : 'fd:w-auto'
 				) }
 			>
 				{ children }

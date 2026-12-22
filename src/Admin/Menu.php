@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Admin;
+namespace Flexa\Delivery\Admin;
 
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Support\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,19 +14,19 @@ final class Menu {
 
 	use SingletonTrait;
 
-	public const PAGE_SLUG = 'ddts-settings';
-	public const MOUNT_ID  = 'ddts-admin-root';
+	public const PAGE_SLUG = 'flexa-delivery';
+	public const MOUNT_ID  = 'fd-admin-root';
 
 	public function hooks(): void {
 		add_action( 'admin_menu', [ $this, 'register' ], 60 );
-		add_filter( 'plugin_action_links_' . DDTS_BASENAME, [ $this, 'action_links' ] );
+		add_filter( 'plugin_action_links_' . FLEXA_DELIVERY_BASENAME, [ $this, 'action_links' ] );
 	}
 
 	public function register(): void {
 		add_submenu_page(
 			'woocommerce',
-			__( 'Delivery Date & Time Slots', 'delivery-date-time-slots-for-woocommerce' ),
-			__( 'Delivery Date', 'delivery-date-time-slots-for-woocommerce' ),
+			__( 'Flexa Delivery', 'flexa-delivery' ),
+			__( 'Flexa Delivery', 'flexa-delivery' ),
 			$this->capability(),
 			self::PAGE_SLUG,
 			[ $this, 'render' ]
@@ -34,7 +34,7 @@ final class Menu {
 	}
 
 	public function capability(): string {
-		return (string) apply_filters( 'ddts/admin/capability', 'manage_woocommerce' );
+		return (string) apply_filters( 'flexa_delivery/admin/capability', 'manage_woocommerce' );
 	}
 
 	public static function url(): string {
@@ -51,7 +51,7 @@ final class Menu {
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( self::url() ),
-				esc_html__( 'Settings', 'delivery-date-time-slots-for-woocommerce' )
+				esc_html__( 'Settings', 'flexa-delivery' )
 			)
 		);
 
@@ -66,9 +66,9 @@ final class Menu {
 	 */
 	public function render(): void {
 		printf(
-			'<div class="wrap ddts-wrap"><div id="%s"></div><noscript><p>%s</p></noscript></div>',
+			'<div class="wrap fd-wrap"><div id="%s"></div><noscript><p>%s</p></noscript></div>',
 			esc_attr( self::MOUNT_ID ),
-			esc_html__( 'JavaScript is required to configure delivery dates.', 'delivery-date-time-slots-for-woocommerce' )
+			esc_html__( 'JavaScript is required to use Flexa Delivery.', 'flexa-delivery' )
 		);
 	}
 }

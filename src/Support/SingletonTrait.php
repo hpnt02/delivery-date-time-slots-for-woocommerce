@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Support;
+namespace Flexa\Delivery\Support;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Domain;
+namespace Flexa\Delivery\Domain;
 
-use DDTS\Support\Installer;
+use Flexa\Delivery\Support\Installer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -251,7 +251,7 @@ final class BookingRepository {
 		// MySQL named locks are limited to 64 characters. Keep a short prefix
 		// plus a collision-resistant hash fragment; the former 69-char value was
 		// rejected as NULL on MySQL and made every reservation fail closed.
-		$lock = static fn( string $value ): string => 'ddts:' . substr( hash( 'sha256', $value ), 0, 59 );
+		$lock = static fn( string $value ): string => 'fd:' . substr( hash( 'sha256', $value ), 0, 59 );
 		$names = [ $lock( 'day:' . $selection->date ) ];
 		if ( $selection->has_slot() ) {
 			$names[] = $lock( 'slot:' . $selection->date . ':' . $selection->slot_id );

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { TimePicker } from '@/components/ui/time-picker';
 import { Label } from '@/components/ui/label';
 import {
 	Dialog,
@@ -16,7 +17,7 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/cn';
 import { __, _n, sprintf } from '@/lib/i18n';
-import { generateSlots, slotId, type GenerateError } from '@/lib/slots';
+import { generateSlots, slotId, type GenerateError, uniqueSlotId } from '@/lib/slots';
 import type { TimeSlot } from '@/types';
 
 function message( error: GenerateError ): string {
@@ -61,17 +62,23 @@ export function GenerateSlotsDialog( { existing, onGenerate }: Props ) {
 		[ from, to, duration, gap ]
 	);
 
-	const existingIds = useMemo( () => new Set( existing.map( ( s ) => s.id ) ), [ existing ] );
+	// A slot keeps its id after its hours are edited, so "already exists" is
+	// judged by the times themselves, and new ids are only ever ones not taken.
+	const rows = useMemo( () => {
+		const taken: { id: string }[] = [ ...existing ];
+		const times = new Set( existing.map( ( s ) => `${ s.start }-${ s.end }` ) );
 
-	const rows = useMemo(
-		() =>
-			result.slots.map( ( slot ) => ( {
-				...slot,
-				id: slotId( slot.start, slot.end ),
-				duplicate: existingIds.has( slotId( slot.start, slot.end ) ),
-			} ) ),
-		[ result.slots, existingIds ]
-	);
+		return result.slots.map( ( slot ) => {
+			const duplicate = times.has( `${ slot.start }-${ slot.end }` );
+			const id = duplicate ? slotId( slot.start, slot.end ) : uniqueSlotId( taken, slot.start, slot.end );
+
+			if ( ! duplicate ) {
+				taken.push( { id } );
+			}
+
+			return { ...slot, id, duplicate };
+		} );
+	}, [ result.slots, existing ] );
 
 	const fresh = rows.filter( ( r ) => ! r.duplicate );
 
@@ -100,7 +107,7 @@ export function GenerateSlotsDialog( { existing, onGenerate }: Props ) {
 				</Button>
 			</DialogTrigger>
 
-			<DialogContent className="ddts:max-w-lg">
+			<DialogContent className="fd:max-w-lg">
 				<DialogHeader>
 					<DialogTitle>{ __( 'Generate time slots' ) }</DialogTitle>
 					<DialogDescription>
@@ -111,88 +118,84 @@ export function GenerateSlotsDialog( { existing, onGenerate }: Props ) {
 				</DialogHeader>
 
 				<DialogBody>
-					<div className="ddts:grid ddts:grid-cols-2 ddts:gap-4 ddts:sm:grid-cols-4">
+					<div className="fd:grid fd:grid-cols-2 fd:gap-4 fd:sm:grid-cols-4">
 						<div>
-							<Label htmlFor="ddts-gen-from" className="ddts:mb-1.5">
+							<Label htmlFor="fd-gen-from" className="fd:mb-1.5">
 								{ __( 'From' ) }
 							</Label>
-							<Input
-								id="ddts-gen-from"
-								type="time"
-								step={ 60 }
+							<TimePicker
+								id="fd-gen-from"
 								value={ from }
-								onChange={ ( e ) => setFrom( e.target.value ) }
+								onChange={ ( value ) => setFrom( value ) }
 							/>
 						</div>
 
 						<div>
-							<Label htmlFor="ddts-gen-to" className="ddts:mb-1.5">
+							<Label htmlFor="fd-gen-to" className="fd:mb-1.5">
 								{ __( 'To' ) }
 							</Label>
-							<Input
-								id="ddts-gen-to"
-								type="time"
-								step={ 60 }
+							<TimePicker
+								id="fd-gen-to"
 								value={ to }
-								onChange={ ( e ) => setTo( e.target.value ) }
+								onChange={ ( value ) => setTo( value ) }
 							/>
 						</div>
 
 						<div>
-							<Label htmlFor="ddts-gen-duration" className="ddts:mb-1.5">
+							<Label htmlFor="fd-gen-duration" className="fd:mb-1.5">
 								{ __( 'Each slot' ) }
 							</Label>
 							<Input
-								id="ddts-gen-duration"
+								id="fd-gen-duration"
 								type="number"
 								min={ 1 }
 								max={ 1440 }
-								className="ddts:text-right"
+								className="fd:text-right"
 								value={ String( duration ) }
 								onChange={ ( e ) => setDuration( Number( e.target.value ) || 0 ) }
 							/>
 						</div>
 
 						<div>
-							<Label htmlFor="ddts-gen-gap" className="ddts:mb-1.5">
+							<Label htmlFor="fd-gen-gap" className="fd:mb-1.5">
 								{ __( 'Gap' ) }
 							</Label>
 							<Input
-								id="ddts-gen-gap"
+								id="fd-gen-gap"
 								type="number"
 								min={ 0 }
 								max={ 720 }
-								className="ddts:text-right"
+								className="fd:text-right"
 								value={ String( gap ) }
 								onChange={ ( e ) => setGap( Number( e.target.value ) || 0 ) }
 							/>
 						</div>
 					</div>
 
-					<p className="ddts:mt-1.5 ddts:text-[0.75rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+					<p className="fd:mt-1.5 fd:text-[0.75rem] fd:text-slate-400 fd:dark:text-slate-500">
 						{ __( 'Slot length and gap are in minutes.' ) }
 					</p>
 
-					<div className="ddts:mt-4 ddts:rounded-lg ddts:border ddts:border-stone-200 ddts:bg-stone-50/60 ddts:p-3 ddts:dark:border-stone-800 ddts:dark:bg-stone-800/30">
+					<div className="fd:mt-4 fd:rounded-lg fd:border fd:border-slate-200 fd:bg-slate-50/60 fd:p-3 fd:dark:border-slate-800 fd:dark:bg-slate-800/30">
 						{ result.error ? (
-							<p className="ddts:text-[0.8125rem] ddts:text-red-700 ddts:dark:text-red-400">
+							<p className="fd:text-[0.8125rem] fd:text-red-700 fd:dark:text-red-400">
 								{ message( result.error ) }
 							</p>
 						) : (
 							<>
-								<p className="ddts-eyebrow ddts:text-[0.625rem] ddts:font-semibold ddts:text-stone-400 ddts:dark:text-stone-500">
+								<p className="fd-eyebrow fd:text-[0.625rem] fd:font-semibold fd:text-slate-400 fd:dark:text-slate-500">
 									{ __( 'Preview' ) }
 								</p>
-								<ul className="ddts:mt-2 ddts:flex ddts:flex-wrap ddts:gap-1">
+								<ul className="fd:mt-2 fd:flex fd:flex-wrap fd:gap-1">
 									{ rows.map( ( row ) => (
 										<li
 											key={ row.id }
 											title={ row.duplicate ? __( 'Already exists — will be skipped' ) : undefined }
 											className={ cn(
-												'ddts:rounded ddts:px-1.5 ddts:py-0.5 ddts:text-[0.6875rem] ddts:tabular-nums',
+												'fd:rounded fd:px-1.5 fd:py-0.5 fd:text-[0.6875rem] fd:tabular-nums',
 												row.duplicate
-													? 'ddts:bg-stone-200 ddts:text-stone-400 ddts:line-through ddts:dark:bg-stone-700 ddts:dark:text-stone-500'
-													: 'ddts:bg-brand-50 ddts:text-brand-800 ddts:dark:bg-brand-700/20 ddts:dark:text-brand-200'
+													? 'fd:bg-slate-200 fd:text-slate-400 fd:line-through fd:dark:bg-slate-700 fd:dark:text-slate-500'
+													: 'fd:bg-brand-50 fd:text-brand-800 fd:dark:bg-brand-700/20 fd:dark:text-brand-200'
 											) }
 										>
 											{ row.start }&ndash;{ row.end }
@@ -201,7 +204,7 @@ export function GenerateSlotsDialog( { existing, onGenerate }: Props ) {
 								</ul>
 
 								{ rows.length !== fresh.length ? (
-									<p className="ddts:mt-2 ddts:text-[0.75rem] ddts:text-stone-500 ddts:dark:text-stone-400">
+									<p className="fd:mt-2 fd:text-[0.75rem] fd:text-slate-500 fd:dark:text-slate-400">
 										{ sprintf(
 											/* translators: %d: number of slots that already exist. */
 											_n(

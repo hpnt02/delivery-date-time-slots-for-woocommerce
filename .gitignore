@@ -1,0 +1,23 @@
+# Dependencies (run `pnpm install` in apps/admin to rebuild)
+node_modules/
+/vendor/
+
+# Build leftovers. assets/dist stays tracked: the built admin bundle ships
+# with the plugin and its source is in apps/admin.
+/apps/admin/i18n-src/
+*.map
+
+# Release zips
+/build/
+/*.zip
+
+# Logs and tool caches
+*.log
+/.phpunit.cache/
+.eslintcache
+
+# Editors / OS
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

@@ -1,9 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Frontend;
+namespace Flexa\Delivery\Frontend;
 
-use DDTS\Support\Settings;
+use Flexa\Delivery\Support\Settings;
+use WC_Cart;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -43,7 +44,7 @@ final class PickerRenderer {
 		$required = $settings->bool( 'date_required' );
 		$label    = '' !== (string) $args['title'] ? (string) $args['title'] : $assets->date_label();
 
-		$classes = [ 'ddts-field', 'ddts-field--' . sanitize_html_class( (string) $args['context'] ) ];
+		$classes = [ 'fd-field', 'fd-field--' . sanitize_html_class( (string) $args['context'] ) ];
 
 		if ( '' !== (string) $args['class'] ) {
 			$classes[] = sanitize_html_class( (string) $args['class'] );
@@ -52,33 +53,33 @@ final class PickerRenderer {
 		ob_start();
 
 		/** Fires before the picker markup is emitted. */
-		do_action( 'ddts/render/before', $args );
+		do_action( 'flexa_delivery/render/before', $args );
 		?>
 		<div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
 			<?php if ( $args['show_label'] ) : ?>
-				<p class="ddts-field__label">
+				<p class="fd-field__label">
 					<?php echo esc_html( $label ); ?>
 					<?php if ( $required ) : ?>
-						<abbr class="required" title="<?php esc_attr_e( 'required', 'delivery-date-time-slots-for-woocommerce' ); ?>">*</abbr>
+						<abbr class="required" title="<?php esc_attr_e( 'required', 'flexa-delivery' ); ?>">*</abbr>
 					<?php endif; ?>
 				</p>
 			<?php endif; ?>
 			<?php if ( $settings->bool( 'estimate_enabled' ) ) : ?>
-				<p class="ddts-field__description"><?php echo esc_html( self::estimate_text( $settings ) ); ?></p>
+				<p class="fd-field__description"><?php echo esc_html( self::estimate_text( $settings ) ); ?></p>
 			<?php endif; ?>
 
 			<?php if ( '' !== (string) $args['description'] ) : ?>
-				<p class="ddts-field__description"><?php echo esc_html( (string) $args['description'] ); ?></p>
+				<p class="fd-field__description"><?php echo esc_html( (string) $args['description'] ); ?></p>
 			<?php endif; ?>
 
 			<div
-				data-ddts-picker="1"
-				data-ddts-context="<?php echo esc_attr( (string) $args['context'] ); ?>"
+				data-fd-picker="1"
+				data-fd-context="<?php echo esc_attr( (string) $args['context'] ); ?>"
 			></div>
 		</div>
 		<?php
 		/** Fires after the picker markup is emitted. */
-		do_action( 'ddts/render/after', $args );
+		do_action( 'flexa_delivery/render/after', $args );
 
 		return (string) ob_get_clean();
 	}
@@ -86,20 +87,20 @@ final class PickerRenderer {
 	private static function estimate_text( Settings $settings ): string {
 		$min = $settings->int( 'estimate_min_days' );
 		$max = max( $min, $settings->int( 'estimate_max_days' ) );
-		$today = \DDTS\Support\Dates::now();
+		$today = \Flexa\Delivery\Support\Dates::now();
 		$from = $today->modify( "+{$min} days" )->format( get_option( 'date_format', 'F j, Y' ) );
 		$to = $today->modify( "+{$max} days" )->format( get_option( 'date_format', 'F j, Y' ) );
 		if ( $min === $max ) {
 			return sprintf(
 				/* translators: %s: a formatted date, e.g. "12 September 2026". */
-				__( 'Estimated delivery: %s', 'delivery-date-time-slots-for-woocommerce' ),
+				__( 'Estimated delivery: %s', 'flexa-delivery' ),
 				$from
 			);
 		}
 
 		return sprintf(
 			/* translators: 1: the earliest formatted date. 2: the latest formatted date. */
-			__( 'Estimated delivery: %1$s–%2$s', 'delivery-date-time-slots-for-woocommerce' ),
+			__( 'Estimated delivery: %1$s–%2$s', 'flexa-delivery' ),
 			$from,
 			$to
 		);
@@ -121,7 +122,7 @@ final class PickerRenderer {
 		}
 
 		/** Filter whether the delivery picker renders at all in this context. */
-		return (bool) apply_filters( 'ddts/render/should_render', $should, $context );
+		return (bool) apply_filters( 'flexa_delivery/render/should_render', $should, $context );
 	}
 
 	/**

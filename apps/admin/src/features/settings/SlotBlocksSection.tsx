@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import type { PanelProps } from './panel';
-import { Input } from '@/components/ui/input';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
 import { __, sprintf } from '@/lib/i18n';
@@ -35,7 +35,7 @@ export function SlotBlocksSection( { draft, update }: PanelProps ) {
 	const [ error, setError ] = useState< string | null >( null );
 
 	// A third party can rewrite the whole settings array through the
-	// `ddts/settings` filter, so a missing key is reachable in production and
+	// `flexa_delivery/settings` filter, so a missing key is reachable in production and
 	// must not take the panel down with it.
 	const blocks = draft.slot_date_blocks ?? {};
 	const dates = Object.keys( blocks ).sort();
@@ -86,30 +86,29 @@ export function SlotBlocksSection( { draft, update }: PanelProps ) {
 	};
 
 	return (
-		<div className="ddts:border-t ddts:border-stone-150 ddts:px-6 ddts:py-5 ddts:dark:border-stone-800">
-			<h3 className="ddts:text-[0.875rem] ddts:font-medium ddts:text-stone-800 ddts:dark:text-stone-100">
+		<div className="fd:border-t fd:border-slate-150 fd:px-6 fd:py-5 fd:dark:border-slate-800">
+			<h3 className="fd:text-[0.875rem] fd:font-medium fd:text-slate-800 fd:dark:text-slate-100">
 				{ __( 'Close single slots on one date' ) }
 			</h3>
-			<p className="ddts:mt-1 ddts:max-w-[54ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+			<p className="fd:mt-1 fd:max-w-[54ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 				{ __(
 					'For a day that still runs, but not every window — no evening delivery on Christmas Eve, say. To close a day outright, block it above.'
 				) }
 			</p>
 
 			{ slots.length === 0 ? (
-				<p className="ddts:mt-4 ddts:rounded-lg ddts:border ddts:border-stone-200 ddts:bg-stone-50/60 ddts:px-4 ddts:py-3 ddts:text-[0.8125rem] ddts:text-stone-500 ddts:dark:border-stone-800 ddts:dark:bg-stone-800/30 ddts:dark:text-stone-400">
+				<p className="fd:mt-4 fd:rounded-lg fd:border fd:border-slate-200 fd:bg-slate-50/60 fd:px-4 fd:py-3 fd:text-[0.8125rem] fd:text-slate-500 fd:dark:border-slate-800 fd:dark:bg-slate-800/30 fd:dark:text-slate-400">
 					{ __( 'Add a time slot first — there is nothing to close yet.' ) }
 				</p>
 			) : (
 				<>
-					<div className="ddts:mt-4 ddts:flex ddts:flex-wrap ddts:items-center ddts:gap-2">
-						<Input
-							type="date"
+					<div className="fd:mt-4 fd:flex fd:flex-wrap fd:items-center fd:gap-2">
+						<DatePicker
 							aria-label={ __( 'Date to close slots on' ) }
-							className="ddts:w-44"
+							className="fd:w-48"
 							value={ date }
-							onChange={ ( event ) => {
-								setDate( event.target.value );
+							onChange={ ( next ) => {
+								setDate( next );
 								setError( null );
 							} }
 						/>
@@ -120,31 +119,31 @@ export function SlotBlocksSection( { draft, update }: PanelProps ) {
 					</div>
 
 					{ error ? (
-						<p className="ddts:mt-2 ddts:text-[0.8125rem] ddts:text-red-700 ddts:dark:text-red-400">
+						<p className="fd:mt-2 fd:text-[0.8125rem] fd:text-red-700 fd:dark:text-red-400">
 							{ error }
 						</p>
 					) : null }
 
 					{ dates.length > 0 ? (
-						<ul className="ddts:mt-4 ddts:flex ddts:flex-col ddts:gap-2">
+						<ul className="fd:mt-4 fd:flex fd:flex-col fd:gap-2">
 							{ dates.map( ( iso ) => {
 								const closed = blocks[ iso ] ?? [];
 
 								return (
 									<li
 										key={ iso }
-										className="ddts:rounded-lg ddts:border ddts:border-stone-200 ddts:bg-white ddts:px-3 ddts:py-2.5 ddts:dark:border-stone-800 ddts:dark:bg-stone-900/40"
+										className="fd:rounded-lg fd:border fd:border-slate-200 fd:bg-white fd:px-3 fd:py-2.5 fd:dark:border-slate-800 fd:dark:bg-slate-900/40"
 									>
-										<div className="ddts:flex ddts:flex-wrap ddts:items-center ddts:gap-x-3 ddts:gap-y-2">
-											<span className="ddts:text-[0.8125rem] ddts:font-medium ddts:text-stone-800 ddts:dark:text-stone-100">
+										<div className="fd:flex fd:flex-wrap fd:items-center fd:gap-x-3 fd:gap-y-2">
+											<span className="fd:text-[0.8125rem] fd:font-medium fd:text-slate-800 fd:dark:text-slate-100">
 												{ readable( iso ) }
 											</span>
 
-											<span className="ddts:text-[0.75rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+											<span className="fd:text-[0.75rem] fd:text-slate-400 fd:dark:text-slate-500">
 												{ __( 'closed:' ) }
 											</span>
 
-											<div className="ddts:flex ddts:flex-wrap ddts:gap-1">
+											<div className="fd:flex fd:flex-wrap fd:gap-1">
 												{ slots.map( ( slot ) => {
 													const off = closed.includes( slot.id );
 													const name =
@@ -157,12 +156,12 @@ export function SlotBlocksSection( { draft, update }: PanelProps ) {
 															aria-pressed={ off }
 															onClick={ () => toggleSlot( iso, slot.id ) }
 															className={ cn(
-																'ddts-press ddts:cursor-pointer ddts:rounded-md ddts:px-2 ddts:py-1',
-																'ddts:text-[0.75rem] ddts:font-medium',
-																'ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-300',
+																'fd-press fd:cursor-pointer fd:rounded-md fd:px-2 fd:py-1',
+																'fd:text-[0.75rem] fd:font-medium',
+																'fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-300',
 																off
-																	? 'ddts:bg-red-50 ddts:text-red-700 ddts:line-through ddts:dark:bg-red-500/15 ddts:dark:text-red-300'
-																	: 'ddts:bg-stone-100 ddts:text-stone-500 ddts:hover:bg-stone-200 ddts:dark:bg-stone-800 ddts:dark:text-stone-400'
+																	? 'fd:bg-red-50 fd:text-red-700 fd:line-through fd:dark:bg-red-500/15 fd:dark:text-red-300'
+																	: 'fd:bg-slate-100 fd:text-slate-500 fd:hover:bg-slate-200 fd:dark:bg-slate-800 fd:dark:text-slate-400'
 															) }
 														>
 															{ name }
@@ -179,16 +178,16 @@ export function SlotBlocksSection( { draft, update }: PanelProps ) {
 													readable( iso )
 												) }
 												onClick={ () => removeDate( iso ) }
-												className="ddts:ml-auto ddts:flex ddts:size-6 ddts:cursor-pointer ddts:items-center ddts:justify-center ddts:rounded ddts:text-stone-400 ddts:transition-colors ddts:hover:bg-red-50 ddts:hover:text-red-700 ddts:focus-visible:outline-none ddts:focus-visible:ring-2 ddts:focus-visible:ring-brand-300 ddts:dark:hover:bg-red-500/15 ddts:dark:hover:text-red-300"
+												className="fd:ml-auto fd:flex fd:size-6 fd:cursor-pointer fd:items-center fd:justify-center fd:rounded fd:text-slate-400 fd:transition-colors fd:hover:bg-red-50 fd:hover:text-red-700 fd:focus-visible:outline-none fd:focus-visible:ring-2 fd:focus-visible:ring-brand-300 fd:dark:hover:bg-red-500/15 fd:dark:hover:text-red-300"
 											>
-												<X aria-hidden="true" className="ddts:size-3.5" />
+												<X aria-hidden="true" className="fd:size-3.5" />
 											</button>
 										</div>
 
 										{ /* Every slot struck through is a closed day written the
 										     long way; say so rather than let it look deliberate. */ }
 										{ closed.length === slots.length ? (
-											<p className="ddts:mt-2 ddts:text-[0.75rem] ddts:text-amber-700 ddts:dark:text-amber-400">
+											<p className="fd:mt-2 fd:text-[0.75rem] fd:text-amber-700 fd:dark:text-amber-400">
 												{ __(
 													'Every slot is closed, so this date offers nothing. Blocking the date above says the same thing more clearly.'
 												) }

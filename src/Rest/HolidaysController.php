@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Rest;
+namespace Flexa\Delivery\Rest;
 
-use DDTS\Support\Dates;
+use Flexa\Delivery\Support\Dates;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -32,8 +32,8 @@ final class HolidaysController extends BaseController {
 	// the cached shape changes, and a copy of it elsewhere silently goes stale —
 	// which is exactly how the cache-flush helper in tests/live-holidays.php
 	// stopped clearing anything.
-	public const CACHE_PREFIX  = 'ddts_holidays_v2_';
-	public const COUNTRIES_KEY = 'ddts_holiday_countries';
+	public const CACHE_PREFIX  = 'flexa_delivery_holidays_v2_';
+	public const COUNTRIES_KEY = 'flexa_delivery_holiday_countries';
 	private const TIMEOUT       = 10;
 
 	public function register_routes(): void {
@@ -49,7 +49,7 @@ final class HolidaysController extends BaseController {
 						'country' => [
 							'type'        => 'string',
 							'required'    => false,
-							'description' => __( 'ISO 3166-1 alpha-2 country code.', 'delivery-date-time-slots-for-woocommerce' ),
+							'description' => __( 'ISO 3166-1 alpha-2 country code.', 'flexa-delivery' ),
 						],
 						'year'    => [
 							'type'     => 'integer',
@@ -94,8 +94,8 @@ final class HolidaysController extends BaseController {
 
 		if ( 1 !== preg_match( '/^[A-Z]{2}$/', $country ) ) {
 			return new \WP_Error(
-				'ddts_bad_country',
-				__( 'That country code is not valid.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_bad_country',
+				__( 'That country code is not valid.', 'flexa-delivery' ),
 				[ 'status' => 400 ]
 			);
 		}
@@ -106,8 +106,8 @@ final class HolidaysController extends BaseController {
 		// legitimate reason to fetch a year far outside it.
 		if ( $year < $this_year - 1 || $year > $this_year + 5 ) {
 			return new \WP_Error(
-				'ddts_bad_year',
-				__( 'That year is outside the supported range.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_bad_year',
+				__( 'That year is outside the supported range.', 'flexa-delivery' ),
 				[ 'status' => 400 ]
 			);
 		}
@@ -211,7 +211,7 @@ final class HolidaysController extends BaseController {
 	 */
 	private function fetch( string $url ): array|\WP_Error {
 		/** Filter the holiday API base request arguments, or short-circuit it entirely. */
-		$pre = apply_filters( 'ddts/holidays/pre_fetch', null, $url );
+		$pre = apply_filters( 'flexa_delivery/holidays/pre_fetch', null, $url );
 
 		if ( null !== $pre ) {
 			return is_array( $pre ) ? $pre : [];
@@ -227,10 +227,10 @@ final class HolidaysController extends BaseController {
 
 		if ( is_wp_error( $response ) ) {
 			return new \WP_Error(
-				'ddts_holidays_unreachable',
+				'flexa_delivery_holidays_unreachable',
 				sprintf(
 					/* translators: %s: underlying transport error. */
-					__( 'Could not reach the holiday service: %s', 'delivery-date-time-slots-for-woocommerce' ),
+					__( 'Could not reach the holiday service: %s', 'flexa-delivery' ),
 					$response->get_error_message()
 				),
 				[ 'status' => 502 ]
@@ -241,18 +241,18 @@ final class HolidaysController extends BaseController {
 
 		if ( 404 === $code ) {
 			return new \WP_Error(
-				'ddts_holidays_not_found',
-				__( 'The holiday service has no data for that country and year.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_holidays_not_found',
+				__( 'The holiday service has no data for that country and year.', 'flexa-delivery' ),
 				[ 'status' => 404 ]
 			);
 		}
 
 		if ( 200 !== $code ) {
 			return new \WP_Error(
-				'ddts_holidays_http_error',
+				'flexa_delivery_holidays_http_error',
 				sprintf(
 					/* translators: %d: HTTP status code. */
-					__( 'The holiday service returned an unexpected response (%d).', 'delivery-date-time-slots-for-woocommerce' ),
+					__( 'The holiday service returned an unexpected response (%d).', 'flexa-delivery' ),
 					(int) $code
 				),
 				[ 'status' => 502 ]
@@ -263,8 +263,8 @@ final class HolidaysController extends BaseController {
 
 		if ( ! is_array( $decoded ) ) {
 			return new \WP_Error(
-				'ddts_holidays_bad_payload',
-				__( 'The holiday service returned something unreadable.', 'delivery-date-time-slots-for-woocommerce' ),
+				'flexa_delivery_holidays_bad_payload',
+				__( 'The holiday service returned something unreadable.', 'flexa-delivery' ),
 				[ 'status' => 502 ]
 			);
 		}

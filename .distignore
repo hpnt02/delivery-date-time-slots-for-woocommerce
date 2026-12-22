@@ -1,0 +1,37 @@
+# Files and directories left out of the plugin zip (wp dist-archive).
+# The human-readable source of the built admin script in assets/dist (apps/admin,
+# with package.json, the lockfile and the Vite config) ships on purpose:
+# WordPress.org asks for human-readable code. Only dev tooling, tests and
+# dependencies are left out.
+
+# Version control / CI
+/.git
+/.github
+/.gitignore
+/.gitattributes
+/.editorconfig
+/.distignore
+
+# Editors / OS
+/.claude
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db
+*.log
+*.map
+
+# JS dependencies and build leftovers (run `pnpm install` in apps/admin to rebuild)
+node_modules
+/apps/admin/i18n-src
+
+# Integration tests (run with `wp eval-file tests/run.php` from a checkout)
+/tests
+
+# Project docs. Only readme.txt ships: Plugin Check flags any other markdown
+# file in the plugin root (unexpected_markdown_file).
+/CHANGELOG.md
+/HOOKS.md
+
+# Release zip
+/*.zip

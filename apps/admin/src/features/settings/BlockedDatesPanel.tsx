@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import type { PanelProps } from './panel';
-import { Input } from '@/components/ui/input';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Button } from '@/components/ui/button';
 import { bootstrap } from '@/lib/api';
 import { __, _n, sprintf } from '@/lib/i18n';
@@ -99,13 +99,13 @@ export function BlockedDatesPanel( props: PanelProps ) {
 
 	return (
 		<>
-			<div className="ddts:px-6 ddts:py-5">
-				<div className="ddts:flex ddts:items-baseline ddts:justify-between ddts:gap-4">
-					<h3 className="ddts:text-[0.875rem] ddts:font-medium ddts:text-stone-800 ddts:dark:text-stone-100">
+			<div className="fd:px-6 fd:py-5">
+				<div className="fd:flex fd:items-baseline fd:justify-between fd:gap-4">
+					<h3 className="fd:text-[0.875rem] fd:font-medium fd:text-slate-800 fd:dark:text-slate-100">
 						{ __( 'Holidays and one-off closures' ) }
 					</h3>
 					{ count > 0 ? (
-						<span className="ddts:text-[0.75rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+						<span className="fd:text-[0.75rem] fd:text-slate-400 fd:dark:text-slate-500">
 							{ sprintf(
 								/* translators: %d: number of blocked dates. */
 								_n( '%d date', '%d dates', count ),
@@ -115,25 +115,18 @@ export function BlockedDatesPanel( props: PanelProps ) {
 					) : null }
 				</div>
 
-				<p className="ddts:mt-1 ddts:max-w-[58ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+				<p className="fd:mt-1 fd:max-w-[58ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 					{ __( 'These dates are never selectable, whatever the weekday rules say.' ) }
 				</p>
 
-				<div className="ddts:mt-4 ddts:flex ddts:items-center ddts:gap-2">
-					<Input
-						type="date"
+				<div className="fd:mt-4 fd:flex fd:items-center fd:gap-2">
+					<DatePicker
 						aria-label={ __( 'Date to block' ) }
-						className="ddts:w-48"
+						className="fd:w-48"
 						value={ value }
-						onChange={ ( event ) => {
-							setValue( event.target.value );
+						onChange={ ( next ) => {
+							setValue( next );
 							setError( null );
-						} }
-						onKeyDown={ ( event ) => {
-							if ( event.key === 'Enter' ) {
-								event.preventDefault();
-								add();
-							}
 						} }
 					/>
 					<Button size="sm" variant="outline" onClick={ add }>
@@ -182,10 +175,10 @@ export function BlockedDatesPanel( props: PanelProps ) {
 					/>
 				</div>
 
-				<label className="ddts:mt-2 ddts:flex ddts:w-fit ddts:cursor-pointer ddts:items-center ddts:gap-2 ddts:text-[0.8125rem] ddts:text-stone-600 ddts:dark:text-stone-300">
+				<label className="fd:mt-2 fd:flex fd:w-fit fd:cursor-pointer fd:items-center fd:gap-2 fd:text-[0.8125rem] fd:text-slate-600 fd:dark:text-slate-300">
 					<input
 						type="checkbox"
-						className="ddts-check ddts:size-4 ddts:cursor-pointer ddts:accent-brand-600"
+						className="fd-check fd:size-4 fd:cursor-pointer fd:accent-brand-600"
 						checked={ everyYear }
 						onChange={ ( event ) => setEveryYear( event.target.checked ) }
 					/>
@@ -193,7 +186,7 @@ export function BlockedDatesPanel( props: PanelProps ) {
 				</label>
 
 				{ error ? (
-					<p className="ddts:mt-2 ddts:text-[0.8125rem] ddts:text-red-700 ddts:dark:text-red-400">
+					<p className="fd:mt-2 fd:text-[0.8125rem] fd:text-red-700 fd:dark:text-red-400">
 						{ error }
 					</p>
 				) : null }
@@ -201,11 +194,11 @@ export function BlockedDatesPanel( props: PanelProps ) {
 				{ count === 0 ? (
 					/* Composed empty state rather than a bare dashed box: it says what
 					   the screen is for and what to do next. */
-					<div className="ddts:mt-5 ddts:rounded-lg ddts:border ddts:border-stone-200 ddts:bg-stone-50/60 ddts:px-5 ddts:py-6 ddts:text-center ddts:dark:border-stone-800 ddts:dark:bg-stone-800/30">
-						<p className="ddts:text-[0.875rem] ddts:font-medium ddts:text-stone-700 ddts:dark:text-stone-200">
+					<div className="fd:mt-5 fd:rounded-lg fd:border fd:border-slate-200 fd:bg-slate-50/60 fd:px-5 fd:py-6 fd:text-center fd:dark:border-slate-800 fd:dark:bg-slate-800/30">
+						<p className="fd:text-[0.875rem] fd:font-medium fd:text-slate-700 fd:dark:text-slate-200">
 							{ __( 'No closures yet' ) }
 						</p>
-						<p className="ddts:mx-auto ddts:mt-1 ddts:max-w-[42ch] ddts:text-[0.8125rem] ddts:leading-relaxed ddts:text-stone-500 ddts:dark:text-stone-400">
+						<p className="fd:mx-auto fd:mt-1 fd:max-w-[42ch] fd:text-[0.8125rem] fd:leading-relaxed fd:text-slate-500 fd:dark:text-slate-400">
 							{ __(
 								'Add public holidays or the days your drivers are off, and customers will skip straight past them.'
 							) }
@@ -217,7 +210,7 @@ export function BlockedDatesPanel( props: PanelProps ) {
 
 				{ /* Locale note only matters once dates exist. */ }
 				{ count > 0 ? (
-					<p className="ddts:mt-3 ddts:text-[0.75rem] ddts:text-stone-400 ddts:dark:text-stone-500">
+					<p className="fd:mt-3 fd:text-[0.75rem] fd:text-slate-400 fd:dark:text-slate-500">
 						{ sprintf(
 							/* translators: %s: the site's configured date format. */
 							__( 'Customers see these formatted as %s.' ),

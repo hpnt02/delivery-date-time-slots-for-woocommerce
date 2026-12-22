@@ -1,0 +1,2458 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Flexa Delivery – Delivery Date & Time Slots for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexa-delivery\n"
+"POT-Creation-Date: 2026-12-21T08:41:22+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: flexa-delivery\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: flexa-delivery.php
+msgid "Flexa Delivery – Delivery Date & Time Slots for WooCommerce"
+msgstr "Flexa Delivery – Ngày & khung giờ giao hàng cho WooCommerce"
+
+#. Description of the plugin
+#: flexa-delivery.php
+msgid ""
+"Let customers pick a delivery date and time slot at checkout. Works with "
+"Classic Checkout, Checkout Blocks, shortcode, Gutenberg and Elementor."
+msgstr ""
+"Cho khách chọn ngày và khung giờ giao hàng khi thanh toán. Hoạt động với "
+"trang thanh toán cổ điển, Checkout Block, shortcode, Gutenberg và Elementor."
+
+#. Author of the plugin
+#: flexa-delivery.php
+msgid "FlexaTech"
+msgstr "FlexaTech"
+
+#: apps/admin/i18n-src/components/AppHeader.js:24
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+#: src/Admin/Operations.php:42
+msgid "Delivery operations"
+msgstr "Điều phối giao hàng"
+
+#: apps/admin/i18n-src/components/AppHeader.js:27 src/Admin/Menu.php:28
+#: src/Admin/Menu.php:29
+msgid "Flexa Delivery"
+msgstr "Flexa Delivery"
+
+#: apps/admin/i18n-src/components/AppHeader.js:27
+msgid "for WooCommerce"
+msgstr "cho WooCommerce"
+
+#: apps/admin/i18n-src/components/AppHeader.js:27
+msgid "Flexa Delivery screens"
+msgstr "Các màn hình Flexa Delivery"
+
+#: apps/admin/i18n-src/components/ErrorBoundary.js:27
+msgid "The delivery settings screen hit an error."
+msgstr "Màn hình cài đặt giao hàng gặp lỗi."
+
+#: apps/admin/i18n-src/components/ErrorBoundary.js:27
+msgid ""
+"Your settings are unaffected. Reload the page; if it keeps happening, the "
+"details below identify the cause."
+msgstr ""
+"Cài đặt của bạn không bị ảnh hưởng. Hãy tải lại trang; nếu lỗi vẫn lặp lại, "
+"thông tin bên dưới cho biết nguyên nhân."
+
+#: apps/admin/i18n-src/components/ErrorBoundary.js:27
+msgid "Reload"
+msgstr "Tải lại"
+
+#: apps/admin/i18n-src/components/ui/date-picker.js:110
+msgid "Pick a date"
+msgstr "Chọn ngày"
+
+#: apps/admin/i18n-src/components/ui/date-picker.js:110
+msgid "Choose a date"
+msgstr "Chọn một ngày"
+
+#: apps/admin/i18n-src/components/ui/date-picker.js:110
+#: apps/admin/i18n-src/features/settings/AvailabilityCalendar.js:53
+#: src/Frontend/Assets.php:99
+msgid "Previous month"
+msgstr "Tháng trước"
+
+#: apps/admin/i18n-src/components/ui/date-picker.js:110
+#: apps/admin/i18n-src/features/settings/AvailabilityCalendar.js:53
+#: src/Frontend/Assets.php:100
+msgid "Next month"
+msgstr "Tháng sau"
+
+#: apps/admin/i18n-src/components/ui/date-picker.js:121
+msgid "Clear"
+msgstr "Xoá"
+
+#: apps/admin/i18n-src/components/ui/date-picker.js:121
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:146
+msgid "Today"
+msgstr "Hôm nay"
+
+#: apps/admin/i18n-src/components/ui/time-picker.js:73
+msgid "Choose a time"
+msgstr "Chọn giờ"
+
+#: apps/admin/i18n-src/components/ui/time-picker.js:73
+msgid "Hour"
+msgstr "Giờ"
+
+#: apps/admin/i18n-src/components/ui/time-picker.js:73
+msgid "Minute"
+msgstr "Phút"
+
+#. translators: %d: number of orders.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:56
+#, js-format
+msgid "%d awaiting payment"
+msgid_plural "%d awaiting payment"
+msgstr[0] "%d chờ thanh toán"
+
+#. translators: %d: number of orders.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:59
+#, js-format
+msgid "%d on hold"
+msgid_plural "%d on hold"
+msgstr[0] "%d tạm giữ"
+
+#. translators: %d: number of orders.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:62
+#, js-format
+msgid "%d failed"
+msgid_plural "%d failed"
+msgstr[0] "%d thất bại"
+
+#. translators: %d: number of orders.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:65
+#, js-format
+msgid "%d cancelled"
+msgid_plural "%d cancelled"
+msgstr[0] "%d đã huỷ"
+
+#. translators: %d: number of orders.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:68
+#, js-format
+msgid "%d refunded"
+msgid_plural "%d refunded"
+msgstr[0] "%d đã hoàn tiền"
+
+#. translators: 1: number of orders, 2: order status name.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:71
+#, js-format
+msgid "%1$d %2$s"
+msgstr "%1$d %2$s"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+msgid ""
+"Every order booked for one day, ready to pack, dispatch or hand to your "
+"drivers."
+msgstr ""
+"Mọi đơn đã đặt trong một ngày, sẵn sàng để đóng gói, điều phối hoặc giao cho"
+" tài xế."
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+msgid "Export CSV"
+msgstr "Xuất CSV"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+msgid "Add to calendar (.ics)"
+msgstr "Thêm vào lịch (.ics)"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+msgid "Previous day"
+msgstr "Ngày trước"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:12
+#: src/Admin/Operations.php:186 src/Admin/OrderMetaBox.php:94
+#: src/Frontend/Assets.php:143 src/Integrations/Elementor/PickerWidget.php:64
+#: assets/js/flexa-delivery-checkout-block.js:220
+#: assets/js/flexa-delivery-checkout-block.js:235
+#: assets/js/flexa-delivery-editor-block.js:81
+msgid "Delivery date"
+msgstr "Ngày giao hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:137
+msgid "Next day"
+msgstr "Ngày sau"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:147
+msgid "Orders"
+msgstr "Đơn hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:147
+msgid "Deliveries"
+msgstr "Giao hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:147
+msgid "Pickups"
+msgstr "Nhận tại cửa hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:147
+msgid "Time slots in use"
+msgstr "Khung giờ đang dùng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:147
+msgid "Orders for this day"
+msgstr "Đơn hàng trong ngày"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:147
+msgid "Sorted by time slot. Click an order number to open it."
+msgstr "Sắp xếp theo khung giờ. Bấm vào mã đơn để mở."
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:149
+msgid "Search orders"
+msgstr "Tìm đơn hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:149
+msgid "Filter by status"
+msgstr "Lọc theo trạng thái"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:149
+msgid "All"
+msgstr "Tất cả"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:154
+msgid "Orders could not be loaded."
+msgstr "Không tải được đơn hàng."
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:154
+msgid "Loading orders"
+msgstr "Đang tải đơn hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:154
+msgid ""
+"Only the first 500 orders are shown here. The CSV and calendar exports "
+"include every order."
+msgstr ""
+"Ở đây chỉ hiển thị 500 đơn đầu tiên. File CSV và lịch xuất ra có đầy đủ mọi "
+"đơn."
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:168
+msgid "Show only these orders"
+msgstr "Chỉ hiện các đơn này"
+
+#. translators: %d: number of further order statuses not listed.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:170
+#, js-format
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] "+%d mục khác"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:173
+msgid "No orders match your search."
+msgstr "Không có đơn nào khớp với tìm kiếm."
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:173
+msgid "No deliveries scheduled for this date."
+msgstr "Không có đơn nào được hẹn vào ngày này."
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:173
+msgid ""
+"Orders show up here once a customer picks this date at checkout. Use the "
+"week strip to check other days."
+msgstr ""
+"Đơn sẽ hiện ở đây khi khách chọn ngày này lúc thanh toán. Dùng dải tuần để "
+"xem các ngày khác."
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:178
+#: src/Admin/Operations.php:185
+msgid "Order"
+msgstr "Đơn hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:178
+#: src/Admin/Operations.php:189
+msgid "Customer"
+msgstr "Khách hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:178
+#: src/Admin/Operations.php:187 src/Admin/OrderMetaBox.php:106
+msgid "Time slot"
+msgstr "Khung giờ"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:178
+#: src/Admin/Operations.php:188 src/Frontend/Assets.php:106
+msgid "Delivery or pickup"
+msgstr "Giao hàng hoặc nhận tại cửa hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:178
+#: src/Admin/Operations.php:197
+msgid "Status"
+msgstr "Trạng thái"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:178
+#: src/Admin/Operations.php:195
+msgid "Total"
+msgstr "Tổng"
+
+#. translators: %d: number of items in the order.
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:182
+#, js-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d sản phẩm"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:182
+msgid "Any time"
+msgstr "Giờ bất kỳ"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:182
+#: src/Domain/Fulfillment.php:256 src/Frontend/Assets.php:113
+msgid "Pickup"
+msgstr "Nhận tại cửa hàng"
+
+#: apps/admin/i18n-src/features/operations/OperationsPage.js:182
+#: src/Admin/Operations.php:123 src/Admin/OrderColumn.php:52
+#: src/Frontend/Assets.php:112 src/Integrations/Elementor/Loader.php:50
+msgid "Delivery"
+msgstr "Giao hàng"
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:21
+msgid "Could not copy. Select the text and copy manually."
+msgstr "Không sao chép được. Hãy bôi đen và sao chép thủ công."
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:24
+msgid "Copied"
+msgstr "Đã sao chép"
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:24
+msgid "Copy to clipboard"
+msgstr "Sao chép"
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid "Place the picker yourself"
+msgstr "Tự đặt bộ chọn ngày"
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid ""
+"The picker writes to the cart session, so it feeds the order from anywhere "
+"on the site — not only from the checkout page."
+msgstr ""
+"Bộ chọn lưu vào phiên giỏ hàng, nên đặt ở bất kỳ trang nào cũng được ghi vào"
+" đơn — không chỉ ở trang thanh toán."
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid "For classic themes and any builder without a dedicated widget."
+msgstr "Dành cho theme cổ điển và các trình dựng trang không có widget riêng."
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid "Block editor"
+msgstr "Trình soạn thảo khối"
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid ""
+"Search for \"Delivery date picker\" in the inserter. Inside the Checkout "
+"block, add \"Delivery date & time\"."
+msgstr ""
+"Tìm \"Delivery date picker\" trong bảng chèn khối. Bên trong khối Checkout, "
+"thêm \"Delivery date & time\"."
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid "Elementor"
+msgstr "Elementor"
+
+#: apps/admin/i18n-src/features/settings/AdvancedPanel.js:38
+msgid ""
+"The \"Delivery Date Picker\" widget, under the Delivery category, with "
+"colour and radius controls."
+msgstr ""
+"Widget \"Delivery Date Picker\" trong nhóm Delivery, có tuỳ chỉnh màu và bo "
+"góc."
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "Minimum notice"
+msgstr "Thời gian chuẩn bị tối thiểu"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid ""
+"Hours of lead time before the earliest delivery. A slot disappears once its "
+"start time falls inside this window."
+msgstr ""
+"Số giờ cần chuẩn bị trước lần giao sớm nhất. Khung giờ sẽ bị ẩn khi giờ bắt "
+"đầu của nó rơi vào khoảng này."
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "hours"
+msgstr "giờ"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "Delivery estimate"
+msgstr "Ước tính ngày giao"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid ""
+"Optionally show a delivery-date range above the calendar. This is useful "
+"when customers need an expectation before choosing a slot."
+msgstr ""
+"Có thể hiện khoảng ngày giao dự kiến phía trên lịch. Hữu ích khi khách cần "
+"biết trước trước khi chọn khung giờ."
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "Show estimate"
+msgstr "Hiện ước tính"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "Minimum estimate days"
+msgstr "Số ngày ước tính tối thiểu"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "to"
+msgstr "đến"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "Maximum estimate days"
+msgstr "Số ngày ước tính tối đa"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:25
+msgid "days"
+msgstr "ngày"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "Daily cut-off time"
+msgstr "Giờ chốt đơn mỗi ngày"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid ""
+"Orders placed after this time no longer count for the current day, so the "
+"earliest delivery date moves forward by one. Leave empty to disable. This "
+"works alongside the notice period above, not instead of it."
+msgstr ""
+"Đơn đặt sau giờ này không còn tính cho ngày hôm nay, nên ngày giao sớm nhất "
+"lùi thêm một ngày. Để trống để tắt. Tuỳ chọn này áp dụng cùng với thời gian "
+"chuẩn bị ở trên, không thay thế nó."
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "clear"
+msgstr "xoá"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "off"
+msgstr "tắt"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:21
+msgid "Booking window"
+msgstr "Khoảng thời gian đặt trước"
+
+#. translators: %d: number of days.
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:23
+#, js-format
+msgid "The calendar reaches %d days from today."
+msgstr "Lịch hiển thị tới %d ngày kể từ hôm nay."
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:25
+msgid "Maximum deliveries per day"
+msgstr "Số đơn giao tối đa mỗi ngày"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:25
+msgid ""
+"Once a date reaches this many orders it disappears from the calendar. Leave "
+"at 0 for no limit. Cancelled and refunded orders free their place again."
+msgstr ""
+"Khi một ngày đủ số đơn này, ngày đó sẽ biến mất khỏi lịch. Để 0 nếu không "
+"giới hạn. Đơn đã huỷ hoặc hoàn tiền sẽ trả lại chỗ."
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:25
+msgid "no limit"
+msgstr "không giới hạn"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:25
+msgid "orders"
+msgstr "đơn"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:25
+msgid "Days you never deliver"
+msgstr "Những ngày không giao hàng"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:26
+msgid "open all week"
+msgstr "mở cả tuần"
+
+#. translators: %d: number of closed weekdays.
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:29
+#, js-format
+msgid "%d closed"
+msgstr "%d ngày nghỉ"
+
+#: apps/admin/i18n-src/features/settings/AvailabilityPanel.js:29
+msgid "Selected days are struck through on every calendar."
+msgstr "Các ngày được chọn sẽ bị gạch trên mọi lịch."
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:23
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:40
+msgid "Pick a date first."
+msgstr "Hãy chọn ngày trước."
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:29
+msgid "That date is already blocked."
+msgstr "Ngày này đã bị khoá."
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:35
+msgid "That day is already closed every year."
+msgstr "Ngày này đã được nghỉ hằng năm."
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:76
+msgid "Holidays and one-off closures"
+msgstr "Ngày lễ và ngày nghỉ đột xuất"
+
+#. translators: %d: number of blocked dates.
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:78
+#, js-format
+msgid "%d date"
+msgid_plural "%d dates"
+msgstr[0] "%d ngày"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:78
+msgid "These dates are never selectable, whatever the weekday rules say."
+msgstr "Những ngày này không bao giờ được chọn, bất kể quy tắc theo thứ."
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:78
+msgid "Date to block"
+msgstr "Ngày cần khoá"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:81
+msgid "Block date"
+msgstr "Khoá ngày"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:107
+msgid "Repeat every year"
+msgstr "Lặp lại hằng năm"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:110
+msgid "No closures yet"
+msgstr "Chưa có ngày nghỉ nào"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:110
+msgid ""
+"Add public holidays or the days your drivers are off, and customers will "
+"skip straight past them."
+msgstr ""
+"Thêm ngày lễ hoặc ngày tài xế nghỉ, khách sẽ tự động bỏ qua những ngày đó."
+
+#. translators: %s: the site's configured date format.
+#: apps/admin/i18n-src/features/settings/BlockedDatesPanel.js:112
+#, js-format
+msgid "Customers see these formatted as %s."
+msgstr "Khách sẽ thấy các ngày này theo định dạng %s."
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:7
+msgid "January"
+msgstr "Tháng 1"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:8
+msgid "February"
+msgstr "Tháng 2"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:9
+msgid "March"
+msgstr "Tháng 3"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:10
+msgid "April"
+msgstr "Tháng 4"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:11
+msgid "May"
+msgstr "Tháng 5"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:12
+msgid "June"
+msgstr "Tháng 6"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:13
+msgid "July"
+msgstr "Tháng 7"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:14
+msgid "August"
+msgstr "Tháng 8"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:15
+msgid "September"
+msgstr "Tháng 9"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:16
+msgid "October"
+msgstr "Tháng 10"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:17
+msgid "November"
+msgstr "Tháng 11"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:18
+msgid "December"
+msgstr "Tháng 12"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:46
+msgid "Date"
+msgstr "Ngày"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:46
+msgid "Name"
+msgstr "Tên"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:46
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Remove"
+msgstr "Xoá"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:46
+msgid "Repeats every year"
+msgstr "Lặp lại hằng năm"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:46
+msgid "every year"
+msgstr "hằng năm"
+
+#. translators: %s: a blocked date.
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:48
+#, js-format
+msgid "Name for %s"
+msgstr "Tên cho %s"
+
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:48
+msgid "Optional name"
+msgstr "Tên (không bắt buộc)"
+
+#. translators: %s: a blocked date.
+#: apps/admin/i18n-src/features/settings/BlockedDatesTable.js:50
+#, js-format
+msgid "Unblock %s"
+msgstr "Mở khoá %s"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid ""
+"For each product, the rule priority is product, then category, then shipping"
+" method. The final schedule is the intersection across the cart."
+msgstr ""
+"Với mỗi sản phẩm, quy tắc được ưu tiên theo thứ tự: sản phẩm, danh mục, rồi "
+"phương thức giao hàng. Lịch cuối cùng là phần giao nhau của cả giỏ hàng."
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid "Rule"
+msgstr "Quy tắc"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid "Remove rule"
+msgstr "Xoá quy tắc"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid "Product IDs"
+msgstr "ID sản phẩm"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid "Category IDs"
+msgstr "ID danh mục"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid "Shipping method IDs"
+msgstr "ID phương thức giao hàng"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid "Shipping zone IDs"
+msgstr "ID vùng giao hàng"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+msgid "Allowed slot IDs"
+msgstr "ID khung giờ được phép"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:16
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:29
+msgid "Add rule"
+msgstr "Thêm quy tắc"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:19
+msgid "Comma separated"
+msgstr "Phân tách bằng dấu phẩy"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:24
+msgid "Product"
+msgstr "Sản phẩm"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:24
+msgid "most specific"
+msgstr "cụ thể nhất"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:25
+msgid "Category"
+msgstr "Danh mục"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:25
+msgid "if no product rule"
+msgstr "nếu không có quy tắc sản phẩm"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:26
+msgid "Shipping method"
+msgstr "Phương thức giao hàng"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:26
+msgid "fallback"
+msgstr "dự phòng"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:29
+msgid "No cart rules yet"
+msgstr "Chưa có quy tắc giỏ hàng"
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:29
+msgid ""
+"Every product can use every open day and slot. Add a rule when some items "
+"need a different schedule."
+msgstr ""
+"Mọi sản phẩm đều dùng được mọi ngày và khung giờ đang mở. Thêm quy tắc khi "
+"một số sản phẩm cần lịch khác."
+
+#: apps/admin/i18n-src/features/settings/CartRulesPanel.js:29
+msgid ""
+"Each item uses its most specific rule. With several items in the cart, the "
+"customer only sees the days and slots every item allows."
+msgstr ""
+"Mỗi sản phẩm dùng quy tắc cụ thể nhất của nó. Khi giỏ có nhiều sản phẩm, "
+"khách chỉ thấy những ngày và khung giờ mà mọi sản phẩm đều cho phép."
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid "Danger zone"
+msgstr "Vùng nguy hiểm"
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid "Reset all settings"
+msgstr "Đặt lại toàn bộ cài đặt"
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid ""
+"Every option returns to its default: time slots, blocked dates, labels and "
+"display rules. Delivery dates already stored on orders are never touched."
+msgstr ""
+"Mọi tuỳ chọn trở về mặc định: khung giờ, ngày khoá, nhãn và quy tắc hiển "
+"thị. Ngày giao đã lưu trên đơn hàng không bị thay đổi."
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid "Reset settings"
+msgstr "Đặt lại cài đặt"
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid "Reset all settings?"
+msgstr "Đặt lại toàn bộ cài đặt?"
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid "This cannot be undone. Existing orders keep their delivery dates."
+msgstr "Không thể hoàn tác. Các đơn hiện có vẫn giữ ngày giao."
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid "Type RESET to confirm"
+msgstr "Gõ RESET để xác nhận"
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:75
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:97
+msgid "Cancel"
+msgstr "Huỷ"
+
+#: apps/admin/i18n-src/features/settings/DangerZone.js:31
+msgid "Resetting"
+msgstr "Đang đặt lại"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:12
+msgid "Date field label"
+msgstr "Nhãn ô ngày"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:12
+msgid "Shown above the calendar and next to the value on receipts."
+msgstr "Hiện phía trên lịch và cạnh giá trị trên hoá đơn."
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:12
+msgid "Time slot label"
+msgstr "Nhãn khung giờ"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:12
+#: src/Frontend/Assets.php:161
+msgid "Delivery time"
+msgstr "Giờ giao hàng"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:12
+msgid "Date display format"
+msgstr "Định dạng ngày"
+
+#. translators: %s: the site's configured date format.
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:14
+#, js-format
+msgid "PHP date format. Leave empty to use the site setting (%s)."
+msgstr "Định dạng ngày của PHP. Để trống để dùng cài đặt của trang (%s)."
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:14
+msgid "Time slot display"
+msgstr "Cách hiển thị khung giờ"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:14
+msgid ""
+"How each slot reads at checkout. An unlabelled one always shows its range."
+msgstr ""
+"Cách mỗi khung giờ hiển thị khi thanh toán. Khung giờ không có nhãn luôn "
+"hiện khoảng giờ."
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:17
+msgid "Label — Morning"
+msgstr "Nhãn — Buổi sáng"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:18
+msgid "Time range — 9:00 am – 12:00 pm"
+msgstr "Khoảng giờ — 9:00 – 12:00"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:21
+msgid "Both — Morning (9:00 am – 12:00 pm)"
+msgstr "Cả hai — Buổi sáng (9:00 – 12:00)"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:23
+msgid "Time slot control"
+msgstr "Kiểu chọn khung giờ"
+
+#. translators: %d: the slot count above which "auto" switches to a dropdown.
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:25
+#, js-format
+msgid "Automatic turns a list of more than %d into a dropdown."
+msgstr "Tự động chuyển thành danh sách thả xuống khi có hơn %d khung giờ."
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:28
+msgid "Automatic"
+msgstr "Tự động"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:29
+msgid "Radio buttons"
+msgstr "Nút chọn"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:30
+msgid "Dropdown"
+msgstr "Danh sách thả xuống"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:31
+msgid "Show in cart and checkout totals"
+msgstr "Hiện trong giỏ hàng và phần tổng thanh toán"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:31
+msgid "Show on the order received page"
+msgstr "Hiện trên trang đặt hàng thành công"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:31
+msgid "Include in order emails"
+msgstr "Đưa vào email đơn hàng"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:31
+msgid "Delivery column on the orders list"
+msgstr "Cột giao hàng trong danh sách đơn"
+
+#: apps/admin/i18n-src/features/settings/DisplayPanel.js:31
+msgid ""
+"Adds a sortable column and a date-range filter to WooCommerce → Orders."
+msgstr ""
+"Thêm một cột có thể sắp xếp và bộ lọc theo khoảng ngày vào WooCommerce → Đơn"
+" hàng."
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:18
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:20
+msgid "Delivery or pickup is chosen in"
+msgstr "Nơi chọn giao hàng hay nhận tại cửa hàng"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:19
+msgid ""
+"Shoppers pick a shipping option in WooCommerce. A pickup method there (Local"
+" pickup) switches the calendar to your pickup locations."
+msgstr ""
+"Khách chọn phương thức giao hàng của WooCommerce. Nếu chọn phương thức nhận "
+"tại cửa hàng (Local pickup), lịch sẽ chuyển sang các điểm nhận hàng."
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:20
+msgid ""
+"Shoppers pick delivery or a pickup location in the calendar. WooCommerce "
+"shipping options are matched to it: pickup gets one free “Pickup” rate, "
+"delivery hides WooCommerce pickup methods."
+msgstr ""
+"Khách chọn giao hàng hoặc điểm nhận hàng ngay trong lịch. Phương thức giao "
+"hàng của WooCommerce được khớp theo: nhận tại cửa hàng sẽ có một mức "
+"“Pickup” miễn phí, giao hàng sẽ ẩn các phương thức nhận tại cửa hàng của "
+"WooCommerce."
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:21
+msgid "Flexa Delivery calendar"
+msgstr "Lịch của Flexa Delivery"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:22
+msgid "WooCommerce shipping options"
+msgstr "Phương thức giao hàng của WooCommerce"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Offer delivery"
+msgstr "Cho phép giao hàng"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid ""
+"Turn on pickup and add a pickup location before switching delivery off."
+msgstr ""
+"Hãy bật nhận tại cửa hàng và thêm điểm nhận hàng trước khi tắt giao hàng."
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Offer pickup"
+msgstr "Cho phép nhận tại cửa hàng"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Turn delivery back on before switching pickup off."
+msgstr "Hãy bật lại giao hàng trước khi tắt nhận tại cửa hàng."
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "When off, WooCommerce pickup methods are hidden at checkout as well."
+msgstr ""
+"Khi tắt, các phương thức nhận tại cửa hàng của WooCommerce cũng bị ẩn khi "
+"thanh toán."
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Pickup locations"
+msgstr "Điểm nhận hàng"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid ""
+"Each pickup location has its own slot capacity. Leave capacity at 0 for "
+"unlimited."
+msgstr ""
+"Mỗi điểm nhận hàng có giới hạn số đơn riêng cho từng khung giờ. Để 0 nếu "
+"không giới hạn."
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Add pickup location"
+msgstr "Thêm điểm nhận hàng"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Pickup location name"
+msgstr "Tên điểm nhận hàng"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Location name"
+msgstr "Tên điểm"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Pickup location address"
+msgstr "Địa chỉ điểm nhận hàng"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Street address (optional)"
+msgstr "Địa chỉ (không bắt buộc)"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Pickup capacity"
+msgstr "Số đơn tối đa"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Allowed slot ids"
+msgstr "ID khung giờ được phép"
+
+#: apps/admin/i18n-src/features/settings/FulfillmentPanel.js:23
+msgid "Allowed slot ids, comma-separated; blank uses all slots"
+msgstr ""
+"ID khung giờ được phép, phân tách bằng dấu phẩy; để trống để dùng mọi khung "
+"giờ"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Enable delivery picker"
+msgstr "Bật bộ chọn ngày giao"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid ""
+"Turn the whole feature off without losing any settings or existing order "
+"data."
+msgstr ""
+"Tắt toàn bộ tính năng mà không mất cài đặt hay dữ liệu đơn hàng hiện có."
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Require a delivery date"
+msgstr "Bắt buộc chọn ngày giao"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Customers cannot place an order until they pick a date."
+msgstr "Khách không thể đặt hàng nếu chưa chọn ngày."
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Offer time slots"
+msgstr "Cho chọn khung giờ"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Show the time-slot chooser under the calendar."
+msgstr "Hiện phần chọn khung giờ bên dưới lịch."
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Require a time slot"
+msgstr "Bắt buộc chọn khung giờ"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Only applies on dates that still have a slot available."
+msgstr "Chỉ áp dụng cho những ngày còn khung giờ trống."
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Only ask when the order ships"
+msgstr "Chỉ hỏi khi đơn cần giao"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid ""
+"Skip the picker for carts of downloads or other products that need no "
+"delivery."
+msgstr ""
+"Bỏ qua bộ chọn với giỏ hàng chỉ có sản phẩm tải về hoặc không cần giao."
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Preselect the first available date"
+msgstr "Chọn sẵn ngày sớm nhất còn trống"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid ""
+"Saves a click, but the order carries a date the customer did not choose."
+msgstr ""
+"Tiết kiệm một thao tác, nhưng đơn sẽ mang ngày mà khách không tự chọn."
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Add to checkout automatically"
+msgstr "Tự động thêm vào trang thanh toán"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid ""
+"Turn this off if you place the picker yourself with the block, widget or "
+"shortcode."
+msgstr "Tắt mục này nếu bạn tự đặt bộ chọn bằng khối, widget hoặc shortcode."
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid "Position on classic checkout"
+msgstr "Vị trí trên trang thanh toán cổ điển"
+
+#: apps/admin/i18n-src/features/settings/GeneralPanel.js:8
+msgid ""
+"Which WooCommerce hook renders the picker. Ignored by the Checkout Block."
+msgstr ""
+"Hook WooCommerce dùng để hiển thị bộ chọn. Checkout Block không dùng tuỳ "
+"chọn này."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:15
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:23
+msgid "Both times must be filled in."
+msgstr "Phải điền cả hai mốc giờ."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:17
+msgid "The window must end after it starts."
+msgstr "Giờ kết thúc phải sau giờ bắt đầu."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:19
+msgid "A slot must be at least one minute long."
+msgstr "Mỗi khung giờ phải dài ít nhất một phút."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:21
+msgid "The gap cannot be negative."
+msgstr "Khoảng nghỉ không được âm."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:23
+msgid "That window is shorter than one slot."
+msgstr "Khoảng thời gian này ngắn hơn một khung giờ."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:25
+msgid "That would create too many slots. Use a longer slot length."
+msgstr "Như vậy sẽ tạo quá nhiều khung giờ. Hãy tăng độ dài mỗi khung."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "Generate"
+msgstr "Tạo tự động"
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "Generate time slots"
+msgstr "Tạo khung giờ tự động"
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid ""
+"Fill a window with slots of equal length. New slots run every day; set their"
+" weekdays afterwards."
+msgstr ""
+"Chia một khoảng thời gian thành các khung giờ bằng nhau. Khung giờ mới áp "
+"dụng mọi ngày; bạn có thể chọn thứ sau."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "From"
+msgstr "Từ"
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "To"
+msgstr "Đến"
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "Each slot"
+msgstr "Mỗi khung"
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "Gap"
+msgstr "Khoảng nghỉ"
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "Slot length and gap are in minutes."
+msgstr "Độ dài khung giờ và khoảng nghỉ tính bằng phút."
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "Preview"
+msgstr "Xem trước"
+
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:71
+msgid "Already exists — will be skipped"
+msgstr "Đã tồn tại — sẽ bỏ qua"
+
+#. translators: %d: number of slots that already exist.
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:75
+#, js-format
+msgid "%d slot already exists and will be skipped."
+msgid_plural "%d slots already exist and will be skipped."
+msgstr[0] "%d khung giờ đã tồn tại và sẽ được bỏ qua."
+
+#. translators: %d: number of slots to create.
+#: apps/admin/i18n-src/features/settings/GenerateSlotsDialog.js:77
+#, js-format
+msgid "Add %d slot"
+msgid_plural "Add %d slots"
+msgstr[0] "Thêm %d khung giờ"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:87
+msgid "Import holidays"
+msgstr "Nhập ngày lễ"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:87
+msgid "Import public holidays"
+msgstr "Nhập ngày lễ"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:87
+msgid ""
+"Fetched from the Nager.Date public holiday service when you pick a country. "
+"Nothing is sent about your store."
+msgstr ""
+"Lấy từ dịch vụ ngày lễ Nager.Date khi bạn chọn quốc gia. Không có thông tin "
+"nào về cửa hàng được gửi đi."
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:87
+msgid "Country"
+msgstr "Quốc gia"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:87
+msgid "Year"
+msgstr "Năm"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:87
+msgid "Fetching holidays…"
+msgstr "Đang tải ngày lễ…"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:89
+msgid "Could not load holidays."
+msgstr "Không tải được ngày lễ."
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:89
+msgid "No holidays listed for that country and year."
+msgstr "Không có ngày lễ nào cho quốc gia và năm này."
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:94
+msgid "already blocked"
+msgstr "đã khoá"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:94
+msgid "regional"
+msgstr "theo vùng"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:95
+msgid "Close these every year"
+msgstr "Nghỉ những ngày này hằng năm"
+
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:95
+msgid ""
+"Blocks the day and month rather than this one date, so you do not have to "
+"import next year."
+msgstr ""
+"Khoá theo ngày và tháng thay vì chỉ ngày cụ thể này, để năm sau không phải "
+"nhập lại."
+
+#. translators: %d: number of holidays that move each year.
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:97
+#, js-format
+msgid "%d of these moves each year, so it will be added for this year only."
+msgid_plural ""
+"%d of these move each year, so they will be added for this year only."
+msgstr[0] ""
+"%d ngày trong số này thay đổi theo từng năm, nên chỉ được thêm cho năm nay."
+
+#. translators: %d: number of dates being added.
+#: apps/admin/i18n-src/features/settings/HolidayImportDialog.js:99
+#, js-format
+msgid "Block %d date"
+msgid_plural "Block %d dates"
+msgstr[0] "Khoá %d ngày"
+
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:11
+msgid "On the delivery day"
+msgstr "Đúng ngày giao"
+
+#. translators: %d: number of days before delivery.
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:15
+#, js-format
+msgid "%d day before"
+msgid_plural "%d days before"
+msgstr[0] "Trước %d ngày"
+
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:18
+msgid "Send a delivery reminder"
+msgstr "Gửi email nhắc lịch giao"
+
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:18
+msgid "A plain-text email to the customer ahead of the delivery they booked."
+msgstr "Một email dạng văn bản gửi cho khách trước ngày giao đã hẹn."
+
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:18
+msgid "When to send it"
+msgstr "Thời điểm gửi"
+
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:18
+msgid "Checked once a day, so the exact hour follows your WP-Cron."
+msgstr "Kiểm tra mỗi ngày một lần, nên giờ gửi cụ thể phụ thuộc vào WP-Cron."
+
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:21
+msgid "Tell customers when you move their date"
+msgstr "Báo cho khách khi đổi ngày"
+
+#: apps/admin/i18n-src/features/settings/NotificationsPanel.js:21
+msgid ""
+"Emails the customer whenever the delivery date on their order is edited or "
+"cleared."
+msgstr "Gửi email cho khách mỗi khi ngày giao trên đơn được sửa hoặc xoá."
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:21
+msgid "Availability preview"
+msgstr "Xem trước lịch trống"
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:21
+msgid "What customers see"
+msgstr "Khách sẽ thấy"
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:21
+msgid "Reflects saved settings — save to update"
+msgstr "Theo cài đặt đã lưu — lưu để cập nhật"
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:21
+msgid "stale"
+msgstr "chưa cập nhật"
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:48
+msgid "Preview unavailable."
+msgstr "Không xem trước được."
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:51
+msgid "The picker is off, so customers are never asked for a date."
+msgstr "Bộ chọn đang tắt nên khách sẽ không được hỏi ngày."
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:57
+msgid "Nothing is bookable"
+msgstr "Không có ngày nào đặt được"
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:57
+msgid ""
+"Your notice period, closed weekdays and blocked dates together rule out the "
+"entire window."
+msgstr ""
+"Thời gian chuẩn bị, các thứ nghỉ và ngày khoá cộng lại đã loại bỏ toàn bộ "
+"khoảng thời gian."
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:60
+msgid "No slot left on this day — date only."
+msgstr "Ngày này không còn khung giờ — chỉ chọn ngày."
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:61
+msgid "Date only, no time slots configured."
+msgstr "Chỉ chọn ngày, chưa có khung giờ nào."
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:61
+msgid "open day"
+msgid_plural "open days"
+msgstr[0] "ngày mở"
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:61
+msgid "time slot"
+msgid_plural "time slots"
+msgstr[0] "khung giờ"
+
+#. translators: %d: number of days. Abbreviated on purpose — this sits in a
+#. narrow metric tile, e.g. "21d".
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:64
+#, js-format
+msgid "%dd"
+msgstr "%d ngày"
+
+#: apps/admin/i18n-src/features/settings/PreviewPanel.js:64
+msgid "window"
+msgstr "khoảng đặt"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:7
+msgid "Sunday"
+msgstr "Chủ nhật"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:7
+msgid "Monday"
+msgstr "Thứ hai"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:7
+msgid "Tuesday"
+msgstr "Thứ ba"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:7
+msgid "Wednesday"
+msgstr "Thứ tư"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:7
+msgid "Thursday"
+msgstr "Thứ năm"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:7
+msgid "Friday"
+msgstr "Thứ sáu"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:7
+msgid "Saturday"
+msgstr "Thứ bảy"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:8
+msgid ""
+"Fees are calculated again on the server when checkout totals update. Enter 0"
+" to leave a slot or day free."
+msgstr ""
+"Phí được tính lại trên máy chủ mỗi khi tổng thanh toán cập nhật. Nhập 0 để "
+"miễn phí cho khung giờ hoặc ngày đó."
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:8
+msgid "Fee by delivery slot"
+msgstr "Phí theo khung giờ"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:8
+msgid "Fee by delivery weekday"
+msgstr "Phí theo thứ trong tuần"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:8
+msgid "Tax delivery scheduling fees"
+msgstr "Tính thuế cho phí chọn lịch giao"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:8
+msgid "Also charge these fees on pickup orders"
+msgstr "Tính các khoản phí này cho cả đơn nhận tại cửa hàng"
+
+#: apps/admin/i18n-src/features/settings/PricingPanel.js:8
+msgid ""
+"Off: a shopper collecting from a store pays no slot or weekday surcharge."
+msgstr ""
+"Tắt: khách nhận tại cửa hàng không phải trả phụ phí khung giờ hay theo thứ."
+
+#: apps/admin/i18n-src/features/settings/SettingsNav.js:9
+msgid "Settings sections"
+msgstr "Các mục cài đặt"
+
+#: apps/admin/i18n-src/features/settings/SettingsNav.js:21
+msgid "Unsaved changes in this section"
+msgstr "Mục này có thay đổi chưa lưu"
+
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:81
+msgid "Settings could not be loaded."
+msgstr "Không tải được cài đặt."
+
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:81
+msgid ""
+"Reloading the page usually fixes this. If it does not, check that your "
+"account can still manage WooCommerce."
+msgstr ""
+"Thường chỉ cần tải lại trang. Nếu vẫn lỗi, hãy kiểm tra tài khoản của bạn "
+"còn quyền quản lý WooCommerce."
+
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:94
+msgid "Live on checkout"
+msgstr "Đang hoạt động"
+
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:94
+msgid "Switched off"
+msgstr "Đang tắt"
+
+#. translators: %d: number of changed settings.
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:98
+#, js-format
+msgid "%d unsaved change"
+msgid_plural "%d unsaved changes"
+msgstr[0] "%d thay đổi chưa lưu"
+
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:98
+msgid "Discard"
+msgstr "Bỏ thay đổi"
+
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:98
+msgid "Saving"
+msgstr "Đang lưu"
+
+#: apps/admin/i18n-src/features/settings/SettingsPage.js:98
+msgid "Save settings"
+msgstr "Lưu cài đặt"
+
+#: apps/admin/i18n-src/features/settings/SetupChecklist.js:22
+msgid "Picker enabled"
+msgstr "Đã bật bộ chọn"
+
+#: apps/admin/i18n-src/features/settings/SetupChecklist.js:25
+msgid "Delivery days"
+msgstr "Ngày giao hàng"
+
+#: apps/admin/i18n-src/features/settings/SetupChecklist.js:31
+msgid "Add time slots"
+msgstr "Thêm khung giờ"
+
+#: apps/admin/i18n-src/features/settings/SetupChecklist.js:38
+msgid "Add closed days"
+msgstr "Thêm ngày nghỉ"
+
+#: apps/admin/i18n-src/features/settings/SetupChecklist.js:56
+msgid "Finish setting up delivery"
+msgstr "Hoàn tất thiết lập giao hàng"
+
+#. translators: 1: steps done, 2: total steps.
+#: apps/admin/i18n-src/features/settings/SetupChecklist.js:58
+#, js-format
+msgid "%1$d of %2$d done"
+msgstr "Xong %1$d/%2$d"
+
+#: apps/admin/i18n-src/features/settings/SetupChecklist.js:58
+msgid "Hide setup checklist"
+msgstr "Ẩn danh sách thiết lập"
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:44
+msgid "That date is already closed completely, above."
+msgstr "Ngày này đã được nghỉ cả ngày ở phần trên."
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:48
+msgid "That date is already in the list."
+msgstr "Ngày này đã có trong danh sách."
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:71
+msgid "Close single slots on one date"
+msgstr "Đóng một số khung giờ trong một ngày"
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:71
+msgid ""
+"For a day that still runs, but not every window — no evening delivery on "
+"Christmas Eve, say. To close a day outright, block it above."
+msgstr ""
+"Cho ngày vẫn làm việc nhưng không đủ mọi khung giờ — ví dụ đêm Giáng sinh "
+"không giao buổi tối. Muốn nghỉ cả ngày thì khoá ngày ở phần trên."
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:71
+msgid "Add a time slot first — there is nothing to close yet."
+msgstr "Hãy thêm khung giờ trước — hiện chưa có gì để đóng."
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:71
+msgid "Date to close slots on"
+msgstr "Ngày cần đóng khung giờ"
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:74
+#: apps/admin/i18n-src/features/settings/SlotDatesEditor.js:36
+msgid "Add date"
+msgstr "Thêm ngày"
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:76
+msgid "closed:"
+msgstr "đóng:"
+
+#. translators: %s: a date.
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:84
+#, js-format
+msgid "Remove the slot closures on %s"
+msgstr "Bỏ đóng khung giờ ngày %s"
+
+#: apps/admin/i18n-src/features/settings/SlotBlocksSection.js:84
+msgid ""
+"Every slot is closed, so this date offers nothing. Blocking the date above "
+"says the same thing more clearly."
+msgstr ""
+"Mọi khung giờ đều đóng nên ngày này không còn gì để chọn. Khoá ngày ở phần "
+"trên sẽ rõ ràng hơn."
+
+#: apps/admin/i18n-src/features/settings/SlotDatesEditor.js:36
+msgid "Date this slot runs on"
+msgstr "Ngày áp dụng khung giờ này"
+
+#. translators: %s: a date this slot is pinned to.
+#: apps/admin/i18n-src/features/settings/SlotDatesEditor.js:38
+#, js-format
+msgid "Stop running on %s"
+msgstr "Ngừng áp dụng ngày %s"
+
+#: apps/admin/i18n-src/features/settings/SlotDatesEditor.js:42
+msgid "Add a date, or this slot keeps following the weekday rules."
+msgstr "Thêm ngày, nếu không khung giờ này vẫn theo quy tắc theo thứ."
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:44
+msgid "Pick the date these hours apply to."
+msgstr "Chọn ngày áp dụng giờ này."
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:48
+msgid "The end time has to be after the start time."
+msgstr "Giờ kết thúc phải sau giờ bắt đầu."
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:52
+msgid "That date is closed completely, above. Unblock it first."
+msgstr "Ngày này đang nghỉ cả ngày ở phần trên. Hãy mở khoá trước."
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:57
+msgid "Those hours already exist on that date."
+msgstr "Khung giờ này đã có trong ngày đó."
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:73
+msgid "Different hours on a date"
+msgstr "Giờ làm việc riêng cho một ngày"
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:73
+msgid ""
+"For a holiday you still deliver on, but at different times. Hours added here"
+" replace the usual timetable on that date — the normal slots are not "
+"offered."
+msgstr ""
+"Cho ngày lễ vẫn giao hàng nhưng theo giờ khác. Giờ thêm ở đây thay thế lịch "
+"thường của ngày đó — các khung giờ bình thường sẽ không được hiển thị."
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:73
+msgid "Date these hours apply to"
+msgstr "Ngày áp dụng giờ này"
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:76
+msgid "Opening time"
+msgstr "Giờ mở"
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:76
+msgid "Closing time"
+msgstr "Giờ đóng"
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:76
+msgid "Name for these hours"
+msgstr "Tên cho khung giờ này"
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:76
+msgid "Optional name, e.g. Christmas Eve"
+msgstr "Tên (không bắt buộc), ví dụ: Đêm Giáng sinh"
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:76
+msgid "Add hours"
+msgstr "Thêm giờ"
+
+#. translators: %s: a time range.
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:78
+#, js-format
+msgid "Remove the special hours %s"
+msgstr "Xoá giờ đặc biệt %s"
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:78
+msgid "These are time slots pinned to a date."
+msgstr "Đây là các khung giờ gắn với một ngày cụ thể."
+
+#: apps/admin/i18n-src/features/settings/SpecialHoursSection.js:78
+msgid "Edit them on the Time slots tab"
+msgstr "Sửa trong mục Khung giờ"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:4
+msgid "Schedule"
+msgstr "Lịch giao"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:4
+msgid "Which days and times customers can choose."
+msgstr "Những ngày và giờ khách có thể chọn."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:5
+msgid "Delivery & pickup"
+msgstr "Giao & nhận hàng"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:5
+msgid "How orders reach customers, what it costs, and per-product limits."
+msgstr "Cách đơn tới tay khách, chi phí và giới hạn theo sản phẩm."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:6
+msgid "Display & emails"
+msgstr "Hiển thị & email"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:6
+msgid "What customers read at checkout and in their emails."
+msgstr "Nội dung khách thấy khi thanh toán và trong email."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:7
+#: apps/admin/i18n-src/features/settings/tabs.js:87
+msgid "Advanced"
+msgstr "Nâng cao"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:7
+msgid "Where the picker is placed, and how to start over."
+msgstr "Vị trí đặt bộ chọn và cách đặt lại từ đầu."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:10
+msgid "Off"
+msgstr "Tắt"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:13
+msgid "Picker & checkout"
+msgstr "Bộ chọn & thanh toán"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:14
+msgid "General"
+msgstr "Chung"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:15
+msgid "Turn the picker on and decide where it appears at checkout."
+msgstr "Bật bộ chọn và chọn vị trí hiển thị khi thanh toán."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:29
+msgid "Notice & booking window"
+msgstr "Thời gian chuẩn bị & đặt trước"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:30
+msgid "Availability"
+msgstr "Lịch trống"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:31
+msgid "Lead time, how far ahead customers can book, and closed weekdays."
+msgstr "Thời gian chuẩn bị, khách được đặt trước bao xa và các thứ nghỉ."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:36
+msgid "Not set up"
+msgstr "Chưa thiết lập"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:36
+#, js-format
+msgid "%d slot"
+msgid_plural "%d slots"
+msgstr[0] "%d khung giờ"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:36
+msgid "Delivery windows"
+msgstr "Khung giờ giao"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:37
+msgid "Time slots"
+msgstr "Khung giờ"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:38
+msgid "The delivery windows customers choose between."
+msgstr "Các khung giờ giao để khách lựa chọn."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:43
+#, js-format
+msgid "%d closed day"
+msgid_plural "%d closed days"
+msgstr[0] "%d ngày nghỉ"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:43
+msgid "Closed & special days"
+msgstr "Ngày nghỉ & ngày đặc biệt"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:44
+msgid "Holidays"
+msgstr "Ngày lễ"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:45
+msgid "Days you close, and days you open at different hours."
+msgstr "Ngày nghỉ và những ngày làm việc theo giờ khác."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:49
+#, js-format
+msgid "%d location"
+msgid_plural "%d locations"
+msgstr[0] "%d điểm"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:49
+msgid "Methods & pickup points"
+msgstr "Hình thức & điểm nhận"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:49
+msgid "Fulfillment"
+msgstr "Hình thức nhận hàng"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:49
+msgid "Offer delivery, pickup locations, and independent pickup capacity."
+msgstr "Giao hàng, điểm nhận hàng và giới hạn đơn riêng cho từng điểm."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:51
+msgid "On"
+msgstr "Bật"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:51
+msgid "Delivery surcharges"
+msgstr "Phụ phí giao hàng"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:51
+msgid "Pricing"
+msgstr "Phí"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:51
+msgid "Add a delivery surcharge by time slot or weekday."
+msgstr "Thêm phụ phí theo khung giờ hoặc theo thứ."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:55
+#, js-format
+msgid "%d rule"
+msgid_plural "%d rules"
+msgstr[0] "%d quy tắc"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:55
+msgid "Per-product rules"
+msgstr "Quy tắc theo sản phẩm"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:56
+msgid "Cart rules"
+msgstr "Quy tắc giỏ hàng"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:57
+msgid ""
+"Apply the most specific rule per item, then offer only slots every item can "
+"use."
+msgstr ""
+"Áp dụng quy tắc cụ thể nhất cho từng sản phẩm, rồi chỉ hiện những khung giờ "
+"mà mọi sản phẩm đều dùng được."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:62
+msgid "Labels & formats"
+msgstr "Nhãn & định dạng"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:63
+msgid "Display"
+msgstr "Hiển thị"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:64
+msgid "Labels, formatting, and where the chosen date is shown back."
+msgstr "Nhãn, định dạng và nơi hiển thị lại ngày đã chọn."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:79
+msgid "Reminder on"
+msgstr "Đang nhắc lịch"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:79
+msgid "Customer emails"
+msgstr "Email cho khách"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:80
+msgid "Notifications"
+msgstr "Thông báo"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:81
+msgid "Mail your customers about the delivery they booked."
+msgstr "Gửi email cho khách về lịch giao đã đặt."
+
+#: apps/admin/i18n-src/features/settings/tabs.js:86
+msgid "Placement & reset"
+msgstr "Vị trí & đặt lại"
+
+#: apps/admin/i18n-src/features/settings/tabs.js:88
+msgid "Where to place the picker, and how to start over."
+msgstr "Đặt bộ chọn ở đâu và cách đặt lại từ đầu."
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:26
+msgid "The end time must be after the start time."
+msgstr "Giờ kết thúc phải sau giờ bắt đầu."
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:58
+msgid ""
+"There is no free time left in the day for another slot. Shorten or remove "
+"one first."
+msgstr ""
+"Trong ngày không còn thời gian trống cho khung giờ mới. Hãy rút ngắn hoặc "
+"xoá bớt một khung."
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:72
+msgid ""
+"Leave a label empty and that slot shows its time range instead. A slot runs "
+"every day, on the weekdays you pick, or only on dates you name — and a slot "
+"pinned to a date is the only one offered that day."
+msgstr ""
+"Để trống nhãn thì khung giờ sẽ hiện khoảng giờ. Khung giờ có thể áp dụng mọi"
+" ngày, theo các thứ bạn chọn, hoặc chỉ vào các ngày cụ thể — và khung giờ "
+"gắn với một ngày sẽ là khung duy nhất của ngày đó."
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:72
+msgid "Add slot"
+msgstr "Thêm khung giờ"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:72
+msgid "No time slots yet"
+msgstr "Chưa có khung giờ nào"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:72
+msgid ""
+"Customers will choose a delivery date but not a time of day. Use Generate to"
+" fill a working day in one go."
+msgstr ""
+"Khách sẽ chọn ngày giao nhưng không chọn giờ. Dùng Tạo tự động để chia cả "
+"ngày làm việc trong một lần."
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:78
+msgid "Start time"
+msgstr "Giờ bắt đầu"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:78
+msgid "End time"
+msgstr "Giờ kết thúc"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:78
+msgid "Slot label"
+msgstr "Nhãn khung giờ"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:78
+msgid "Optional label, e.g. Morning"
+msgstr "Nhãn (không bắt buộc), ví dụ: Buổi sáng"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:78
+msgid "Slot enabled"
+msgstr "Bật khung giờ"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:78
+msgid "Remove slot"
+msgstr "Xoá khung giờ"
+
+#. translators: %d: number of pinned dates.
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:81
+#, js-format
+msgid "Runs on %d chosen date"
+msgid_plural "Runs on %d chosen dates"
+msgstr[0] "Áp dụng %d ngày đã chọn"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:83
+msgid "Runs every day"
+msgstr "Áp dụng mọi ngày"
+
+#. translators: %d: number of weekdays.
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:86
+#, js-format
+msgid "Runs on %d day"
+msgid_plural "Runs on %d days"
+msgstr[0] "Áp dụng %d ngày trong tuần"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:86
+msgid "Max orders"
+msgstr "Số đơn tối đa"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:86
+msgid "Maximum orders in this slot per day"
+msgstr "Số đơn tối đa của khung giờ này mỗi ngày"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:86
+msgid "0 means unlimited"
+msgstr "0 là không giới hạn"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:99
+msgid "Use weekdays"
+msgstr "Theo thứ trong tuần"
+
+#: apps/admin/i18n-src/features/settings/TimeSlotsPanel.js:99
+msgid "Use specific dates"
+msgstr "Theo ngày cụ thể"
+
+#: apps/admin/i18n-src/features/settings/useSettings.js:25
+msgid "Settings saved."
+msgstr "Đã lưu cài đặt."
+
+#: apps/admin/i18n-src/features/settings/useSettings.js:42
+msgid "Settings reset to defaults."
+msgstr "Đã đặt lại cài đặt mặc định."
+
+#: src/Admin/Assets.php:144
+msgid ""
+"The Delivery Date admin interface has not been built yet. Run \"pnpm install"
+" && pnpm build\" inside apps/admin."
+msgstr ""
+"Giao diện quản trị chưa được build. Hãy chạy \"pnpm install && pnpm build\" "
+"trong thư mục apps/admin."
+
+#: src/Admin/Menu.php:54
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: src/Admin/Menu.php:71
+msgid "JavaScript is required to use Flexa Delivery."
+msgstr "Cần bật JavaScript để dùng Flexa Delivery."
+
+#: src/Admin/Operations.php:58
+msgid "You are not allowed to export deliveries."
+msgstr "Bạn không có quyền xuất danh sách giao hàng."
+
+#: src/Admin/Operations.php:67
+msgid "Invalid export request."
+msgstr "Yêu cầu xuất không hợp lệ."
+
+#. translators: %s: pickup location name.
+#: src/Admin/Operations.php:130
+#, php-format
+msgid "Pickup: %s"
+msgstr "Nhận tại: %s"
+
+#: src/Admin/Operations.php:190
+msgid "Phone"
+msgstr "Điện thoại"
+
+#: src/Admin/Operations.php:191
+msgid "Email"
+msgstr "Email"
+
+#: src/Admin/Operations.php:192
+msgid "Address"
+msgstr "Địa chỉ"
+
+#: src/Admin/Operations.php:193
+msgid "Items"
+msgstr "Sản phẩm"
+
+#: src/Admin/Operations.php:194
+msgid "Customer note"
+msgstr "Ghi chú của khách"
+
+#: src/Admin/Operations.php:196
+msgid "Payment method"
+msgstr "Phương thức thanh toán"
+
+#. translators: 1: order number, e.g. 1482. 2: customer name.
+#: src/Admin/Operations.php:296
+#, php-format
+msgid "Pickup #%1$s – %2$s"
+msgstr "Nhận hàng #%1$s – %2$s"
+
+#. translators: 1: order number, e.g. 1482. 2: customer name.
+#: src/Admin/Operations.php:296
+#, php-format
+msgid "Delivery #%1$s – %2$s"
+msgstr "Giao hàng #%1$s – %2$s"
+
+#: src/Admin/OrderFilter.php:48
+msgid "Delivery from"
+msgstr "Giao từ ngày"
+
+#: src/Admin/OrderFilter.php:55
+msgid "Delivery to"
+msgstr "Giao đến ngày"
+
+#: src/Admin/OrderMetaBox.php:55
+msgid "Pickup date & time"
+msgstr "Ngày & giờ nhận hàng"
+
+#: src/Admin/OrderMetaBox.php:55 src/Blocks/CheckoutBlock.php:105
+#: assets/js/flexa-delivery-checkout-block.js:249
+msgid "Delivery date & time"
+msgstr "Ngày & giờ giao hàng"
+
+#: src/Admin/OrderMetaBox.php:87 src/Frontend/Assets.php:110
+#: src/Frontend/Display.php:101
+msgid "Pickup location"
+msgstr "Điểm nhận hàng"
+
+#: src/Admin/OrderMetaBox.php:94 src/Frontend/Assets.php:150
+msgid "Pickup date"
+msgstr "Ngày nhận hàng"
+
+#: src/Admin/OrderMetaBox.php:106 src/Frontend/Assets.php:103
+#: src/Frontend/Display.php:96
+msgid "Pickup time"
+msgstr "Giờ nhận hàng"
+
+#: src/Admin/OrderMetaBox.php:108
+msgid "— None —"
+msgstr "— Không chọn —"
+
+#. translators: %s: stored time slot label.
+#: src/Admin/OrderMetaBox.php:129
+#, php-format
+msgid "Stored slot: %s (no longer configured)."
+msgstr "Khung giờ đã lưu: %s (không còn trong cài đặt)."
+
+#: src/Admin/OrderMetaBox.php:148
+msgid "Customer booked:"
+msgstr "Khách đã đặt:"
+
+#: src/Admin/OrderMetaBox.php:151
+msgid ""
+"The date above was changed after the order was placed. See the order notes "
+"for who changed it."
+msgstr ""
+"Ngày ở trên đã được đổi sau khi đặt hàng. Xem ghi chú đơn hàng để biết ai đã"
+" đổi."
+
+#: src/Admin/OrderMetaBox.php:156
+msgid "Leave the date empty to remove the pickup booking from this order."
+msgstr "Để trống ngày để bỏ lịch nhận hàng khỏi đơn này."
+
+#: src/Admin/OrderMetaBox.php:156
+msgid "Leave the date empty to remove the delivery booking from this order."
+msgstr "Để trống ngày để bỏ lịch giao hàng khỏi đơn này."
+
+#. translators: 1: the pickup as it was. 2: the pickup as it now is.
+#: src/Admin/OrderMetaBox.php:245
+#, php-format
+msgid "Pickup changed from %1$s to %2$s."
+msgstr "Lịch nhận hàng đã đổi từ %1$s sang %2$s."
+
+#. translators: 1: the delivery as it was. 2: the delivery as it now is.
+#: src/Admin/OrderMetaBox.php:247
+#, php-format
+msgid "Delivery changed from %1$s to %2$s."
+msgstr "Lịch giao hàng đã đổi từ %1$s sang %2$s."
+
+#: src/Admin/OrderMetaBox.php:259
+msgid "no pickup booked"
+msgstr "chưa hẹn nhận hàng"
+
+#: src/Admin/OrderMetaBox.php:259
+msgid "no delivery booked"
+msgstr "chưa hẹn giao hàng"
+
+#: src/Blocks/EditorBlock.php:46
+msgid "Delivery date picker"
+msgstr "Bộ chọn ngày giao hàng"
+
+#: src/Blocks/EditorBlock.php:47
+msgid "Let customers choose a delivery date and time slot."
+msgstr "Cho khách chọn ngày và khung giờ giao hàng."
+
+#: src/Blocks/StoreApi.php:148
+msgid "Whether the delivery picker applies to this order."
+msgstr "Bộ chọn ngày giao có áp dụng cho đơn này hay không."
+
+#: src/Blocks/StoreApi.php:153
+msgid "Selected delivery date as Y-m-d."
+msgstr "Ngày giao đã chọn, định dạng Y-m-d."
+
+#: src/Blocks/StoreApi.php:158
+msgid "Selected delivery time slot id."
+msgstr "ID khung giờ giao đã chọn."
+
+#: src/Blocks/StoreApi.php:162
+msgid "Selected fulfillment type: delivery or pickup."
+msgstr "Hình thức nhận hàng đã chọn: giao hàng hoặc nhận tại cửa hàng."
+
+#: src/Blocks/StoreApi.php:163
+msgid "Selected pickup location id."
+msgstr "ID điểm nhận hàng đã chọn."
+
+#: src/Blocks/StoreApi.php:205 src/Frontend/ClassicCheckout.php:92
+#: src/Rest/StorefrontController.php:203
+msgid ""
+"That delivery slot was just reserved by another customer. Please choose "
+"another slot."
+msgstr "Khung giờ này vừa được khách khác đặt. Vui lòng chọn khung giờ khác."
+
+#: src/Domain/Availability.php:412
+msgid "Please choose a pickup date."
+msgstr "Vui lòng chọn ngày nhận hàng."
+
+#: src/Domain/Availability.php:412
+msgid "Please choose a delivery date."
+msgstr "Vui lòng chọn ngày giao hàng."
+
+#: src/Domain/Availability.php:420
+msgid ""
+"That delivery or pickup option is no longer available. Please choose again."
+msgstr ""
+"Lựa chọn giao hàng hoặc nhận tại cửa hàng này không còn nữa. Vui lòng chọn "
+"lại."
+
+#: src/Domain/Availability.php:426
+msgid ""
+"You changed between delivery and pickup. Please choose your date and time "
+"again."
+msgstr ""
+"Bạn vừa đổi giữa giao hàng và nhận tại cửa hàng. Vui lòng chọn lại ngày và "
+"giờ."
+
+#: src/Domain/Availability.php:434
+msgid ""
+"The pickup date you selected is no longer available. Please pick another "
+"date."
+msgstr "Ngày nhận hàng bạn chọn không còn trống. Vui lòng chọn ngày khác."
+
+#: src/Domain/Availability.php:435
+msgid ""
+"The delivery date you selected is no longer available. Please pick another "
+"date."
+msgstr "Ngày giao hàng bạn chọn không còn trống. Vui lòng chọn ngày khác."
+
+#: src/Domain/Availability.php:445
+msgid "Please choose a pickup time."
+msgstr "Vui lòng chọn giờ nhận hàng."
+
+#: src/Domain/Availability.php:445
+msgid "Please choose a delivery time slot."
+msgstr "Vui lòng chọn khung giờ giao hàng."
+
+#: src/Domain/Availability.php:458
+msgid ""
+"The pickup time you selected is not available at this store on that day. "
+"Please pick another time."
+msgstr ""
+"Giờ nhận hàng bạn chọn không có ở cửa hàng này vào ngày đó. Vui lòng chọn "
+"giờ khác."
+
+#: src/Domain/Availability.php:459
+msgid ""
+"The delivery time slot you selected is no longer available. Please pick "
+"another slot."
+msgstr ""
+"Khung giờ giao bạn chọn không còn trống. Vui lòng chọn khung giờ khác."
+
+#. translators: 1: time slot name, 2: date, 3: orders booked, 4: the slot's
+#. limit.
+#: src/Domain/BookingLifecycle.php:196
+#, php-format
+msgid "%1$s on %2$s is now over its limit: %3$d orders for %4$d places."
+msgstr "%1$s ngày %2$s đã vượt giới hạn: %3$d đơn cho %4$d chỗ."
+
+#. translators: 1: date, 2: deliveries booked, 3: the daily limit.
+#: src/Domain/BookingLifecycle.php:218
+#, php-format
+msgid "%1$s is now over the daily limit: %2$d deliveries for %3$d."
+msgstr "Ngày %1$s đã vượt giới hạn trong ngày: %2$d đơn giao cho %3$d chỗ."
+
+#. translators: 1: pickup location name, 2: its street address.
+#: src/Domain/Fulfillment.php:63
+#, php-format
+msgctxt "pickup location name and address"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#. translators: %s: pickup location name. Kept short: WooCommerce repeats it
+#. in order emails.
+#: src/Domain/Fulfillment.php:255
+#, php-format
+msgid "Pickup – %s"
+msgstr "Nhận tại %s"
+
+#. translators: %s: shop name.
+#: src/Domain/Notifications.php:115
+#, php-format
+msgid "Your delivery from %s is coming up"
+msgstr "Đơn hàng từ %s sắp được giao"
+
+#. translators: %s: shop name.
+#: src/Domain/Notifications.php:182
+#, php-format
+msgid "Your pickup date from %s has changed"
+msgstr "Ngày nhận hàng tại %s đã thay đổi"
+
+#. translators: %s: shop name.
+#: src/Domain/Notifications.php:187
+#, php-format
+msgid "Your delivery date from %s has changed"
+msgstr "Ngày giao hàng từ %s đã thay đổi"
+
+#. translators: %s: customer first name.
+#: src/Domain/Notifications.php:194 src/Domain/Notifications.php:274
+#, php-format
+msgid "Hello %s,"
+msgstr "Xin chào %s,"
+
+#. translators: %s: order number.
+#: src/Domain/Notifications.php:201
+#, php-format
+msgid "The pickup date for order %s has been updated."
+msgstr "Ngày nhận hàng của đơn %s đã được cập nhật."
+
+#. translators: %s: order number.
+#: src/Domain/Notifications.php:203
+#, php-format
+msgid "The delivery date for order %s has been updated."
+msgstr "Ngày giao hàng của đơn %s đã được cập nhật."
+
+#. translators: %s: the previous delivery date.
+#: src/Domain/Notifications.php:212
+#, php-format
+msgid "Previously: %s"
+msgstr "Trước đây: %s"
+
+#. translators: 1: delivery date, 2: time slot, e.g. "Morning (8:00 am – 11:00
+#. am)".
+#: src/Domain/Notifications.php:216 src/Domain/Notifications.php:317
+#: src/Frontend/Display.php:162
+#, php-format
+msgctxt "delivery date followed by its time slot"
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+#. translators: %s: the new delivery date.
+#: src/Domain/Notifications.php:227
+#, php-format
+msgid "Now: %s"
+msgstr "Hiện tại: %s"
+
+#: src/Domain/Notifications.php:231
+msgid ""
+"The pickup date has been cleared. We will be in touch to arrange a new one."
+msgstr "Ngày nhận hàng đã được huỷ. Chúng tôi sẽ liên hệ để hẹn lại ngày mới."
+
+#: src/Domain/Notifications.php:232
+msgid ""
+"The delivery date has been cleared. We will be in touch to arrange a new "
+"one."
+msgstr "Ngày giao hàng đã được huỷ. Chúng tôi sẽ liên hệ để hẹn lại ngày mới."
+
+#. translators: %s: pickup location name and address.
+#: src/Domain/Notifications.php:237
+#, php-format
+msgid "Pickup location: %s"
+msgstr "Điểm nhận hàng: %s"
+
+#. translators: %s: shop name.
+#: src/Domain/Notifications.php:245
+#, php-format
+msgid "Thank you, %s"
+msgstr "Trân trọng, %s"
+
+#: src/Domain/Notifications.php:280
+msgid "Thank you for your order."
+msgstr "Cảm ơn bạn đã đặt hàng."
+
+#. translators: 1: order number, 2: pickup date and slot, 3: pickup location
+#. name.
+#: src/Domain/Notifications.php:295
+#, php-format
+msgid ""
+"This is a reminder that order %1$s will be ready to collect at %3$s on %2$s."
+msgstr "Nhắc bạn: đơn %1$s sẽ sẵn sàng để nhận tại %3$s vào %2$s."
+
+#. translators: 1: order number, 2: delivery date and slot.
+#: src/Domain/Notifications.php:304
+#, php-format
+msgid "This is a reminder that order %1$s is due for delivery on %2$s."
+msgstr "Nhắc bạn: đơn %1$s sẽ được giao vào %2$s."
+
+#: src/Domain/Pricing.php:85
+msgid "Pickup time fee"
+msgstr "Phí giờ nhận hàng"
+
+#: src/Domain/Pricing.php:85
+msgid "Delivery time fee"
+msgstr "Phí giờ giao hàng"
+
+#. translators: %s: time slot or weekday name, e.g. "Evening" or "Sunday".
+#: src/Domain/Pricing.php:90
+#, php-format
+msgid "%s pickup fee"
+msgstr "Phí nhận hàng %s"
+
+#. translators: %s: time slot or weekday name, e.g. "Evening" or "Sunday".
+#: src/Domain/Pricing.php:92
+#, php-format
+msgid "%s delivery fee"
+msgstr "Phí giao hàng %s"
+
+#. translators: 1: slot start time, 2: slot end time.
+#: src/Domain/TimeSlot.php:105
+#, php-format
+msgctxt "time slot range"
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"
+
+#. translators: 1: slot label, e.g. "Morning". 2: slot time range, e.g. "09:00
+#. – 12:00".
+#: src/Domain/TimeSlot.php:130
+#, php-format
+msgctxt "time slot label with range"
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: src/Frontend/Assets.php:98
+msgid "Loading delivery dates…"
+msgstr "Đang tải ngày giao…"
+
+#: src/Frontend/Assets.php:104
+msgid "Choose a time…"
+msgstr "Chọn giờ…"
+
+#: src/Frontend/Assets.php:105
+msgid "Something went wrong. Please try again."
+msgstr "Đã có lỗi xảy ra. Vui lòng thử lại."
+
+#: src/Frontend/Assets.php:107
+msgid "Delivery to my address"
+msgstr "Giao đến địa chỉ của tôi"
+
+#. translators: %s: pickup location name.
+#: src/Frontend/Assets.php:109
+#, php-format
+msgid "Pick up at %s"
+msgstr "Nhận tại %s"
+
+#: src/Frontend/Assets.php:111
+msgid "Who is collecting?"
+msgstr "Ai sẽ nhận hàng?"
+
+#: src/Frontend/Assets.php:114
+msgid "To your address"
+msgstr "Đến địa chỉ của bạn"
+
+#: src/Frontend/Assets.php:115
+msgid "Collect from our store"
+msgstr "Đến cửa hàng lấy"
+
+#: src/Frontend/Assets.php:116
+msgid "How would you like to get your order?"
+msgstr "Bạn muốn nhận hàng bằng cách nào?"
+
+#. translators: 1: the date and time slot, e.g. "December 29, 2026, Morning
+#. (8:00 am – 11:00 am)". 2: pickup location name.
+#: src/Frontend/Display.php:172
+#, php-format
+msgctxt "pickup date and time, then the pickup location"
+msgid "%1$s at %2$s"
+msgstr "%1$s tại %2$s"
+
+#: src/Frontend/PickerRenderer.php:63
+#: assets/js/flexa-delivery-checkout-block.js:237
+msgid "required"
+msgstr "bắt buộc"
+
+#. translators: %s: a formatted date, e.g. "12 September 2026".
+#: src/Frontend/PickerRenderer.php:96
+#, php-format
+msgid "Estimated delivery: %s"
+msgstr "Dự kiến giao: %s"
+
+#. translators: 1: the earliest formatted date. 2: the latest formatted date.
+#: src/Frontend/PickerRenderer.php:103
+#, php-format
+msgid "Estimated delivery: %1$s–%2$s"
+msgstr "Dự kiến giao: %1$s–%2$s"
+
+#: src/Integrations/Elementor/PickerWidget.php:26
+msgid "Delivery Date Picker"
+msgstr "Bộ chọn ngày giao hàng"
+
+#: src/Integrations/Elementor/PickerWidget.php:46
+msgid "Content"
+msgstr "Nội dung"
+
+#: src/Integrations/Elementor/PickerWidget.php:52
+#: assets/js/flexa-delivery-editor-block.js:49
+msgid "Show field label"
+msgstr "Hiện nhãn"
+
+#: src/Integrations/Elementor/PickerWidget.php:62
+#: assets/js/flexa-delivery-editor-block.js:56
+msgid "Custom label"
+msgstr "Nhãn tuỳ chỉnh"
+
+#: src/Integrations/Elementor/PickerWidget.php:72
+#: assets/js/flexa-delivery-editor-block.js:64
+msgid "Help text"
+msgstr "Dòng hướng dẫn"
+
+#: src/Integrations/Elementor/PickerWidget.php:83
+msgid "Style"
+msgstr "Kiểu dáng"
+
+#: src/Integrations/Elementor/PickerWidget.php:91
+msgid "Accent colour"
+msgstr "Màu nhấn"
+
+#: src/Integrations/Elementor/PickerWidget.php:102
+msgid "Border colour"
+msgstr "Màu viền"
+
+#: src/Integrations/Elementor/PickerWidget.php:113
+msgid "Corner radius"
+msgstr "Bo góc"
+
+#: src/Plugin.php:118
+msgid "Flexa Delivery requires WooCommerce to be installed and active."
+msgstr "Flexa Delivery cần cài đặt và kích hoạt WooCommerce."
+
+#: src/Rest/BaseController.php:47
+msgid "You are not allowed to manage delivery settings."
+msgstr "Bạn không có quyền quản lý cài đặt giao hàng."
+
+#: src/Rest/HolidaysController.php:52
+msgid "ISO 3166-1 alpha-2 country code."
+msgstr "Mã quốc gia ISO 3166-1 alpha-2."
+
+#: src/Rest/HolidaysController.php:98
+msgid "That country code is not valid."
+msgstr "Mã quốc gia không hợp lệ."
+
+#: src/Rest/HolidaysController.php:110
+msgid "That year is outside the supported range."
+msgstr "Năm này nằm ngoài phạm vi hỗ trợ."
+
+#. translators: %s: underlying transport error.
+#: src/Rest/HolidaysController.php:233
+#, php-format
+msgid "Could not reach the holiday service: %s"
+msgstr "Không kết nối được dịch vụ ngày lễ: %s"
+
+#: src/Rest/HolidaysController.php:245
+msgid "The holiday service has no data for that country and year."
+msgstr "Dịch vụ ngày lễ không có dữ liệu cho quốc gia và năm này."
+
+#. translators: %d: HTTP status code.
+#: src/Rest/HolidaysController.php:255
+#, php-format
+msgid "The holiday service returned an unexpected response (%d)."
+msgstr "Dịch vụ ngày lễ trả về phản hồi không mong đợi (%d)."
+
+#: src/Rest/HolidaysController.php:267
+msgid "The holiday service returned something unreadable."
+msgstr "Dịch vụ ngày lễ trả về dữ liệu không đọc được."
+
+#: src/Rest/OperationsController.php:111
+msgid "Guest"
+msgstr "Khách vãng lai"
+
+#: src/Rest/SettingsController.php:72
+msgid "No settings were supplied."
+msgstr "Không có cài đặt nào được gửi lên."
+
+#: src/Rest/SettingsController.php:86
+msgid "Type RESET to confirm."
+msgstr "Gõ RESET để xác nhận."
+
+#: src/Rest/StorefrontController.php:74
+msgid "Delivery date as Y-m-d, or null to clear the selection."
+msgstr "Ngày giao dạng Y-m-d, hoặc null để xoá lựa chọn."
+
+#: src/Rest/StorefrontController.php:130
+msgid ""
+"Your delivery session has expired. Please reload the page and try again."
+msgstr "Phiên chọn lịch giao đã hết hạn. Vui lòng tải lại trang và thử lại."
+
+#: src/Rest/StorefrontController.php:142
+msgid "Delivery scheduling is not available."
+msgstr "Hiện không thể chọn lịch giao."
+
+#: src/Rest/StorefrontController.php:186
+msgid "That delivery date could not be understood."
+msgstr "Không hiểu được ngày giao này."
+
+#: assets/js/flexa-delivery-checkout-block.js:99
+msgid "Updating your delivery fee, one moment…"
+msgstr "Đang cập nhật phí giao hàng, vui lòng đợi…"
+
+#: assets/js/flexa-delivery-checkout-block.js:224
+msgid "The delivery calendar renders here at checkout."
+msgstr "Lịch giao hàng sẽ hiển thị ở đây khi thanh toán."
+
+#: assets/js/flexa-delivery-editor-block.js:47
+msgid "Delivery picker"
+msgstr "Bộ chọn giao hàng"
+
+#: assets/js/flexa-delivery-editor-block.js:57
+msgid "Leave empty to use the label from the plugin settings."
+msgstr "Để trống để dùng nhãn trong cài đặt plugin."
+
+#: assets/js/flexa-delivery-editor-block.js:86
+msgid ""
+"A delivery calendar and time-slot chooser render here on the front end."
+msgstr ""
+"Lịch giao hàng và phần chọn khung giờ sẽ hiển thị ở đây ngoài trang web."

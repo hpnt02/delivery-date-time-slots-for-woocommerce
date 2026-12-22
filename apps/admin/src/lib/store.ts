@@ -30,7 +30,7 @@ export const useUiStore = create< UiState >()(
 				set( ( state ) => ( { toasts: state.toasts.filter( ( t ) => t.id !== id ) } ) ),
 		} ),
 		{
-			name: 'ddts:ui',
+			name: 'fd:ui',
 			// Only the tab survives a reload. Persisting the toast queue would
 			// replay stale notices on every page load.
 			partialize: ( state ) => ( { activeTab: state.activeTab } ),

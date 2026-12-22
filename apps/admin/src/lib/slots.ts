@@ -95,3 +95,62 @@ export function generateSlots( { from, to, duration, gap }: GenerateOptions ): G
 export function slotId( start: string, end: string ): string {
 	return `${ start }${ end }`.replace( /[^0-9]/g, '' );
 }
+
+/** Default first slot, and the length used when nothing better is known. */
+const DEFAULT_START = 9 * 60;
+const DEFAULT_LENGTH = 180;
+const DAY_END = 23 * 60 + 59;
+
+/**
+ * Where "Add slot" should put a new slot: right after the latest one, with the
+ * same length, so clicking it repeatedly builds a day instead of colliding with
+ * the slot it just made. When the day is full from there, the first gap that
+ * fits is used instead; null means no free window is left at all.
+ */
+export function nextFreeRange( existing: SlotRange[] ): SlotRange | null {
+	const valid = existing
+		.filter( ( s ) => TIME.test( s.start ) && TIME.test( s.end ) && s.start < s.end )
+		.map( ( s ) => ( { start: toMinutes( s.start ), end: toMinutes( s.end ) } ) );
+
+	if ( valid.length === 0 ) {
+		return { start: toTime( DEFAULT_START ), end: toTime( DEFAULT_START + DEFAULT_LENGTH ) };
+	}
+
+	const last = valid.reduce( ( a, b ) => ( b.end > a.end || ( b.end === a.end && b.start > a.start ) ? b : a ) );
+	const length = Math.max( 15, last.end - last.start );
+	const free = ( start: number, end: number ) => valid.every( ( s ) => end <= s.start || start >= s.end );
+
+	if ( last.end + length <= DAY_END ) {
+		return { start: toTime( last.end ), end: toTime( last.end + length ) };
+	}
+
+	// Past closing: shrink to what is left of the day, if that is a usable slot.
+	if ( DAY_END - last.end >= 15 ) {
+		return { start: toTime( last.end ), end: toTime( DAY_END ) };
+	}
+
+	for ( let cursor = 0; cursor + length <= DAY_END; cursor += 15 ) {
+		if ( free( cursor, cursor + length ) ) {
+			return { start: toTime( cursor ), end: toTime( cursor + length ) };
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Slot ids are fixed when a slot is created and survive later edits to its
+ * times (rules and bookings point at them), so an id built from the times can
+ * already belong to a slot that now shows different hours. Suffix until free.
+ */
+export function uniqueSlotId( existing: { id: string }[], start: string, end: string ): string {
+	const taken = new Set( existing.map( ( s ) => s.id ) );
+	const base = slotId( start, end ) || 'slot';
+	let id = base;
+
+	for ( let n = 2; taken.has( id ); n++ ) {
+		id = `${ base }-${ n }`;
+	}
+
+	return id;
+}

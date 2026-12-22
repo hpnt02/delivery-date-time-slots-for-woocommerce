@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace DDTS\Blocks;
+namespace Flexa\Delivery\Blocks;
 
-use DDTS\Domain\Availability;
-use DDTS\Domain\Booking;
-use DDTS\Frontend\PickerRenderer;
-use DDTS\Support\SingletonTrait;
+use Flexa\Delivery\Domain\Availability;
+use Flexa\Delivery\Domain\Booking;
+use Flexa\Delivery\Frontend\PickerRenderer;
+use Flexa\Delivery\Support\SingletonTrait;
 use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
@@ -21,14 +21,14 @@ defined( 'ABSPATH' ) || exit;
  * 2. Validate and persist when the block submits.
  *
  * Validation reads the *session*, not the request body — the picker already
- * wrote there through /ddts/v1/selection. That is what lets the block and the
+ * wrote there through /flexa-delivery/v1/selection. That is what lets the block and the
  * classic checkout share Availability::validate() verbatim.
  */
 final class StoreApi {
 
 	use SingletonTrait;
 
-	public const NAMESPACE = 'ddts';
+	public const NAMESPACE = 'flexa-delivery';
 
 	public function hooks(): void {
 		$this->when_blocks_loaded( [ $this, 'register_endpoint_data' ] );
@@ -43,7 +43,7 @@ final class StoreApi {
 	 * boots: WooCommerce initialises its packages on plugins_loaded priority 10
 	 * and this plugin attaches at 20. A plain add_action() therefore hangs a
 	 * callback on an event that will never come round again, and the Store API
-	 * answers the block with "There is no such namespace registered: ddts".
+	 * answers the block with "There is no such namespace registered: flexa-delivery".
 	 *
 	 * WooCommerce carries the same did_action() guard in its own block services
 	 * for exactly this reason.
@@ -86,7 +86,7 @@ final class StoreApi {
 	 * The handle the block pulls to have its totals worked out again.
 	 *
 	 * Deliberately does nothing. The choice is already in the session —
-	 * /ddts/v1/selection stored it, validated it and held the place while it was
+	 * /flexa-delivery/v1/selection stored it, validated it and held the place while it was
 	 * at it — and /cart/extensions recalculates the cart and returns it the
 	 * moment this returns, so recalculating here would only do the work twice.
 	 * All this namespace has to do is exist.
@@ -145,22 +145,22 @@ final class StoreApi {
 	public function schema(): array {
 		return [
 			'enabled' => [
-				'description' => __( 'Whether the delivery picker applies to this order.', 'delivery-date-time-slots-for-woocommerce' ),
+				'description' => __( 'Whether the delivery picker applies to this order.', 'flexa-delivery' ),
 				'type'        => 'boolean',
 				'readonly'    => true,
 			],
 			'date'    => [
-				'description' => __( 'Selected delivery date as Y-m-d.', 'delivery-date-time-slots-for-woocommerce' ),
+				'description' => __( 'Selected delivery date as Y-m-d.', 'flexa-delivery' ),
 				'type'        => 'string',
 				'readonly'    => true,
 			],
 			'slot_id' => [
-				'description' => __( 'Selected delivery time slot id.', 'delivery-date-time-slots-for-woocommerce' ),
+				'description' => __( 'Selected delivery time slot id.', 'flexa-delivery' ),
 				'type'        => 'string',
 				'readonly'    => true,
 			],
-			'fulfillment' => [ 'description' => __( 'Selected fulfilment type.', 'delivery-date-time-slots-for-woocommerce' ), 'type' => 'string', 'readonly' => true ],
-			'location_id' => [ 'description' => __( 'Selected pickup location id.', 'delivery-date-time-slots-for-woocommerce' ), 'type' => 'string', 'readonly' => true ],
+			'fulfillment' => [ 'description' => __( 'Selected fulfillment type: delivery or pickup.', 'flexa-delivery' ), 'type' => 'string', 'readonly' => true ],
+			'location_id' => [ 'description' => __( 'Selected pickup location id.', 'flexa-delivery' ), 'type' => 'string', 'readonly' => true ],
 		];
 	}
 
@@ -201,8 +201,8 @@ final class StoreApi {
 		// covers the rest of checkout.
 		if ( null !== $selection && ! Booking::reserve_session( $selection, $availability ) ) {
 			$this->fail(
-				'ddts_slot_reserved',
-				__( 'That delivery slot was just reserved by another customer. Please choose another slot.', 'delivery-date-time-slots-for-woocommerce' )
+				'flexa_delivery_slot_reserved',
+				__( 'That delivery slot was just reserved by another customer. Please choose another slot.', 'flexa-delivery' )
 			);
 
 			return;
